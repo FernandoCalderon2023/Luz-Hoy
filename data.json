@@ -1,0 +1,654 @@
+{
+  "goals": [
+    {
+      "id": "gmxc49dkp60qpq",
+      "t": "Definir mi objetivo profesional",
+      "done": false,
+      "color": "#8fd0c9"
+    },
+    {
+      "id": "gmxc4b3qszb9pc",
+      "t": "Buenos hábitos",
+      "done": false,
+      "color": "#8fd0c9"
+    },
+    {
+      "id": "gmxd8cdbzdlczo",
+      "t": "Deco Christmas 1 tipo por día",
+      "done": false,
+      "color": "#8fd0c9"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "tmx4qj8pi6robc",
+      "t": "Bañar bebé Max 3:30",
+      "done": true,
+      "alarm": {
+        "date": "2026-12-01",
+        "time": "15:00"
+      },
+      "color": "#8fd0c9",
+      "goalId": "gmx4qgrbeh5o8a",
+      "area": "Personal",
+      "dep": "mia",
+      "who": ""
+    },
+    {
+      "id": "tmx4qj8pivj88r",
+      "t": "Alistar outfit y peinado",
+      "done": true,
+      "color": "#b9a5e3",
+      "goalId": "gmx4qgrbeh5o8a",
+      "area": "Personal",
+      "dep": "mia",
+      "who": ""
+    },
+    {
+      "id": "tmx4qvcts9bnwe",
+      "t": "Alistar mochila con toalla, ropa, agua, snaks y peluche",
+      "done": true,
+      "color": "#a8cdf0",
+      "goalId": "gmx4qgrbeh5o8a",
+      "area": "Personal",
+      "dep": "mia",
+      "who": ""
+    },
+    {
+      "id": "tmx4rz695ukd5n",
+      "t": "Enviar EMsnaje Reminder",
+      "done": true,
+      "goalId": "gmx4rnwlmiu9tj",
+      "color": "#f6cf8b",
+      "area": "Personal",
+      "dep": "mia",
+      "who": ""
+    },
+    {
+      "id": "tmx4s1hxwlenu2",
+      "t": "Ejercicio con Adita",
+      "done": true,
+      "goalId": "gmx4s0k3m1he8w",
+      "color": "#b9a5e3",
+      "area": "Personal",
+      "dep": "mia",
+      "who": ""
+    },
+    {
+      "id": "tmx4s1hxwa8sth",
+      "t": "Leer 10 min.",
+      "done": true,
+      "goalId": "gmx4s0k3m1he8w",
+      "color": "#8fd0c9",
+      "area": "Personal",
+      "dep": "mia",
+      "who": ""
+    },
+    {
+      "id": "tmx4s2gzemg37k",
+      "t": "Calentar agua",
+      "done": true,
+      "goalId": "gmx4s1pykx7wxh",
+      "color": "#a8cdf0",
+      "area": "Personal",
+      "dep": "mia",
+      "who": ""
+    },
+    {
+      "id": "tmx4s2gzeqdxvv",
+      "t": "Reunir todo lo que necesitas",
+      "done": true,
+      "goalId": "gmx4s1pykx7wxh",
+      "color": "#f2b8c6",
+      "area": "Personal",
+      "dep": "mia",
+      "who": ""
+    },
+    {
+      "id": "tmx4s2gzeas2ko",
+      "t": "entibiar agua",
+      "done": true,
+      "goalId": "gmx4s1pykx7wxh",
+      "color": "#f6cf8b",
+      "area": "Personal",
+      "dep": "mia",
+      "who": ""
+    },
+    {
+      "id": "tmx4s2gze109tj",
+      "t": "usar jabon nuevo",
+      "done": true,
+      "goalId": "gmx4s1pykx7wxh",
+      "color": "#a9dcc0",
+      "area": "Personal",
+      "dep": "mia",
+      "who": ""
+    },
+    {
+      "id": "tmx4w4e2fu8xsk",
+      "t": "Ordenar ropa",
+      "done": false,
+      "goalId": "gmx4w3rlokniiu",
+      "color": "#b9a5e3",
+      "area": "Personal",
+      "dep": "mia",
+      "who": ""
+    },
+    {
+      "id": "tmx4w4e2fkch9d",
+      "t": "Limpiar",
+      "done": true,
+      "goalId": "gmx4w3rlokniiu",
+      "color": "#8fd0c9",
+      "area": "Personal",
+      "dep": "mia",
+      "who": ""
+    },
+    {
+      "id": "tmx4w4le8l1uv2",
+      "t": "Cocinar",
+      "done": true,
+      "goalId": "gmx4w3rlokniiu",
+      "color": "#a8cdf0",
+      "area": "Personal",
+      "dep": "mia",
+      "who": ""
+    },
+    {
+      "id": "tmx4w6dj2prtpw",
+      "t": "Lavar ropa",
+      "done": true,
+      "goalId": "gmx4w3rlokniiu",
+      "color": "#f2b8c6",
+      "area": "Personal",
+      "dep": "mia",
+      "who": ""
+    },
+    {
+      "id": "tmx4wc71e41jjt",
+      "t": "Hacer el desayuno",
+      "done": true,
+      "goalId": "gmx4w3rlokniiu",
+      "color": "#f2b8c6",
+      "area": "Personal",
+      "dep": "mia",
+      "who": ""
+    },
+    {
+      "id": "tmx4wyzk4hf8pg",
+      "t": "Tener cama",
+      "done": true,
+      "goalId": "gmx4w3rlokniiu",
+      "color": "#f6cf8b",
+      "area": "Personal",
+      "dep": "mia",
+      "who": ""
+    },
+    {
+      "id": "tmx4wz3zazngcq",
+      "t": "Sacar basura",
+      "done": true,
+      "goalId": "gmx4w3rlokniiu",
+      "color": "#a9dcc0",
+      "area": "Personal",
+      "dep": "mia",
+      "who": ""
+    },
+    {
+      "id": "tmx51i14z4yodf",
+      "t": "Esperar respuesta para hacer un avance",
+      "done": false,
+      "goalId": "gmx4rnwlmiu9tj",
+      "color": "#a9dcc0",
+      "area": "Personal",
+      "dep": "mia",
+      "who": ""
+    },
+    {
+      "id": "tmxc49kpkh97pd",
+      "t": "Dar el primer paso chiquito: 10 minutos",
+      "done": false,
+      "goalId": "gmxc49dkp60qpq",
+      "color": "#b9a5e3",
+      "area": "Personal",
+      "dep": "mia",
+      "who": ""
+    },
+    {
+      "id": "tmxc49kpkoqs2s",
+      "t": "Reunir todo lo que necesitas",
+      "done": false,
+      "goalId": "gmxc49dkp60qpq",
+      "color": "#8fd0c9",
+      "area": "Personal",
+      "dep": "mia",
+      "who": ""
+    },
+    {
+      "id": "tmxc49kpke1sy5",
+      "t": "Avanzar en un bloque de 25 minutos",
+      "done": false,
+      "goalId": "gmxc49dkp60qpq",
+      "color": "#a8cdf0",
+      "area": "Personal",
+      "dep": "mia",
+      "who": ""
+    },
+    {
+      "id": "tmxc49kpkdb9yj",
+      "t": "Revisar y dejarlo cerrado o listo para mañana",
+      "done": false,
+      "goalId": "gmxc49dkp60qpq",
+      "color": "#f2b8c6",
+      "area": "Personal",
+      "dep": "mia",
+      "who": ""
+    },
+    {
+      "id": "tmxc4c4u7qfppv",
+      "t": "Leer 1 cap",
+      "done": true,
+      "goalId": "gmxc4b3qszb9pc",
+      "color": "#f6cf8b",
+      "area": "Personal",
+      "dep": "mia",
+      "who": ""
+    },
+    {
+      "id": "tmxc4c4u78m4qg",
+      "t": "Hacer ejercicio",
+      "done": false,
+      "goalId": "gmxc4b3qszb9pc",
+      "color": "#a9dcc0",
+      "area": "Personal",
+      "dep": "mia",
+      "who": ""
+    },
+    {
+      "id": "tmxc4c4u8xo2q3",
+      "t": "Journaling",
+      "done": false,
+      "goalId": "gmxc4b3qszb9pc",
+      "color": "#b9a5e3",
+      "area": "Personal",
+      "dep": "mia",
+      "who": ""
+    },
+    {
+      "id": "tmxc4c4u81ye5h",
+      "t": "1 queja 2 soluciones",
+      "done": false,
+      "goalId": "gmxc4b3qszb9pc",
+      "color": "#8fd0c9",
+      "area": "Personal",
+      "dep": "mia",
+      "who": ""
+    },
+    {
+      "id": "tmxd8f9o0s91qx",
+      "t": "Comprar papel decorativo, uhu, tijeras para Baby",
+      "done": false,
+      "goalId": "gmxd8cdbzdlczo",
+      "color": "#a8cdf0",
+      "area": "Personal",
+      "dep": "mia",
+      "who": ""
+    },
+    {
+      "id": "tmxd8fli9od1j0",
+      "t": "Comprar cintas para colgar",
+      "done": false,
+      "goalId": "gmxd8cdbzdlczo",
+      "color": "#f2b8c6",
+      "area": "Personal",
+      "dep": "mia",
+      "who": ""
+    }
+  ],
+  "dls": [
+    {
+      "t": "Ejemplo: pagar arriendo",
+      "d": "2026-12-08",
+      "id": "dmvik49y",
+      "done": false
+    }
+  ],
+  "mind": [],
+  "orderV": 1796146963909,
+  "history": [
+    {
+      "ts": "2026-12-07T12:13:34.667Z",
+      "type": "task",
+      "text": "Leer 1 cap"
+    },
+    {
+      "ts": "2026-12-07T12:11:41.569Z",
+      "type": "goalAdded",
+      "text": "Deco Christmas 1 tipo por día"
+    },
+    {
+      "ts": "2026-12-06T17:30:57.844Z",
+      "type": "goalAdded",
+      "text": "Buenos hábitos"
+    },
+    {
+      "ts": "2026-12-06T17:30:19.980Z",
+      "type": "goal",
+      "text": "Consertec Sys"
+    },
+    {
+      "ts": "2026-12-06T17:30:12.770Z",
+      "type": "task",
+      "text": "usar jabon nuevo"
+    },
+    {
+      "ts": "2026-12-06T17:30:11.623Z",
+      "type": "task",
+      "text": "Reunir todo lo que necesitas"
+    },
+    {
+      "ts": "2026-12-06T17:30:10.914Z",
+      "type": "task",
+      "text": "entibiar agua"
+    },
+    {
+      "ts": "2026-12-06T17:30:09.478Z",
+      "type": "task",
+      "text": "Calentar agua"
+    },
+    {
+      "ts": "2026-12-06T17:30:07.982Z",
+      "type": "goal",
+      "text": "Banar Adita"
+    },
+    {
+      "ts": "2026-12-06T17:30:06.610Z",
+      "type": "task",
+      "text": "Alistar mochila con toalla, ropa, agua, snaks y peluche"
+    },
+    {
+      "ts": "2026-12-06T17:30:04.841Z",
+      "type": "task",
+      "text": "Alistar outfit y peinado"
+    },
+    {
+      "ts": "2026-12-06T17:30:01.139Z",
+      "type": "goal",
+      "text": "Baby class dance"
+    },
+    {
+      "ts": "2026-12-06T17:29:57.586Z",
+      "type": "task",
+      "text": "Tener cama"
+    },
+    {
+      "ts": "2026-12-06T17:29:55.009Z",
+      "type": "task",
+      "text": "Limpiar"
+    },
+    {
+      "ts": "2026-12-06T17:29:39.889Z",
+      "type": "task",
+      "text": "Cocinar"
+    },
+    {
+      "ts": "2026-12-06T17:29:37.273Z",
+      "type": "goalAdded",
+      "text": "Definir mi objetivo profesional"
+    },
+    {
+      "ts": "2026-12-01T18:37:10.310Z",
+      "type": "goalAdded",
+      "text": "J"
+    },
+    {
+      "ts": "2026-12-01T18:17:20.322Z",
+      "type": "goalAdded",
+      "text": "xgh"
+    },
+    {
+      "ts": "2026-12-01T18:01:49.401Z",
+      "type": "goalAdded",
+      "text": "J"
+    },
+    {
+      "ts": "2026-12-01T17:45:02.513Z",
+      "type": "task",
+      "text": "Bañar bebé Max 3:30"
+    },
+    {
+      "ts": "2026-12-01T17:04:45.306Z",
+      "type": "goalAdded",
+      "text": "J"
+    },
+    {
+      "ts": "2026-12-01T17:04:18.367Z",
+      "type": "task",
+      "text": "Sacar basura"
+    },
+    {
+      "ts": "2026-12-01T17:03:38.239Z",
+      "type": "task",
+      "text": "Hacer el desayuno"
+    },
+    {
+      "ts": "2026-12-01T16:14:58.674Z",
+      "type": "task",
+      "text": "Lavar ropa"
+    },
+    {
+      "ts": "2026-12-01T16:06:55.357Z",
+      "type": "goalAdded",
+      "text": "Home 🏠"
+    },
+    {
+      "ts": "2026-12-01T16:01:10.379Z",
+      "type": "goalAdded",
+      "text": "a"
+    },
+    {
+      "ts": "2026-12-01T16:00:16.363Z",
+      "type": "goal",
+      "text": "Ejercitarse y Leer 10 min"
+    },
+    {
+      "ts": "2026-12-01T16:00:14.494Z",
+      "type": "task",
+      "text": "Ejercicio con Adita"
+    },
+    {
+      "ts": "2026-12-01T15:59:56.675Z",
+      "type": "goalAdded",
+      "text": "A"
+    },
+    {
+      "ts": "2026-12-01T15:53:07.817Z",
+      "type": "goalAdded",
+      "text": "a"
+    },
+    {
+      "ts": "2026-12-01T15:40:49.347Z",
+      "type": "goalAdded",
+      "text": "S"
+    },
+    {
+      "ts": "2026-12-01T15:31:14.559Z",
+      "type": "goalAdded",
+      "text": "a"
+    },
+    {
+      "ts": "2026-12-01T15:25:32.399Z",
+      "type": "goalAdded",
+      "text": "a"
+    },
+    {
+      "ts": "2026-12-01T15:25:13.691Z",
+      "type": "goalAdded",
+      "text": "a"
+    },
+    {
+      "ts": "2026-12-01T15:18:27.473Z",
+      "type": "goalAdded",
+      "text": "Clases de baile"
+    },
+    {
+      "ts": "2026-12-01T14:15:40.493Z",
+      "type": "task",
+      "text": "Leer 10 min."
+    },
+    {
+      "ts": "2026-12-01T14:14:10.197Z",
+      "type": "task",
+      "text": "Enviar EMsnaje Reminder"
+    },
+    {
+      "ts": "2026-12-01T14:13:21.452Z",
+      "type": "goalAdded",
+      "text": "Banar Adita"
+    },
+    {
+      "ts": "2026-12-01T14:12:27.202Z",
+      "type": "goalAdded",
+      "text": "Ejercitarse y Leer 10 min"
+    },
+    {
+      "ts": "2026-12-01T14:07:49.219Z",
+      "type": "task",
+      "text": "Avanzar en un bloque de 25 minutos"
+    },
+    {
+      "ts": "2026-12-01T14:03:47.857Z",
+      "type": "task",
+      "text": "Enviar mensajer remidner"
+    },
+    {
+      "ts": "2026-12-01T14:02:36.874Z",
+      "type": "goalAdded",
+      "text": "Consertec Sys"
+    },
+    {
+      "ts": "2026-12-01T14:02:04.596Z",
+      "type": "goalAdded",
+      "text": "Consertec System"
+    },
+    {
+      "ts": "2026-12-01T13:29:03.819Z",
+      "type": "goalAdded",
+      "text": "Baby class dance"
+    },
+    {
+      "ts": "2026-12-01T13:25:03.172Z",
+      "type": "task",
+      "text": "Ejemplo: ordenar 10 minutos"
+    },
+    {
+      "ts": "2026-12-01T13:23:16.295Z",
+      "type": "goal",
+      "text": "Hola"
+    },
+    {
+      "ts": "2026-12-01T13:23:14.731Z",
+      "type": "goal",
+      "text": "Hola"
+    },
+    {
+      "ts": "2026-12-01T13:22:13.665Z",
+      "type": "goalAdded",
+      "text": "Hola"
+    }
+  ],
+  "pending": [
+    "Reunir todo lo que necesitas",
+    "Avanzar en un bloque de 25 minutos",
+    "Revisar y dejarlo cerrado o listo para mañana"
+  ],
+  "pendingV": 1796645501569,
+  "alarm": {
+    "since": 1796645501569,
+    "until": 0
+  },
+  "alarmV": 1796645501569,
+  "timer": {
+    "taskId": "tmx4w4le8l1uv2",
+    "endsAt": 1796149558457,
+    "total": 1500
+  },
+  "pendingGoalId": "gmxd8cdbzdlczo",
+  "prioDone": [
+    {
+      "id": "gmx4s0k3m1he8w",
+      "kind": "goal",
+      "text": "Ejercitarse y Leer 10 min",
+      "ts": "2026-12-01T16:00:16.363Z"
+    },
+    {
+      "id": "tmx4wc71e41jjt",
+      "kind": "task",
+      "text": "Hacer el desayuno",
+      "ts": "2026-12-01T17:03:38.239Z"
+    },
+    {
+      "id": "tmx4w4le8l1uv2",
+      "kind": "task",
+      "text": "Cocinar",
+      "ts": "2026-12-06T17:29:39.889Z"
+    }
+  ],
+  "sound": true,
+  "deleted": [
+    "tmx4qjrnbldnwi",
+    "tmx4qjrnb9nms1",
+    "tmx4qjrnbycx5a",
+    "tmpglkqp",
+    "tm1t4vsr2",
+    "tmswht5q",
+    "tmt52p6e",
+    "gm1az2bsj",
+    "tmx4qj8pizgxui",
+    "tm17wvqup",
+    "dmvik49t",
+    "dm10tj9t8",
+    "tmx4rnhvlsrg2j",
+    "gmx4rn7p02x4pm",
+    "tmx4ro7dhmejv2",
+    "tmx4ro7dgob70m",
+    "tmx4ro7dhnkszy",
+    "tmx4ro7dh7f54p",
+    "gmx4um5azadv7y",
+    "gmx4umjqm6xmyq",
+    "gmx4utvr3goxgp",
+    "gmx4udfv5j7uif",
+    "gmx4v679fd5l3p",
+    "gmx4vm12hqz019",
+    "gmx4vusjmhtv9w",
+    "gmx4vwdeztogeb",
+    "tmx4w3f9yfvjv3",
+    "tmx4wbahvlrrzc",
+    "tmx4wbmaq6lcvq",
+    "tmx4wbmsupmvk8",
+    "tmx4rarz20zilg",
+    "gmx4y65167afqc",
+    "gmx507j2xwk5ew",
+    "gmx50rhdtc3w9u",
+    "tmx50s96zvcxhv",
+    "gmx51gzl1akd3p",
+    "tmx4rzovuuj0yt",
+    "gmx4s0k3m1he8w",
+    "gmx4rnwlmiu9tj",
+    "gmx4s1pykx7wxh",
+    "gmx4qgrbeh5o8a",
+    "gmx4w3rlokniiu",
+    "dm10tj9tz",
+    "dm10tj9ty",
+    "dmvik49z"
+  ],
+  "priorityNow": null,
+  "priorityV": 1796578179889,
+  "priorities": [
+    "tmx4rarz20zilg",
+    "tmx4wc71e41jjt",
+    "tmx4w4le8l1uv2"
+  ],
+  "showDone": false,
+  "music": true
+}
