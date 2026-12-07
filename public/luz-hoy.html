@@ -343,6 +343,9 @@ async function loadShared(manual){ if(location.protocol==="file:"){ if(manual) t
       renderAll(); stamp(); if(JSON.stringify(S)!==JSON.stringify(d)) save();
       if(manual) toast("Actualizado: todos tus aparatos ven lo mismo."); else if(JSON.stringify(S)!==before) toast("Se actualizó desde el otro aparato."); } }
   catch(e){ if(manual) toast(base?"Sin conexión con la nube: revisa tu internet o la dirección guardada.":"Aquí no hay nube: pon tu dirección de Vercel en ☁️ Conexión en la nube."); } }
+try{ const q=new URLSearchParams(location.search).get("nube");
+  if(q){ localStorage.setItem(APIKEY,q.trim().replace(/\/$/,"")); history.replaceState(null,"",location.pathname);
+    setTimeout(()=>toast("Nube conectada automáticamente."),600); } }catch(e){}
 function paintCloud(){ const b=apiBase(), el=$("cloudState");
   if(el) el.textContent=b?("· conectada"):("· sin configurar (solo este aparato)");
   if($("apiBaseIn")&&document.activeElement!==$("apiBaseIn")) $("apiBaseIn").value=b;
