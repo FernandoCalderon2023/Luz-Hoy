@@ -57,6 +57,10 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(200, { "Content-Type": "image/jpeg", "Cache-Control": "public, max-age=86400" });
       return res.end(await readFile(path.join(dir, "public", "candy.jpg")));
     }
+    if (pathOnly === "/calma-loop.wav") {
+      res.writeHead(200, { "Content-Type": "audio/wav", "Cache-Control": "public, max-age=86400" });
+      return res.end(await readFile(path.join(dir, "public", "calma-loop.wav")));
+    }
     if (pathOnly === "/" || pathOnly === "/luz-hoy.html" || pathOnly === "/index.html") {
       res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store, no-cache, must-revalidate", "Pragma": "no-cache", "Expires": "0" });
       return res.end(await readFile(path.join(dir, "public", "luz-hoy.html"), "utf8"));

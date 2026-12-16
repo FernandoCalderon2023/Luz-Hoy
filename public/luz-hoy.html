@@ -109,6 +109,36 @@ button.day{cursor:pointer}button.day:hover{background:#fdf0f2}
 .avatar img{width:100%;height:100%;object-fit:cover;object-position:center 38%}
 .bubble{flex:1;background:#fdfaff;border:1px solid #e3d8f3;border-radius:4px 16px 16px 16px;padding:11px 13px;font-size:13.5px;line-height:1.55}
 .bubble b{color:#7a5fb0}
+.mstrip{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.mday{border:1px solid #e8dff5;background:#fff;border-radius:999px;font:inherit;font-size:12.5px;font-weight:650;color:#5b4a4e;padding:7px 10px;cursor:pointer}
+.mday.today{box-shadow:inset 0 0 0 2px #8fd0c9}
+.mday.sel{background:#5b4a72;color:#fff;border-color:#5b4a72}
+.mgrid{display:grid;gap:10px;margin-top:12px;grid-template-columns:1fr}
+@media(min-width:700px){.mgrid{grid-template-columns:repeat(3,1fr)}}
+.meal{background:#fdfaff;border:1px solid #e3d8f3;border-radius:16px;padding:12px 13px;min-width:0}
+.meal h3{margin:0;font-size:14.5px}
+.mtag{font-size:11.5px;font-weight:700;color:#7a5fb0;text-transform:uppercase;letter-spacing:.4px;margin:0}
+.mmac{font-size:12px;color:#97868b;margin:4px 0 0;line-height:1.5}
+.mmac b{color:#5b4a4e}
+.ming{margin:8px 0 0;padding-left:18px;font-size:13px;line-height:1.6}
+.mstep{margin:8px 0 0;padding-left:18px;font-size:13px;line-height:1.6}
+.mkid{font-size:12.5px;background:#eefaf8;border-radius:12px;padding:8px 10px;margin:8px 0 0;line-height:1.5;color:#33634a}
+.shop{margin-top:6px;display:grid;gap:10px}
+.shop h4{margin:6px 0 4px;font-size:13px;color:#7a5fb0}
+.sitem{display:flex;gap:8px;align-items:center;font-size:13.5px;padding:6px 8px;border-radius:10px;background:#fdf6f7;cursor:pointer}
+.sitem.done .txt{color:#a89a9e;text-decoration:line-through}
+.sitem .txt{flex:1}
+#menuPill{position:fixed;right:12px;bottom:12px;z-index:15;background:#5b4a72;color:#fff;font-size:12.5px;font-weight:650;padding:10px 14px;border-radius:999px;box-shadow:0 8px 22px rgba(91,74,114,.35);max-width:min(92vw,430px)}
+body.dim{background:#0b0912}
+body.dim main>*{opacity:.06;pointer-events:none}
+body.dim main>#focusOverlay,body.dim main>.timer{opacity:1;pointer-events:auto}
+body.dim .timer{background:#14101f;border-color:#2c2342}
+body.dim #focusOverlay{background:rgba(11,9,18,.97)}
+body.dim #focusOverlay .big{background:rgba(255,255,255,.08);color:#e8ddf7}
+body.dim #focusName,body.dim #gainTxt{color:#cbbbdc!important}
+.spotrow{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;width:100%}
+.spotrow input{flex:1 1 180px;max-width:260px}
+.spotlink{display:inline-block;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -117,7 +147,7 @@ button.day{cursor:pointer}button.day:hover{background:#fdf0f2}
     <h1>Hola, Luz</h1>
     <p class="date" id="todayLine"></p>
     <p class="focus" id="focusMsg"></p>
-    <div class="syncrow" style="margin-top:12px"><button class="btn" id="syncBtn" type="button">↻ Actualizar</button><button class="btn plain" id="soundBtn" type="button">Sonido: sí</button><button class="btn plain" id="dashBtn" type="button">Dashboard</button><span class="sub" id="syncTxt">Versión 34 · Funciona aunque el Mac esté apagado</span></div>
+    <div class="syncrow" style="margin-top:12px"><button class="btn" id="syncBtn" type="button">↻ Actualizar</button><button class="btn plain" id="soundBtn" type="button">Sonido: sí</button><button class="btn plain" id="dashBtn" type="button">Dashboard</button><span class="sub" id="syncTxt">Versión 35 · Funciona aunque el Mac esté apagado</span></div>
     <details style="margin-top:8px;background:#f6f1fd;border:1px solid #e3d8f3;border-radius:12px;padding:9px 12px"><summary class="sub" style="cursor:pointer">☁️ Conexión en la nube <span id="cloudState">· sin configurar</span></summary>
       <div class="addrow" style="margin-top:8px"><input id="apiBaseIn" placeholder="https://tu-app.vercel.app" autocomplete="off" aria-label="Dirección de la nube"><input id="apiTokIn" placeholder="Clave (si la pusiste)" autocomplete="off" style="max-width:150px" aria-label="Clave de la nube"></div>
       <div class="mini"><button class="btn" id="cloudSave" type="button">Guardar conexión</button><button class="btn plain" id="cloudTest" type="button">Probar</button><button class="btn plain" id="cloudOff" type="button">Solo este aparato</button></div>
@@ -129,7 +159,10 @@ button.day{cursor:pointer}button.day:hover{background:#fdf0f2}
       <div class="clock" id="clock">25:00</div>
       <p class="sub" id="timerTask">Elige cuánto y toca Iniciar</p>
       <div class="mini" style="justify-content:center"><button class="btn plain chip" data-min="10" type="button">10 min</button><button class="btn plain chip" data-min="25" type="button" aria-pressed="true">25 min</button><button class="btn plain chip" data-min="45" type="button">45 min</button></div>
-      <div class="mini" style="justify-content:center"><button class="btn" id="timerGo" type="button">Iniciar foco</button><button class="btn plain" id="timerReset" type="button">Reiniciar</button><button class="btn plain" id="musicBtn" type="button">Música: sí</button></div>
+      <div class="mini" style="justify-content:center"><button class="btn" id="timerGo" type="button">Iniciar foco</button><button class="btn plain" id="timerReset" type="button">Reiniciar</button><button class="btn plain" id="musicBtn" type="button">Música: sí</button><button class="btn plain" id="dimBtn" type="button">Atenuar pantalla</button></div>
+      <div class="spotrow"><input id="spotIn" placeholder="Pega tu playlist de Spotify o YouTube…" autocomplete="off" aria-label="Enlace de música de Luz"><button class="btn plain" id="spotAdd" type="button">Guardar</button></div>
+      <div class="mini" id="spotList" style="justify-content:center"></div>
+      <audio id="calmAudio" loop preload="auto" src="calma-loop.wav"></audio>
     </div>
   <div id="warn" role="alert"></div>
   <div id="toast" role="status"></div>
@@ -156,6 +189,20 @@ button.day{cursor:pointer}button.day:hover{background:#fdf0f2}
     <div class="row"><div style="display:flex;gap:10px;align-items:center"><div class="avatar" style="width:52px;height:52px"><img src="candy.jpg" alt="Candy"></div><div><h2>Candy · Tus prioridades</h2><p class="sub">Máximo 3, elige con ⭐ y táchalas aquí.</p></div></div></div>
     <div class="prioWrap"><div><div class="list" id="prioList" style="margin:0"></div><a class="btn plain small" href="https://mx.pinterest.com/?tabId=1019432134342590542" target="_blank" rel="noopener" style="margin-top:8px">📌 Inspiración en Pinterest · ver hoy</a></div><a href="https://www.pinterest.com/oluz2024/daily-%2B-vibes/" target="_blank" rel="noopener" title="Abrir tu tablero Daily + Vibes"><img class="boardCover" src="board-cover.jpg" alt="Portada de tu tablero Daily + Vibes"></a></div>
   </section>
+
+  <section class="card" aria-label="Menú saludable">
+    <div class="row"><div><h2>Menú saludable</h2><p class="sub">Alto en proteína · rico y ligero · ingredientes de Veracruz</p></div>
+      <button class="btn" data-tog="menuPanel" aria-expanded="true">Ver <span class="chev">▾</span></button></div>
+    <div class="panel open" id="menuPanel">
+      <div class="mstrip" id="menuStrip" aria-label="Días de la semana"></div>
+      <div class="mgrid" id="menuCards"></div>
+      <div class="mini"><button class="btn" id="btnMenuDay" type="button">↻ Otro menú del día</button><button class="btn plain" id="btnMenuWeek" type="button">↻ Nueva semana</button></div>
+      <div class="row" style="margin-top:14px"><div><h2>Lista de súper</h2><p class="sub">Se arma sola con tu semana · márcala al comprar</p></div>
+        <button class="btn plain small" id="btnShopClear" type="button">Desmarcar todo</button></div>
+      <div class="shop" id="menuShop"></div>
+    </div>
+  </section>
+  <div id="menuPill" role="status"></div>
 
   <section class="card w-map" aria-label="Mapa de objetivos">
     <div class="row"><div><h2>Mapa de objetivos</h2><p class="sub">Aquí agregas objetivos, se generan sus subtareas y cada objetivo se va llenando al cumplirlas.</p></div></div>
@@ -206,7 +253,7 @@ button.day{cursor:pointer}button.day:hover{background:#fdf0f2}
   <button class="btn" id="focusDone" type="button">✓ Ya la logré</button>
   <button class="btn plain" id="focusCal" type="button">Avisar al terminar (Calendario)</button>
   <button class="btn plain" id="focusExit" type="button">Salir</button></div>
-  <p class="note" style="max-width:420px;margin:12px auto">Si bloqueas el celular, la página se pausa: el aviso de Calendario sí suena. Al volver aquí, el tiempo se recalcula solo.</p></div>
+  <p class="note" style="max-width:420px;margin:12px auto">Puedes bloquear el celular: al volver, el tiempo se recalcula solo. La música suave puede seguir sonando y el aviso de Calendario suena aunque esté bloqueado.</p></div>
 </div>
 
 </main>
@@ -224,7 +271,7 @@ function stableId(p,text,extra){ let h=0; const s=p+text+(extra||""); for(let i=
 function norm(d){ d.goals=d.goals||[]; d.dls=d.dls||[]; d.tasks=d.tasks||[]; d.mind=d.mind||[];
   d.history=d.history||[]; d.pending=d.pending||[]; d.alarm=d.alarm||null; d.sound=d.sound!==false; d.deleted=d.deleted||[];
   d.pendingV=d.pendingV||0; d.alarmV=d.alarmV||0; d.priorityNow=d.priorityNow||null; d.priorityV=d.priorityV||0; d.orderV=d.orderV||0; d.pendingGoalId=d.pendingGoalId||null;
-  d.priorities=d.priorities||(d.priorityNow?[d.priorityNow.id]:[]); d.prioDone=d.prioDone||[]; d.showDone=d.showDone||false; d.music=d.music!==false; d.timer=d.timer||null;
+  d.priorities=d.priorities||(d.priorityNow?[d.priorityNow.id]:[]); d.prioDone=d.prioDone||[]; d.showDone=d.showDone||false; d.music=d.music!==false; d.timer=d.timer||null; d.spotify=(d.spotify||[]).filter(x=>typeof x==="string").slice(0,10);
   d.goals.forEach((g,i)=>{ g.id=g.id||stableId("g",g.t); g.color=g.color||["#b9a5e3","#8fd0c9","#a8cdf0","#f2b8c6","#f6cf8b","#a9dcc0"][i%6]; });
   const PALETTE=["#b9a5e3","#8fd0c9","#a8cdf0","#f2b8c6","#f6cf8b","#a9dcc0"];
   d.tasks.forEach((t,i)=>{ t.id=t.id||stableId("t",t.t); t.color=t.color||PALETTE[i%PALETTE.length];
@@ -246,7 +293,7 @@ function mergeData(local,remote){ local=norm(structuredClone(local)); remote=nor
     history:[...hist.values()].sort((x,y)=>y.ts.localeCompare(x.ts)).slice(0,200),
     pending:useLocalPending?local.pending:remote.pending, pendingV:Math.max(local.pendingV||0,remote.pendingV||0),
     alarm:useLocalAlarm?local.alarm:remote.alarm, alarmV:Math.max(local.alarmV||0,remote.alarmV||0),
-    timer:(local.timer&&remote.timer)?(local.timer.endsAt>=remote.timer.endsAt?local.timer:remote.timer):(local.timer||remote.timer), pendingGoalId:local.pendingGoalId||remote.pendingGoalId, prioDone:(()=>{ const m=new Map(); [...(remote.prioDone||[]),...(local.prioDone||[])].forEach(x=>m.set(x.id+"|"+x.ts,x)); return [...m.values()].slice(0,30); })(), sound:local.sound, deleted, priorityNow:(local.priorityV||0)>=(remote.priorityV||0)?local.priorityNow:remote.priorityNow, priorityV:Math.max(local.priorityV||0,remote.priorityV||0),
+    timer:(local.timer&&remote.timer)?(local.timer.endsAt>=remote.timer.endsAt?local.timer:remote.timer):(local.timer||remote.timer), spotify:[...new Set([...(local.spotify||[]),...(remote.spotify||[])])].slice(0,10), pendingGoalId:local.pendingGoalId||remote.pendingGoalId, prioDone:(()=>{ const m=new Map(); [...(remote.prioDone||[]),...(local.prioDone||[])].forEach(x=>m.set(x.id+"|"+x.ts,x)); return [...m.values()].slice(0,30); })(), sound:local.sound, deleted, priorityNow:(local.priorityV||0)>=(remote.priorityV||0)?local.priorityNow:remote.priorityNow, priorityV:Math.max(local.priorityV||0,remote.priorityV||0),
     priorities:(()=>{ const hi=(local.priorityV||0)>=(remote.priorityV||0)?local:remote, lo=hi===local?remote:local;
       return [...new Set([...(hi.priorities||[]),...(lo.priorities||[])])].slice(0,3); })() }); }
 window.__luzMerge=mergeData;
@@ -316,7 +363,7 @@ function renderMap(){ const el=$("mindMap"); if(!el) return;
     S.tasks.push({id:uid("t"),t:v,done:false,goalId:f.dataset.addtask||null,color:window.__PALETTE[S.tasks.length%6]}); save(); renderAll(); toast("Subtarea agregada a su objetivo."); });
   el.querySelectorAll("[data-node]").forEach(b=>b.onclick=()=>{ const pn=$("nodePanel"+b.dataset.node); if(pn){ const o=pn.classList.toggle("open"); b.textContent=o?"Ocultar tareas ▴":"Ver tareas ▾"; } });
   makeDraggable(S.goals,"[data-dragg]"); makeDraggable(S.tasks,"[data-dragt]"); paintTimer(); }
-function renderAll(){ renderMap(); renderDls(); renderMind(); renderSug(); renderTracker(); renderAlarm(); renderPrio(); }
+function renderAll(){ renderMap(); renderDls(); renderMind(); renderSug(); renderTracker(); renderAlarm(); renderPrio(); if(typeof renderSpotify==="function") renderSpotify(); }
 function logEv(type,text){ S.history.unshift({ts:new Date().toISOString(),type,text}); S.history=S.history.slice(0,200); }
 let saveTimer=null, lastSync="";
 const APIKEY="luzHoyApi", TOKKEY="luzHoyTok";
@@ -500,15 +547,19 @@ function kick(t0){ const o=actx.createOscillator(), gn=actx.createGain(); o.type
 function playDing(){ if(!S.sound) return; try{ const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
   actx=actx||new AC(); if(actx.state==="suspended") actx.resume(); const t0=actx.currentTime;
   [1319,1319,1568].forEach((f,i)=>tone(f,t0+i*0.22,0.35,"sine",0.12)); }catch(e){} }
-function startMusic(){ stopMusic(); if(!S.music||!S.sound) return;
+function startSynth(){ if(mInt) return;
   try{ const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return; actx=actx||new AC(); if(actx.state==="suspended") actx.resume(); }catch(e){ return; }
   const bass=[131,98,110,87];
-  const step=()=>{ if(!tRun||!actx) return; const t0=actx.currentTime+0.05, spb=60/bpm()/2;
+  const step=()=>{ if(!tRun||!actx){ mInt=null; return; } const t0=actx.currentTime+0.05, spb=60/bpm()/2;
     if(beat%2===0) kick(t0); tone(bass[Math.floor(beat/2)%4],t0,spb*0.9,"triangle",0.06);
     if(beat%2===1) tone(2800,t0,0.05,"square",0.012); beat++;
     mInt=setTimeout(step, spb*1000); };
   step(); }
-function stopMusic(){ if(mInt){ clearTimeout(mInt); mInt=null; } beat=0; }
+function startMusic(){ stopMusic(); if(!S.music||!S.sound) return;
+  const a=$("calmAudio");
+  if(a){ try{ a.volume=0.35; const p=a.play(); if(p&&p.catch) p.catch(()=>startSynth()); }catch(e){ startSynth(); } }
+  else startSynth(); }
+function stopMusic(){ const a=$("calmAudio"); if(a){ try{ a.pause(); }catch(e){} } if(mInt){ clearTimeout(mInt); mInt=null; } beat=0; }
 $("musicBtn").onclick=()=>{ S.music=!S.music; $("musicBtn").textContent="Música: "+(S.music?"sí":"no"); save();
   if(S.music&&tRun) startMusic(); else stopMusic(); toast(S.music?"Música del temporizador activada.":"Música en silencio, el temporizador sigue."); };
 function drawClock(){ const m=String(Math.floor(tLeft/60)).padStart(2,"0"), s=String(tLeft%60).padStart(2,"0");
@@ -516,7 +567,7 @@ function drawClock(){ const m=String(Math.floor(tLeft/60)).padStart(2,"0"), s=St
 document.querySelectorAll("[data-min]").forEach(b=>b.onclick=()=>{ if(tRun) return;
   document.querySelectorAll("[data-min]").forEach(x=>x.removeAttribute("aria-pressed")); b.setAttribute("aria-pressed","true");
   tTotal=tLeft=+b.dataset.min*60; drawClock(); });
-$("timerReset").onclick=()=>{ clearInterval(tInt); stopMusic(); dingDone=false; tRun=false; tLeft=tTotal; $("timerBox").classList.remove("on"); $("timerGo").textContent="Iniciar foco"; drawClock();
+$("timerReset").onclick=()=>{ clearInterval(tInt); tInt=null; stopMusic(); unlockScreen(); document.body.classList.remove("dim"); if($("dimBtn")) $("dimBtn").textContent="Atenuar pantalla"; dingDone=false; tRun=false; tLeft=tTotal; S.timer=null; save(); $("timerBox").classList.remove("on"); $("timerGo").textContent="Iniciar foco"; drawClock(); setMediaSession();
   $("timerTask").textContent="Elige cuánto y toca Iniciar"; };
 let focusId=null;
 function focusTask(){ if(focusId){ const ft=S.tasks.find(x=>x.id===focusId&&!x.done); if(ft) return ft; } if(S.priorityNow&&S.priorityNow.kind==="task"){ const t=S.tasks.find(x=>x.id===S.priorityNow.id&&!x.done); if(t) return t; }
@@ -537,22 +588,54 @@ function drawFocus(){ const donePct=tTotal?Math.round((1-tLeft/tTotal)*100):0;
 $("focusPause").onclick=()=>$("timerGo").click();
 $("focusExit").onclick=()=>$("focusOverlay").classList.remove("open");
 $("focusDone").onclick=()=>{ const t=focusTask(); if(t){ t.done=true; recordPrioDone("task",t); clearPriorityIf(t.id); logEv("task",t.t); }
-  clearInterval(tInt); stopMusic(); tRun=false; S.timer=null; playSound("task"); $("focusOverlay").classList.remove("open"); save(); renderAll();
+  clearInterval(tInt); tInt=null; stopMusic(); unlockScreen(); document.body.classList.remove("dim"); if($("dimBtn")) $("dimBtn").textContent="Atenuar pantalla"; tRun=false; S.timer=null; playSound("task"); $("focusOverlay").classList.remove("open"); save(); setMediaSession(); renderAll();
   candySay("¡Lo lograste, Luz! Tarea cumplida en foco. Candy está orgullosa de ti.",false); };
 $("focusCal").onclick=()=>{ const t=focusTask(); if(!t||!S.timer) return; const end=new Date(S.timer.endsAt), st=new Date(end.getTime()-60000);
   const F=d=>`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}T${String(d.getHours()).padStart(2,"0")}${String(d.getMinutes()).padStart(2,"0")}00`;
   const body=["BEGIN:VCALENDAR","VERSION:2.0","BEGIN:VEVENT","UID:luz-foco-"+Date.now()+"@luz","DTSTART:"+F(st),"DTEND:"+F(end),"SUMMARY:Termina tu foco: "+t.t.replaceAll(",","\,"),
    "BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","END:VALARM","BEGIN:VALARM","TRIGGER:-PT1M","ACTION:DISPLAY","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
   dlFile(new Blob([body],{type:"text/calendar"}),"aviso-fin-foco.ics"); toast("Aviso creado: ábrelo en el iPhone y sonará al terminar, aunque el celular esté bloqueado."); };
-$("timerGo").onclick=()=>{ if(tRun){ clearInterval(tInt); stopMusic(); tRun=false; $("timerGo").textContent="Seguir"; document.title="Luz · Hoy"; return; }
+let wakeLock=null;
+async function lockScreen(){ try{ if("wakeLock" in navigator) wakeLock=await navigator.wakeLock.request("screen"); }catch(e){ wakeLock=null; } }
+function unlockScreen(){ try{ if(wakeLock) wakeLock.release(); }catch(e){} wakeLock=null; }
+function setMediaSession(){ try{ if(!("mediaSession" in navigator)) return; const t=focusTask();
+  navigator.mediaSession.metadata=new MediaMetadata({ title:t?("Foco: "+t.t):"Foco de Luz", artist:"Luz · Hoy", album:"Temporizador de foco" });
+  navigator.mediaSession.setActionHandler("play",()=>{ if(!tRun) $("timerGo").click(); });
+  navigator.mediaSession.setActionHandler("pause",()=>{ if(tRun) $("timerGo").click(); });
+  try{ navigator.mediaSession.playbackState=tRun?"playing":"paused"; }catch(e){} }catch(e){} }
+function timerTick(){ if(S.timer&&S.timer.endsAt) tLeft=Math.max(0,Math.round((S.timer.endsAt-Date.now())/1000)); else tLeft--;
+  drawClock(); drawFocus();
+  if(tLeft===60&&!dingDone){ dingDone=true; playDing(); toast("Falta 1 minuto: último empujón, Luz."); candySay("Luz, falta un minuto. Último empujón, tú puedes.",false); }
+  if(tLeft<=0) finishTimer(); }
+function pauseTimer(){ clearInterval(tInt); tInt=null; stopMusic(); unlockScreen(); tRun=false;
+  if(S.timer){ S.timer.endsAt=Date.now()+Math.max(0,tLeft)*1000; save(); }
+  $("timerGo").textContent="Seguir"; document.title="Luz · Hoy"; setMediaSession(); }
+function finishTimer(){ clearInterval(tInt); tInt=null; stopMusic(); unlockScreen(); document.body.classList.remove("dim"); if($("dimBtn")) $("dimBtn").textContent="Atenuar pantalla";
+  S.timer=null; tRun=false; $("focusOverlay").classList.remove("open"); $("timerBox").classList.remove("on");
+  $("timerGo").textContent="Iniciar foco"; tLeft=tTotal; drawClock(); playSound("timer"); document.title="Luz · Hoy"; setMediaSession();
+  logEv("timer", focusTask()?focusTask().t:"Sesión de foco"); save(); renderTracker();
+  toast("Tiempo cumplido. Respira: marca tu avance o descansa 5 minutos."); }
+function recalcTimer(){ if(!S.timer||!S.timer.endsAt) return;
+  tLeft=Math.max(0,Math.round((S.timer.endsAt-Date.now())/1000)); drawClock();
+  if($("focusOverlay").classList.contains("open")) drawFocus();
+  if(tLeft<=0){ if(tRun) finishTimer(); else { S.timer=null; save(); toast("Tu temporizador terminó mientras no estabas: márcalo como logro cuando quieras."); } }
+  else if(tRun){ lockScreen(); setMediaSession(); } }
+$("timerGo").onclick=()=>{ if(tRun){ pauseTimer(); return; }
   const next=focusTask(); paintTimer(); $("timerTask").textContent=next?("En foco: "+next.t):"En foco: tu objetivo de hoy";
-  $("timerBox").classList.add("on"); $("timerGo").textContent="Pausar"; tRun=true; if(tLeft>60) dingDone=false; drawClock(); startMusic();
-  tInt=setInterval(()=>{ tLeft--; drawClock(); drawFocus(); if(S.timer) S.timer.endsAt=Date.now()+tLeft*1000;
-    if(tLeft===60&&!dingDone){ dingDone=true; playDing(); toast("Falta 1 minuto: último empujón, Luz."); candySay("Luz, falta un minuto. Último empujón, tú puedes.",false); }
-    if(tLeft<=0){ clearInterval(tInt); stopMusic(); S.timer=null; tRun=false; $("focusOverlay").classList.remove("open"); $("timerBox").classList.remove("on");
-    $("timerGo").textContent="Iniciar foco"; tLeft=tTotal; drawClock(); playSound("timer"); document.title="Luz · Hoy";
-    logEv("timer", focusTask()?focusTask().t:"Sesión de foco"); save(); renderTracker();
-    toast("Tiempo cumplido. Respira: marca tu avance o descansa 5 minutos."); } },1000); };
+  $("timerBox").classList.add("on"); $("timerGo").textContent="Pausar"; tRun=true; if(tLeft>60) dingDone=false;
+  S.timer={taskId:(next&&next.id)||(S.timer&&S.timer.taskId)||null,endsAt:Date.now()+Math.max(1,tLeft)*1000,total:tTotal}; save();
+  drawClock(); drawFocus(); startMusic(); lockScreen(); setMediaSession();
+  clearInterval(tInt); tInt=setInterval(timerTick,1000); };
+if($("dimBtn")) $("dimBtn").onclick=()=>{ const on=document.body.classList.toggle("dim"); $("dimBtn").textContent=on?"Aclarar pantalla":"Atenuar pantalla";
+  if(on) toast("Pantalla atenuada para ahorrar batería. Toca Aclarar para volver."); };
+function shortUrl(u){ try{ const x=new URL(u); return x.hostname.replace(/^www\.|^open\./,"")+x.pathname.split("/").filter(Boolean).slice(0,2).join("/"); }catch(e){ return u.slice(0,28); } }
+function renderSpotify(){ const box=$("spotList"); if(!box) return;
+  box.innerHTML=(S.spotify||[]).map((u,i)=>`<a class="btn plain small spotlink" href="${esc(u)}" target="_blank" rel="noopener">🎧 ${esc(shortUrl(u))}</a><button class="btn plain small" data-spotdel="${i}" type="button" aria-label="Quitar enlace">✕</button>`).join("")||"";
+  box.querySelectorAll("[data-spotdel]").forEach(b=>b.onclick=()=>{ S.spotify.splice(+b.dataset.spotdel,1); save(); renderSpotify(); }); }
+if($("spotAdd")) $("spotAdd").onclick=()=>{ let v=$("spotIn").value.trim(); if(!v){ toast("Pega primero el enlace de tu playlist."); return; }
+  if(!/^https?:\/\//i.test(v)) v="https://"+v;
+  S.spotify=S.spotify||[]; if(S.spotify.includes(v)){ toast("Ese enlace ya está guardado."); return; }
+  S.spotify.push(v); S.spotify=S.spotify.slice(0,10); $("spotIn").value=""; save(); renderSpotify(); toast("Playlist guardada. Ábrela cuando quieras tu música."); };
 function candyVoice(){ try{ const vs=speechSynthesis.getVoices().filter(v=>v.lang && v.lang.toLowerCase().startsWith("es"));
     return vs.find(v=>/mónica|monica|paulina|lucía|lucia|female|mujer/i.test(v.name))||vs[0]; }catch(e){ return null; } }
 try{ speechSynthesis.onvoiceschanged=()=>{}; }catch(e){}
@@ -635,9 +718,10 @@ $("cloudTest").onclick=()=>loadShared(true);
 $("cloudOff").onclick=()=>{ try{ localStorage.removeItem(APIKEY); }catch(e){} if($("apiBaseIn")) $("apiBaseIn").value=""; paintCloud(); toast("Modo solo este aparato: tus datos quedan guardados aquí."); };
 $("syncBtn").onclick=async()=>{ await loadShared(true);
   try{ const h=await (await fetch("/?check="+Date.now())).text();
-    if(!h.includes("Versión 34")){ toast("Hay una versión nueva: actualizando la app…"); location.replace("/?v="+Date.now()); } }catch(e){} };
+    if(!h.includes("Versión 35")){ toast("Hay una versión nueva: actualizando la app…"); location.replace("/?v="+Date.now()); } }catch(e){} };
 $("dashBtn").onclick=()=>{ openPanel("trackPanel"); $("trackPanel").scrollIntoView({behavior:"smooth",block:"start"}); };
-document.addEventListener("visibilitychange",()=>{ if(!document.hidden) loadShared(false); });
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ loadShared(false); recalcTimer(); } });
+window.addEventListener("pageshow",()=>recalcTimer());
 setInterval(()=>loadShared(false),15000);
 window.prepTalkFn=()=>{ const lines=["Hola Muse, ayúdame a ordenar mi cabeza, paso a paso y sin abrumarme.","",
   "Hoy: "+(S.goals.map(g=>(g.done?"✓ ":"· ")+g.t).join("; ")||"sin objetivos"),
@@ -665,7 +749,83 @@ $("exportBtn").onclick=()=>{ dlFile(new Blob([JSON.stringify(S,null,2)],{type:"a
 $("importIn").onchange=e=>{ const f=e.target.files[0]; if(!f)return; f.text().then(t=>{ try{ const d=JSON.parse(t); if(!d.goals||!d.dls||!d.tasks) throw 0; S=norm(d); save(); renderAll(); toast("Respaldo importado."); }catch(_){ toast("Ese archivo no es un respaldo válido."); } }); };
 if(S.timer&&S.timer.endsAt>Date.now()){ focusId=S.timer.taskId; tTotal=S.timer.total||tTotal; tLeft=Math.max(1,Math.round((S.timer.endsAt-Date.now())/1000)); }
   else if(S.timer){ S.timer=null; toast("Tu temporizador terminó mientras no estabas: márcalo como logro cuando quieras."); }
-  renderAll(); paintCloud(); candyPriorities(false); if($("musicBtn")) $("musicBtn").textContent="Música: "+(S.music?"sí":"no"); $("soundBtn").textContent="Sonido: "+(S.sound?"sí":"no"); loadShared();
+/* Menú saludable: solo-local v1, no entra a la nube */
+const MENU_KEY="luzHoyMenuV1";
+const MENU_MEALS=[["D","Desayuno"],["C","Comida"],["N","Cena"]];
+const MENU_GROUPS={V:"Verdulería",C:"Carnicería",A:"Abarrotes"};
+const MENU_WD=["L","M","X","J","V","S","D"], MENU_WD_LONG=["lunes","martes","miércoles","jueves","viernes","sábado","domingo"];
+const MENU_D=[
+{id:"D1",m:"D",n:"Huevos a la veracruzana light",kcal:385,p:26,c:36,f:13,fib:6,ing:[["2 huevos + 2 claras","A"],["2 jitomates saladet picados","V"],["1/4 de cebolla picada","V"],["1/2 chile jalapeño sin semillas","V"],["1 cucharadita de aceite de oliva","A"],["2 tortillas de maíz","A"],["Sal y pimienta","A"]],steps:["Calienta el aceite y sofríe cebolla, jitomate y jalapeño 4 minutos.","Bate huevos con claras, sal y pimienta; vacía al sartén.","Cocina a fuego medio moviendo suave hasta que cuaje.","Sirve con tortillas calientes."],kid:"sin chile y con el jitomate bien cocido; pica todo chiquito y ofrece 1 huevo revuelto con media tortilla en tiritas."},
+{id:"D2",m:"D",n:"Hot cakes de avena y plátano",kcal:420,p:28,c:58,f:8,fib:7,ing:[["1/2 taza de avena","A"],["1 plátano maduro","V"],["1 huevo + 2 claras","A"],["1/2 taza de yogur griego natural","A"],["1/2 taza de leche light","A"],["1 cucharadita de canela","A"],["1 cucharadita de miel","A"]],steps:["Licúa avena, plátano, huevo, claras, leche y canela.","Cocina porciones en sartén antiadherente 2 minutos por lado.","Sirve con yogur griego encima y un hilo de miel."],kid:"hazle 2 mini hot cakes sin miel encima; el plátano ya endulza y córtalos en cuadritos."},
+{id:"D3",m:"D",n:"Molletes integrales con panela",kcal:410,p:24,c:52,f:10,fib:9,ing:[["1 bolillo integral en mitades","A"],["1/2 taza de frijoles de olla molidos","A"],["80 g de queso panela rebanado","A"],["1 jitomate picado","V"],["1/4 de cebolla picada","V"],["Cilantro y limón","V"]],steps:["Unta los frijoles en las mitades de bolillo.","Corona con panela y gratina 5 minutos.","Sirve con pico de gallo y limón."],kid:"media mitad con frijoles y panela derretida, sin cebolla cruda; en trocitos fáciles de agarrar."},
+{id:"D4",m:"D",n:"Omelette de claras con champiñones",kcal:330,p:30,c:22,f:11,fib:4,ing:[["4 claras + 1 huevo","A"],["1 taza de champiñones rebanados","V"],["1 taza de espinaca","V"],["30 g de queso Oaxaca light","A"],["1 cucharadita de aceite de oliva","A"],["1 tortilla de maíz","A"]],steps:["Saltea champiñones y espinaca 3 minutos; reserva.","Vacía el huevo batido al sartén a fuego bajo.","Rellena con verduras y queso; dobla y sirve con tortilla."],kid:"relleno solo de queso y espinaca bien cocida, sin champiñón si aún no lo acepta; en cuadritos."},
+{id:"D5",m:"D",n:"Bowl de yogur griego con mango",kcal:360,p:24,c:48,f:8,fib:5,ing:[["1 taza de yogur griego natural","A"],["1 mango manila picado","V"],["3 cucharadas de amaranto tostado","A"],["5 mitades de nuez picadas","A"],["1 cucharadita de miel (opcional)","A"]],steps:["Vacía el yogur en un tazón.","Agrega mango, amaranto y nuez.","Endulza con miel solo si lo necesitas."],kid:"misma base con mango en cubitos y amaranto; omite la nuez entera y usa solo 1 cucharadita molida."},
+{id:"D6",m:"D",n:"Tacos de huevo con nopales",kcal:370,p:24,c:40,f:12,fib:8,ing:[["2 huevos batidos","A"],["2 nopales en cuadritos","V"],["1/4 de cebolla","V"],["30 g de queso fresco light","A"],["3 tortillas de maíz","A"],["Salsa verde al gusto","V"]],steps:["Cuece los nopales con cebolla 6 minutos; escurre.","Revuelve con el huevo en sartén hasta cuajar.","Sirve en tacos con queso fresco y salsa."],kid:"sin salsa y con nopales bien cocidos; 1 taco en tiritas con poco queso."},
+{id:"D7",m:"D",n:"Licuado tropical proteico",kcal:430,p:26,c:62,f:9,fib:7,ing:[["1 taza de leche light","A"],["1/2 taza de yogur griego","A"],["1 taza de mango o papaya","V"],["3 cucharadas de avena","A"],["2 rebanadas de pan integral tostado","A"],["1 cucharada de crema de cacahuate","A"]],steps:["Licúa leche, yogur, fruta y avena 1 minuto.","Sirve frío en vaso alto.","Acompaña con el pan untado de crema de cacahuate."],kid:"un vaso chico del mismo licuado; pan con capa delgada de crema de cacahuate."}];
+const MENU_C=[
+{id:"C1",m:"C",n:"Pescado a la veracruzana light",kcal:480,p:38,c:45,f:14,fib:6,ing:[["150 g de robalo o huachinango","C"],["2 jitomates picados","V"],["1/4 de cebolla en juliana","V"],["6 aceitunas verdes","A"],["1 cucharada de alcaparras","A"],["1 cucharadita de aceite de oliva","A"],["3/4 de taza de arroz integral cocido","A"]],steps:["Sofríe cebolla y jitomate 5 minutos; agrega aceitunas y alcaparras.","Acomoda el pescado sobre la salsa, tapa y cocina 8 minutos.","Sirve sobre arroz integral con la salsa encima."],kid:"pescado desmenuzado revisando espinas, con arroz y jitomate de la salsa; sin aceitunas ni alcaparras."},
+{id:"C2",m:"C",n:"Silpancho saludable",kcal:560,p:42,c:55,f:16,fib:6,ing:[["120 g de milanesa de res delgada","C"],["1/2 taza de arroz integral cocido","A"],["1 papa mediana en gajos","V"],["1 huevo","A"],["1 taza de ensalada de lechuga, jitomate y cebolla","V"],["1 cucharadita de aceite","A"],["Sal, pimienta y comino","A"]],steps:["Hornea la papa en gajos 25 minutos a 200 °C.","Sella la milanesa a la plancha 3 minutos por lado.","Estrella el huevo con poco aceite.","Arma el plato: arroz, papa, milanesa, huevo y ensalada."],kid:"milanesa en tiritas suaves, arroz, papa aplastada y huevo revuelto en vez de estrellado."},
+{id:"C3",m:"C",n:"Sopa de maní light",kcal:450,p:36,c:42,f:14,fib:5,ing:[["120 g de pechuga de pollo en cubos","C"],["2 cucharadas de maní tostado sin sal","A"],["1 papa en cubos","V"],["1 zanahoria en medias lunas","V"],["1/4 de cebolla","V"],["1/4 de taza de arroz","A"],["1 litro de caldo de pollo desgrasado","A"]],steps:["Cuece el pollo en el caldo 10 minutos; espuma.","Agrega papa, zanahoria, cebolla y arroz; cocina 15 minutos.","Licúa el maní con un poco de caldo y regrésalo a la olla 5 minutos."],kid:"sirve con pollo deshebrado y papa aplastada; el maní licuado está bien desde los 2 años en poca cantidad."},
+{id:"C4",m:"C",n:"Tacos de pescado al horno",kcal:470,p:36,c:52,f:10,fib:8,ing:[["150 g de tilapia o robalo","C"],["4 tortillas de maíz","A"],["1 taza de col morada rallada","V"],["1/2 taza de yogur griego","A"],["1 cucharadita de chipotle molido","A"],["Limón y cilantro","V"],["Sal y pimienta","A"]],steps:["Hornea el pescado con limón y sal 12 minutos a 200 °C.","Mezcla yogur con chipotle para el aderezo.","Arma los tacos con col, pescado y aderezo."],kid:"pescado desmenuzado sin chipotle (yogur solo), en 2 tortillas suaves con col finita."},
+{id:"C5",m:"C",n:"Pechuga a la plancha con nopales",kcal:500,p:44,c:42,f:14,fib:10,ing:[["150 g de pechuga de pollo","C"],["2 nopales","V"],["1/2 taza de frijoles de olla","A"],["1/4 de aguacate","V"],["2 tortillas de maíz","A"],["Limón, sal y pimienta","V"]],steps:["Sazona la pechuga y ásala 6 minutos por lado.","Asa los nopales junto al pollo.","Sirve con frijoles, aguacate y tortillas."],kid:"pollo en cubitos suaves, frijoles machacados y nopales bien cocidos; aguacate aplastado."},
+{id:"C6",m:"C",n:"Picadillo de pavo con verduras",kcal:480,p:38,c:44,f:14,fib:6,ing:[["150 g de carne molida de pavo","C"],["1 calabacita en cubos","V"],["1 zanahoria en cubos","V"],["1/2 papa en cubos","V"],["1 jitomate licuado","V"],["3/4 de taza de arroz cocido","A"],["Sal y pimienta","A"]],steps:["Dora el pavo desbaratándolo 6 minutos.","Agrega verduras y jitomate; tapa 12 minutos.","Sirve sobre arroz."],kid:"picadillo con verduras suaves y arroz; pica todo chiquito y revisa que no quede seco."},
+{id:"C7",m:"C",n:"Caldo de pollo con verduras",kcal:420,p:36,c:38,f:12,fib:6,ing:[["150 g de pollo, muslo sin piel","C"],["1 chayote en cubos","V"],["1 calabacita en medias lunas","V"],["1 zanahoria en rodajas","V"],["1/4 de taza de arroz","A"],["Limón y cilantro","V"],["Sal al gusto","A"]],steps:["Cuece el pollo en agua con sal 15 minutos; espuma.","Agrega arroz y verduras firmes 10 minutos.","Suma la calabacita 5 minutos más; sirve con limón."],kid:"pollo deshebrado con verduras suaves y poco caldo tibio; evita el chile por completo."},
+{id:"C8",m:"C",n:"Atún a la mexicana",kcal:440,p:40,c:48,f:8,fib:7,ing:[["2 latas de atún en agua escurrido","A"],["2 jitomates picados","V"],["1/4 de cebolla picada","V"],["1 chile serrano opcional","V"],["3/4 de taza de arroz cocido","A"],["2 tostadas horneadas","A"]],steps:["Sofríe cebolla, jitomate y chile 5 minutos.","Agrega el atún y cocina 3 minutos más.","Sirve con arroz y tostadas."],kid:"sin chile, con jitomate bien cocido; ofrece con arroz y media tostada en trozos."}];
+const MENU_N=[
+{id:"N1",m:"N",n:"Quesadillas de pollo integrales",kcal:380,p:32,c:34,f:12,fib:6,ing:[["2 tortillas integrales","A"],["100 g de pollo deshebrado","C"],["40 g de queso Oaxaca light","A"],["1 taza de ensalada verde","V"],["Limón","V"]],steps:["Rellena las tortillas con pollo y queso.","Dora en sartén 2 minutos por lado.","Sirve con ensalada y limón."],kid:"1 quesadilla con poco pollo y queso bien derretido, en triángulos; ensalada aparte."},
+{id:"N2",m:"N",n:"Ensalada César de pollo light",kcal:360,p:36,c:22,f:12,fib:4,ing:[["120 g de pechuga asada en tiras","C"],["2 tazas de lechuga romana","V"],["1/2 taza de yogur griego","A"],["1 cucharada de parmesano","A"],["4 crutones integrales","A"],["Limón y pimienta","V"]],steps:["Mezcla yogur, parmesano, limón y pimienta.","Integra lechuga y pollo con el aderezo.","Corona con crutones."],kid:"pollo en cubitos con lechuga finita y poco aderezo; crutón remojado si le cuesta masticar."},
+{id:"N3",m:"N",n:"Sopa de lentejas con panela",kcal:390,p:26,c:54,f:8,fib:12,ing:[["3/4 de taza de lentejas","A"],["1 jitomate licuado","V"],["1/4 de cebolla","V"],["1 zanahoria en cubos","V"],["50 g de panela en cubos","A"],["Comino y sal","A"]],steps:["Cuece lentejas con cebolla y zanahoria 20 minutos.","Agrega jitomate y comino 8 minutos más.","Sirve con cubos de panela encima."],kid:"lentejas suaves semi-machacadas con panela en cubitos; perfecta para él, sin picante."},
+{id:"N4",m:"N",n:"Tostadas de atún con aguacate",kcal:370,p:30,c:38,f:12,fib:8,ing:[["1 lata de atún en agua","A"],["3 tostadas horneadas","A"],["1/2 aguacate","V"],["1 jitomate picado","V"],["1/4 de cebolla morada","V"],["Limón","V"]],steps:["Mezcla atún con jitomate, cebolla y limón.","Unta aguacate en las tostadas.","Reparte la mezcla y sirve."],kid:"atún con aguacate sobre media tostada en trozos; cebolla muy finita o cocida."},
+{id:"N5",m:"N",n:"Omelette de claras con espinaca",kcal:320,p:28,c:26,f:10,fib:5,ing:[["4 claras + 1 huevo","A"],["1 taza de espinaca","V"],["1/2 taza de champiñones","V"],["30 g de queso fresco light","A"],["1 rebanada de pan integral tostado","A"]],steps:["Saltea espinaca y champiñones 3 minutos.","Agrega el huevo batido y cocina tapado 4 minutos.","Dobla con queso y acompaña con pan."],kid:"porción chica solo con espinaca y queso; pan en tiritas para remojar."},
+{id:"N6",m:"N",n:"Caldo de camarón ligero",kcal:340,p:32,c:34,f:8,fib:5,ing:[["120 g de camarón limpio","C"],["2 jitomates asados licuados","V"],["1 papa en cubos","V"],["1 cucharadita de chipotle","A"],["Epazote y cebolla","V"],["1/2 taza de arroz cocido opcional","A"]],steps:["Cuece papa en el jitomate licuado con agua 12 minutos.","Agrega camarón, chipotle y epazote 5 minutos.","Sirve con arroz si quieres cena más completa."],kid:"camarón bien cocido en trocitos, sin chipotle; con papa suave y poco caldo."},
+{id:"N7",m:"N",n:"Wrap de pavo y verduras",kcal:350,p:30,c:36,f:10,fib:5,ing:[["1 tortilla integral grande","A"],["4 rebanadas de jamón de pavo","C"],["40 g de panela","A"],["Lechuga, jitomate y pepino","V"],["1 cucharada de mostaza o yogur","A"]],steps:["Unta la tortilla y acomoda pavo, queso y verduras.","Enrolla apretado y parte a la mitad.","Dora 1 minuto por lado si lo quieres calientito."],kid:"medio wrap en rollitos chicos, con verduras finitas y sin mostaza fuerte."}];
+const MENU_RECIPES=[...MENU_D,...MENU_C,...MENU_N];
+const menuById={}; MENU_RECIPES.forEach(r=>menuById[r.id]=r);
+const menuByMeal=m=>MENU_RECIPES.filter(r=>r.m===m);
+const menuPick=(arr,not)=>{ const p=arr.filter(r=>r.id!==not), s=p.length?p:arr; return s[Math.floor(Math.random()*s.length)].id; };
+function menuGenDayIds(cur){ cur=cur||{}; return {D:menuPick(menuByMeal("D"),cur.D),C:menuPick(menuByMeal("C"),cur.C),N:menuPick(menuByMeal("N"),cur.N)}; }
+function menuShuf(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function menuGenWeekDays(){ const D=menuShuf(menuByMeal("D")), C=menuShuf(menuByMeal("C")), N=menuShuf(menuByMeal("N"));
+  return [0,1,2,3,4,5,6].map(i=>({D:D[i%D.length].id,C:C[i%C.length].id,N:N[i%N.length].id})); }
+function menuTotals(day){ const t={kcal:0,p:0,c:0,f:0,fib:0}; ["D","C","N"].forEach(k=>{ const r=menuById[day[k]]; if(!r) return;
+  t.kcal+=r.kcal; t.p+=r.p; t.c+=r.c; t.f+=r.f; t.fib+=r.fib; }); return t; }
+function menuShop(week){ const map=new Map();
+  week.forEach(d=>["D","C","N"].forEach(k=>{ const r=menuById[d[k]]; if(!r) return;
+    r.ing.forEach(x=>{ const key=x[1]+"|"+x[0], e=map.get(key)||{g:x[1],t:x[0],n:0}; e.n++; map.set(key,e); }); }));
+  return ["V","C","A"].map(g=>({g,items:[...map.values()].filter(e=>e.g===g).sort((a,b)=>a.t.localeCompare(b.t))})); }
+let MENU=null;
+function menuLoad(){ try{ MENU=JSON.parse(localStorage.getItem(MENU_KEY))||null; }catch(e){ MENU=null; }
+  if(!MENU||!Array.isArray(MENU.days)||MENU.days.length!==7) MENU=null;
+  if(MENU) MENU.days.forEach(d=>["D","C","N"].forEach(k=>{ if(!menuById[d[k]]) d[k]=menuByMeal(k)[0].id; }));
+  if(!MENU){ MENU={sel:(new Date().getDay()+6)%7,days:menuGenWeekDays(),checked:{}}; menuSave(); }
+  MENU.checked=MENU.checked||{}; }
+function menuSave(){ try{ localStorage.setItem(MENU_KEY,JSON.stringify(MENU)); }catch(e){} }
+function menuRenderStrip(){ const t=(new Date().getDay()+6)%7;
+  $("menuStrip").innerHTML=MENU.days.map((d,i)=>`<button class="mday${i===MENU.sel?" sel":""}${i===t?" today":""}" data-mday="${i}" type="button" aria-label="Ver menú del ${MENU_WD_LONG[i]}">${MENU_WD[i]}${i===t?" ·":""}</button>`).join("");
+  $("menuStrip").querySelectorAll("[data-mday]").forEach(b=>b.onclick=()=>{ MENU.sel=+b.dataset.mday; menuSave(); menuRender(); }); }
+function menuRenderCards(){ const day=MENU.days[MENU.sel];
+  $("menuCards").innerHTML=MENU_MEALS.map(([k,label])=>{ const r=menuById[day[k]];
+    return `<article class="meal"><p class="mtag">${label}</p><h3>${esc(r.n)}</h3><p class="mmac"><b>${r.kcal} kcal</b> · P ${r.p}g · C ${r.c}g · G ${r.f}g · Fibra ${r.fib}g</p><div class="mini"><button class="btn plain small" data-mrec="${r.id}" type="button" aria-expanded="false">Ver receta ▾</button><button class="btn plain small" data-mswap="${k}" type="button">Cambiar</button></div><div class="panel" id="mrec-${r.id}"><ul class="ming">${r.ing.map(x=>`<li>${esc(x[0])}</li>`).join("")}</ul><ol class="mstep">${r.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol><p class="mkid"><b>Para tu niño de 2 años:</b> ${esc(r.kid)}</p></div></article>`; }).join("");
+  $("menuCards").querySelectorAll("[data-mrec]").forEach(b=>b.onclick=()=>{ const p=$("mrec-"+b.dataset.mrec); if(!p) return;
+    const o=p.classList.toggle("open"); b.setAttribute("aria-expanded",o); b.textContent=o?"Ocultar receta ▴":"Ver receta ▾"; });
+  $("menuCards").querySelectorAll("[data-mswap]").forEach(b=>b.onclick=()=>{ const k=b.dataset.mswap, day2=MENU.days[MENU.sel];
+    day2[k]=menuPick(menuByMeal(k),day2[k]); menuSave(); menuRender(); toast("Cambié tu "+(k==="D"?"desayuno":k==="C"?"comida":"cena")+" por otra opción rica."); }); }
+function menuRenderShop(){ const groups=menuShop(MENU.days);
+  $("menuShop").innerHTML=groups.map(g=>`<div><h4>${MENU_GROUPS[g.g]}</h4>${g.items.map(e=>{ const key=g.g+"|"+e.t, on=!!MENU.checked[key];
+    return `<label class="sitem${on?" done":""}"><input type="checkbox" data-shop="${esc(key)}"${on?" checked":""}><span class="txt">${esc(e.t)}${e.n>1?` <span class="sub">×${e.n}</span>`:""}</span></label>`; }).join("")||'<p class="note">Nada aquí esta semana.</p>'}</div>`).join("");
+  $("menuShop").querySelectorAll("[data-shop]").forEach(c=>c.onchange=()=>{ const k=c.dataset.shop;
+    if(c.checked) MENU.checked[k]=true; else delete MENU.checked[k]; menuSave();
+    const lab=c.closest?c.closest("label"):null; if(lab) lab.classList.toggle("done",c.checked); }); }
+function menuRenderPill(){ const t=menuTotals(MENU.days[MENU.sel]);
+  $("menuPill").textContent=["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"][MENU.sel]+" · "+t.kcal+" kcal · P "+t.p+"g · C "+t.c+"g · G "+t.f+"g · Fibra "+t.fib+"g"; }
+function menuRender(){ menuRenderStrip(); menuRenderCards(); menuRenderShop(); menuRenderPill(); }
+function menuInit(){ menuLoad(); menuRender();
+  if($("btnMenuDay")) $("btnMenuDay").onclick=()=>{ MENU.days[MENU.sel]=menuGenDayIds(MENU.days[MENU.sel]); menuSave(); menuRender(); toast("Nuevo menú para este día."); };
+  if($("btnMenuWeek")) $("btnMenuWeek").onclick=()=>{ MENU.days=menuGenWeekDays(); MENU.checked={}; menuSave(); menuRender(); toast("Semana nueva: tu lista de súper se reconstruyó."); };
+  if($("btnShopClear")) $("btnShopClear").onclick=()=>{ MENU.checked={}; menuSave(); menuRenderShop(); }; }
+window.__luzMenu={recipes:MENU_RECIPES,byMeal:menuByMeal,genDay:menuGenDayIds,genWeek:menuGenWeekDays,totals:menuTotals,shop:menuShop,state:()=>MENU};
+menuInit();
+  renderAll(); paintCloud(); candyPriorities(false); if($("musicBtn")) $("musicBtn").textContent="Música: "+(S.music?"sí":"no"); $("soundBtn").textContent="Sonido: "+(S.sound?"sí":"no"); setMediaSession(); loadShared();
 </script>
 
 </body>

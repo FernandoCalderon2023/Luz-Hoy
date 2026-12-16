@@ -18,6 +18,7 @@ const sandbox = {
   navigator: { userAgent: "test", clipboard: { writeText: async () => {} } },
   location: { protocol: "file:" }, fetch: async () => { throw new Error("offline"); },
   Blob: class {}, URL: { createObjectURL: () => "blob:x", revokeObjectURL: () => {} },
+  addEventListener: () => {},
 };
 sandbox.window = sandbox;
 sandbox.document = { getElementById: id => els[id] || (els[id] = new El()), querySelectorAll: () => [], createElement: () => new El(), addEventListener: () => {} };
