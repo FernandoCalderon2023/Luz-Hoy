@@ -676,8 +676,8 @@ function renderAlarm(){ const card=$("taskCard"), banner=$("alarmBanner"); if(!c
   const waitUntil=Math.max(S.alarm.since+3*60000, S.alarm.until||0);
   if(Date.now()>=waitUntil){ banner.innerHTML="<b>Aún faltan los pasitos de tu objetivo.</b> Están sugeridos en Hoy: elige, edita o borra — toma un minuto.";
     banner.style.display="block"; $("waitModal").classList.add("open"); } }
-$("waitNow").onclick=()=>{ $("waitModal").classList.remove("open"); window.scrollTo({top:0,behavior:"smooth"}); toast("Aquí están: revisa las sugerencias bajo tu objetivo."); };
-$("waitLater").onclick=()=>{ if(S.alarm){ S.alarm.until=Date.now()+10*60000; S.alarmV=Date.now(); save(); } $("waitModal").classList.remove("open"); $("alarmBanner").style.display="none"; toast("Pospuesto 10 minutos. Tareas sigue resaltada para que no se pierda."); };
+if($("waitNow")) $("waitNow").onclick=()=>{ $("waitModal").classList.remove("open"); window.scrollTo({top:0,behavior:"smooth"}); toast("Aquí están: revisa las sugerencias bajo tu objetivo."); };
+if($("waitLater")) $("waitLater").onclick=()=>{ if(S.alarm){ S.alarm.until=Date.now()+10*60000; S.alarmV=Date.now(); save(); } $("waitModal").classList.remove("open"); $("alarmBanner").style.display="none"; toast("Pospuesto 10 minutos. Tareas sigue resaltada para que no se pierda."); };
 setInterval(renderAlarm,20000);
 function renderTracker(){ const stats=$("trackStats"); if(!stats) return;
   const dayKey=d=>d.toISOString().slice(0,10), todayK=dayKey(new Date());
@@ -745,8 +745,8 @@ window.reduceTalkFn=()=>{ let v=$("talkIn").value.trim();
   toast("Mensaje reducido y listo para copiar."); };
 window.copyTalkFn=async()=>{ const v=$("talkIn").value.trim(); if(!v){ toast("Primero prepara o escribe tu mensaje."); return; }
   await copyText(v); showTalk(v); toast("Copiado. Si abres Muse, pégalo ahí; aquí todo queda guardado."); };
-$("exportBtn").onclick=()=>{ dlFile(new Blob([JSON.stringify(S,null,2)],{type:"application/json"}),"luz-respaldo.json"); toast("Respaldo creado. Guárdalo en iCloud Drive."); };
-$("importIn").onchange=e=>{ const f=e.target.files[0]; if(!f)return; f.text().then(t=>{ try{ const d=JSON.parse(t); if(!d.goals||!d.dls||!d.tasks) throw 0; S=norm(d); save(); renderAll(); toast("Respaldo importado."); }catch(_){ toast("Ese archivo no es un respaldo válido."); } }); };
+if($("exportBtn")) $("exportBtn").onclick=()=>{ dlFile(new Blob([JSON.stringify(S,null,2)],{type:"application/json"}),"luz-respaldo.json"); toast("Respaldo creado. Guárdalo en iCloud Drive."); };
+if($("importIn")) $("importIn").onchange=e=>{ const f=e.target.files[0]; if(!f)return; f.text().then(t=>{ try{ const d=JSON.parse(t); if(!d.goals||!d.dls||!d.tasks) throw 0; S=norm(d); save(); renderAll(); toast("Respaldo importado."); }catch(_){ toast("Ese archivo no es un respaldo válido."); } }); };
 if(S.timer&&S.timer.endsAt>Date.now()){ focusId=S.timer.taskId; tTotal=S.timer.total||tTotal; tLeft=Math.max(1,Math.round((S.timer.endsAt-Date.now())/1000)); }
   else if(S.timer){ S.timer=null; toast("Tu temporizador terminó mientras no estabas: márcalo como logro cuando quieras."); }
 /* Menú saludable: solo-local v1, no entra a la nube */

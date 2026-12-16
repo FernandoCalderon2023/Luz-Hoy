@@ -12,6 +12,7 @@ class El {
   querySelectorAll() { return []; } setAttribute() {} removeAttribute() {} addEventListener() {} focus() {} click() {}
 }
 const els = {};
+const KNOWN_IDS = new Set([...html.matchAll(/id="([A-Za-z0-9_-]+)"/g)].map(m => m[1]));
 const sandbox = {
   console, structuredClone, setTimeout, clearTimeout, setInterval: () => 0, clearInterval: () => {},
   localStorage: { _o: {}, getItem(k) { return this._o[k] ?? null; }, setItem(k, v) { this._o[k] = v; } },
@@ -21,7 +22,7 @@ const sandbox = {
   addEventListener: () => {},
 };
 sandbox.window = sandbox;
-sandbox.document = { getElementById: id => els[id] || (els[id] = new El()), querySelectorAll: () => [], createElement: () => new El(), addEventListener: () => {} };
+sandbox.document = { getElementById: id => KNOWN_IDS.has(id) ? (els[id] || (els[id] = new El())) : null, querySelectorAll: () => [], createElement: () => new El(), addEventListener: () => {} };
 vm.createContext(sandbox);
 vm.runInContext(script, sandbox);
 
