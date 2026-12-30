@@ -211,7 +211,7 @@ body.dim #focusName,body.dim #gainTxt{color:#cbbbdc!important}
 #timerBox.compact{padding:8px 10px}
 #timerBox.compact #clock{font-size:20px}
 @media(min-width:920px){body.hasSideTimer{padding-right:236px}#timerBox{position:fixed;right:12px;top:100px;width:212px;z-index:15;margin:0;max-height:calc(100vh - 120px);overflow:auto}}
-@media(max-width:919px){#timerBox{position:fixed;left:12px;right:12px;bottom:12px;z-index:15;margin:0;max-height:46vh;overflow:auto}body.hasSideTimer{padding-bottom:180px}#menuPill{top:12px;bottom:auto}#forgetFloat{bottom:190px}}
+@media(max-width:919px){#timerBox{position:fixed;left:12px;right:12px;bottom:12px;z-index:15;margin:0;max-height:46vh;overflow:auto}body.hasSideTimer{padding-bottom:180px}#menuPill{top:12px;bottom:auto;max-width:44vw;font-size:11px}#forgetFloat{bottom:190px}}
 #timerBox .clock{font-variant-numeric:tabular-nums}
 #calPanel.open{position:sticky;top:12px;z-index:5;background:#fff;border-radius:16px;padding:6px 8px;box-shadow:0 6px 18px rgba(190,120,130,.12)}
 /* Tema cerrado: colores profundos en todo */
@@ -310,6 +310,31 @@ button.day:hover{background:#332b42}
 .stat{border-color:#3c3449}
 #calPanel.open{background:#262130}
 header details{background:#241f2e!important;border-color:#3c3449!important}
+/* Vista principal: tablero + día juntos, semana + mes al deslizar */
+.mainGrid,.semGrid{display:grid;gap:14px;grid-template-columns:1fr}
+.deckHint{display:none}
+@media(min-width:920px){
+ #deck{display:contents}
+ .mainGrid{grid-template-columns:minmax(0,1fr) 350px;align-items:start}
+ .semGrid{grid-template-columns:minmax(0,1fr) 330px;align-items:start}
+ #boardPane .kcol{max-height:calc(100vh - 320px);min-height:200px;overflow-y:auto}
+ #dayPane #agendaHours{max-height:calc(100vh - 430px);min-height:200px;overflow-y:auto}
+}
+@media(max-width:919px){
+ #deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:6px}
+ #deck>section{flex:0 0 94%;scroll-snap-align:center;margin:0}
+ .deckHint{display:block}
+ #boardPane .kcol{max-height:50vh;overflow-y:auto}
+ #dayPane #agendaHours{max-height:48vh;overflow-y:auto}
+}
+.tbtn{background:none;border:0;padding:0;font:inherit;font-weight:600;text-align:left;color:inherit;cursor:pointer;line-height:1.4;overflow-wrap:anywhere}
+.hitem{flex-wrap:wrap}
+.dur{flex:1 1 100%;height:6px;border-radius:99px;background:rgba(127,127,160,.28);overflow:hidden;margin-top:6px}
+.dur i{display:block;height:100%;border-radius:99px}
+.hrow.past{filter:saturate(.2);opacity:.55}
+.hrow.now .hh{color:#4aa39a;font-weight:800}
+#detailBox input[type=number]{background:#221d2b;border:1px solid #4a3f5c;color:#eae4f4;border-radius:10px;padding:5px 6px;font:inherit;font-size:13px}
+#detailBox .item input[type=text]{flex:1;min-width:0}
 </style>
 </head>
 <body>
@@ -319,7 +344,8 @@ header details{background:#241f2e!important;border-color:#3c3449!important}
     <p class="date" id="todayLine"></p>
     <p class="focus" id="focusMsg"></p>
     <p id="weekBadge" role="status"></p>
-    <div class="syncrow" style="margin-top:12px"><button class="btn" id="syncBtn" type="button">↻ Actualizar</button><button class="btn plain" id="soundBtn" type="button">Sonido: sí</button><button class="btn plain" id="dashBtn" type="button">Dashboard</button><button class="btn plain" id="resetBtn" type="button">Empezar de cero</button><span class="sub" id="syncTxt">Versión 38 · Funciona aunque el Mac esté apagado</span></div>
+    <p class="sub" id="officialHint" style="display:none"></p>
+    <div class="syncrow" style="margin-top:12px"><button class="btn" id="syncBtn" type="button">↻ Actualizar</button><button class="btn plain" id="soundBtn" type="button">Sonido: sí</button><button class="btn plain" id="dashBtn" type="button">Dashboard</button><button class="btn plain" id="resetBtn" type="button">Empezar de cero</button><span class="sub" id="syncTxt">Versión 39 · Funciona aunque el Mac esté apagado</span></div>
     <details style="margin-top:8px;background:#f6f1fd;border:1px solid #e3d8f3;border-radius:12px;padding:9px 12px"><summary class="sub" style="cursor:pointer">☁️ Conexión en la nube <span id="cloudState">· sin configurar</span></summary>
       <div class="addrow" style="margin-top:8px"><input id="apiBaseIn" placeholder="https://tu-app.vercel.app" autocomplete="off" aria-label="Dirección de la nube"><input id="apiTokIn" placeholder="Clave (si la pusiste)" autocomplete="off" style="max-width:150px" aria-label="Clave de la nube"></div>
       <div class="mini"><button class="btn" id="cloudSave" type="button">Guardar conexión</button><button class="btn plain" id="cloudTest" type="button">Probar</button><button class="btn plain" id="cloudOff" type="button">Solo este aparato</button></div>
@@ -342,44 +368,60 @@ header details{background:#241f2e!important;border-color:#3c3449!important}
   <div id="toast" role="status"></div>
   <div id="alarmBanner" role="alert"></div>
 
-  <section class="card" id="boardCard" aria-label="Tablero">
-    <div class="row"><div><h2>Mi tablero</h2><p class="sub">Tareas → Semana → Día → Hecho. Lo hecho se mueve solo.</p></div></div>
-    <div id="dayLoad"></div>
-    <div class="kanban" id="kanban"></div>
-    <form class="addrow" id="boardForm"><input id="boardIn" placeholder="Nueva tarea al inbox…" maxlength="90" autocomplete="off"><button class="btn" type="submit">Añadir</button></form>
-  </section>
-
-  <section class="card" aria-label="Agenda de hoy">
-    <div class="row"><div><h2>Agenda de hoy</h2><p class="sub" id="agendaDate"></p></div>
-      <button class="btn" data-tog="agendaPanel" aria-expanded="true">Ver <span class="chev">▾</span></button></div>
-    <div class="panel open" id="agendaPanel">
-      <h3 class="ah">Mis 3 prioridades</h3>
-      <div class="car" id="agendaPrio"></div>
-      <h3 class="ah">Lo que NO debo olvidar</h3>
-      <div class="list" id="agendaForget" style="margin-top:6px"></div>
-      <form class="addrow" id="forgetForm"><input id="forgetIn" placeholder="No debo olvidar…" maxlength="90" autocomplete="off"><button class="btn" type="submit">Añadir</button></form>
-      <div class="corner" id="agendaCorner"></div>
-      <div class="mini"><button class="btn plain small" id="btnAutoHours" type="button">✨ Acomodar horas solo</button><button class="btn plain small" id="btnExpDay" type="button">📅 Día al calendario</button><button class="btn plain small" id="btnExpSun" type="button">🔔 Recordatorio dominical</button><button class="btn plain small" id="btnExpCSV" type="button">💰 Gastos CSV</button></div>
-      <h3 class="ah">Mi día por horas</h3>
-      <div id="agendaTray"></div>
-      <div id="agendaHours"></div>
-      <form class="addrow" id="agendaForm"><input id="agendaIn" placeholder="Nueva tarea…" maxlength="90" autocomplete="off"><select id="agendaHour" aria-label="Hora"></select><button class="btn" type="submit">Añadir</button></form>
-      <h3 class="ah">Mi semana completa</h3>
-      <div class="car" id="agendaWeek"></div>
+  <div id="deck">
+  <section class="card" id="vistaMain" aria-label="Vista principal">
+    <div class="mainGrid">
+      <div id="boardPane">
+        <div class="row"><div><h2>Mi tablero</h2><p class="sub">Tareas → Semana → Día → Hecho. Toca una tarjeta para verla y editarla.</p></div></div>
+        <div id="dayLoad"></div>
+        <div class="kanban" id="kanban"></div>
+        <form class="addrow" id="boardForm"><input id="boardIn" placeholder="Nueva tarea al inbox…" maxlength="90" autocomplete="off"><button class="btn" type="submit">Añadir</button></form>
+        <p class="sub deckHint">Desliza → para ver tu semana y el calendario</p>
+      </div>
+      <div id="dayPane">
+        <div class="row"><div><h2>Agenda de hoy</h2><p class="sub" id="agendaDate"></p></div>
+          <button class="btn" data-tog="agendaPanel" aria-expanded="true">Ver <span class="chev">▾</span></button></div>
+        <div class="panel open" id="agendaPanel">
+          <h3 class="ah">Mis 3 prioridades</h3>
+          <div class="car" id="agendaPrio"></div>
+          <h3 class="ah">Lo que NO debo olvidar</h3>
+          <div class="list" id="agendaForget" style="margin-top:6px"></div>
+          <form class="addrow" id="forgetForm"><input id="forgetIn" placeholder="No debo olvidar…" maxlength="90" autocomplete="off"><button class="btn" type="submit">Añadir</button></form>
+          <div class="corner" id="agendaCorner"></div>
+          <div class="mini"><button class="btn plain small" id="btnAutoHours" type="button">✨ Acomodar horas solo</button><button class="btn plain small" id="btnExpDay" type="button">📅 Día al calendario</button><button class="btn plain small" id="btnExpSun" type="button">🔔 Recordatorio dominical</button><button class="btn plain small" id="btnExpCSV" type="button">💰 Gastos CSV</button></div>
+          <h3 class="ah">Mi día por horas</h3>
+          <div id="agendaTray"></div>
+          <div id="agendaHours"></div>
+          <form class="addrow" id="agendaForm"><input id="agendaIn" placeholder="Nueva tarea…" maxlength="90" autocomplete="off"><select id="agendaHour" aria-label="Hora"></select><button class="btn" type="submit">Añadir</button></form>
+        </div>
+      </div>
     </div>
   </section>
+  <section class="card" id="vistaSem" aria-label="Semana y mes">
+    <div class="semGrid">
+      <div id="weekPane">
+        <h3 class="ah">Mi semana completa</h3>
+        <div class="car" id="agendaWeek"></div>
+        <p class="sub deckHint">← Desliza para volver al tablero y tu día</p>
+      </div>
+      <div id="calPane">
+        <div class="row"><span class="sub">Calendario mensual</span>
+          <button class="btn plain" data-tog="calPanel" aria-expanded="true">Ocultar <span class="chev">▾</span></button></div>
+        <div class="panel open" id="calPanel">
+          <div class="cal-head"><button class="nav" id="prev" aria-label="Mes anterior">‹</button><span class="month" id="monthLabel"></span><button class="nav" id="next" aria-label="Mes siguiente">›</button></div>
+          <div class="grid" id="grid" aria-label="Mini calendario"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div>
   <div id="forgetFloat" aria-live="polite"></div>
 
   <section class="card w-fechas" aria-label="Fechas límite">
     <div class="row"><div><h2>Fechas límite</h2><p class="sub" id="nextLine"></p></div>
       <button class="btn" data-tog="dlPanel" aria-expanded="true">Ver <span class="chev">▾</span></button></div>
     <div class="panel open" id="dlPanel">
-      <div class="row" style="margin-top:14px"><span class="sub">Cuánto falta, de un vistazo</span>
-        <button class="btn plain" data-tog="calPanel" aria-expanded="false">Mini calendario <span class="chev">▾</span></button></div>
-      <div class="panel open" id="calPanel">
-        <div class="cal-head"><button class="nav" id="prev" aria-label="Mes anterior">‹</button><span class="month" id="monthLabel"></span><button class="nav" id="next" aria-label="Mes siguiente">›</button></div>
-        <div class="grid" id="grid" aria-label="Mini calendario"></div>
-      </div>
+      <p class="sub" style="margin-top:14px">Cuánto falta, de un vistazo (el calendario mensual vive arriba, junto a tu semana).</p>
       <div class="board" id="stateBoard"></div>
       <div class="list" id="dls"></div>
       <form class="addrow" id="dlForm"><input id="dlIn" placeholder="Qué vence…" maxlength="80" autocomplete="off"><input id="dlDate" type="date" style="flex:0 1 145px"><button class="btn" type="submit">Añadir</button></form>
@@ -473,6 +515,7 @@ header details{background:#241f2e!important;border-color:#3c3449!important}
 <div id="failModal" class="gate" role="dialog" aria-modal="true" aria-label="No salió bien"><div class="modal"><h3>No salió bien 😔</h3><p>Cuéntame por qué, para que la próxima vez te avise a tiempo.</p><textarea id="failReason" placeholder="¿Por qué no salió? (obligatorio)"></textarea><div class="mini" style="margin-top:10px"><button class="btn" id="failOk" type="button">Guardar y aprender</button><button class="btn plain" id="failNo" type="button">Cancelar</button></div></div></div>
 <div id="travelModal" class="gate" role="dialog" aria-modal="true" aria-label="Planear viaje"><div class="modal" id="travelBox"></div></div>
 <div id="focusModal" class="gate" role="dialog" aria-modal="true" aria-label="Elegir tiempo de foco"><div class="modal"><h3>▶ Enfocar</h3><p id="focusPickName" style="font-size:14px"></p><p class="sub">¿Cuánto tiempo le das? (propuesto según la tarea, tú decides)</p><div class="mini" id="focusPickBtns"></div><div class="addrow"><input id="focusPickMin" type="number" min="1" max="240" style="max-width:90px" placeholder="min" aria-label="Minutos personalizados"><button class="btn" id="focusPickGo" type="button">Iniciar</button><button class="btn plain" id="focusPickNo" type="button">Cancelar</button></div></div></div>
+<div id="detailModal" class="gate" role="dialog" aria-modal="true" aria-label="Detalle"><div class="modal" id="detailBox"></div></div>
 <div id="focusOverlay" role="dialog" aria-modal="true" aria-label="Modo foco">
   <div><div class="emoji" id="focusEmoji">🌱</div>
   <p class="sub">Estás ganando tiempo en:</p><h2 id="focusName" style="font-size:20px"></h2>
@@ -988,7 +1031,7 @@ $("cloudTest").onclick=()=>loadShared(true);
 $("cloudOff").onclick=()=>{ try{ localStorage.removeItem(APIKEY); }catch(e){} if($("apiBaseIn")) $("apiBaseIn").value=""; paintCloud(); toast("Modo solo este aparato: tus datos quedan guardados aquí."); };
 $("syncBtn").onclick=async()=>{ await loadShared(true);
   try{ const h=await (await fetch("/?check="+Date.now())).text();
-    if(!h.includes("Versión 38")){ toast("Hay una versión nueva: actualizando la app…"); location.replace("/?v="+Date.now()); } }catch(e){} };
+    if(!h.includes("Versión 39")){ toast("Hay una versión nueva: actualizando la app…"); location.replace("/?v="+Date.now()); } }catch(e){} };
 $("dashBtn").onclick=()=>{ openPanel("trackPanel"); $("trackPanel").scrollIntoView({behavior:"smooth",block:"start"}); };
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ loadShared(false); recalcTimer(); } });
 window.addEventListener("pageshow",()=>recalcTimer());
@@ -1165,10 +1208,12 @@ function agendaRenderFloat(){ const box=$("forgetFloat"); if(!box) return;
 function agendaHourOpts(sel){ return `<option value="">Sin hora</option>`+AGENDA_HOURS.map(h=>`<option value="${h}"${sel==h?" selected":""}>${h}:00</option>`).join(""); }
 function agendaSetHour(id,h){ if(h) AGENDA.hours[id]=h; else delete AGENDA.hours[id]; agendaSave(); agendaRender(); }
 function agendaTaskRow(t,cook){ if(cook) return `<div class="hitem cook"><span class="tchip">${cook.h}</span><span class="txt">🍳 ${esc(cook.t)}</span></div>`;
-  const g=t.goalId?S.goals.find(x=>x.id===t.goalId):null;
-  return `<div class="hitem obj" style="background:${PASTEL(g?(g.color||t.color):t.color)}"><input type="checkbox" data-at="${t.id}"><span class="txt">${esc(t.t)}</span>${t.est?`<span class="tchip">⏱ ${t.est}′</span>`:""}<button class="btn iconbtn" data-atf="${t.id}" type="button" title="Enfocar con temporizador" aria-label="Enfocar">▶</button></div>`; }
-function agendaGoalCard(g){ const subs=S.tasks.filter(t=>t.goalId===g.id&&!t.done);
-  return `<div class="hitem obj" style="display:block;background:${PASTEL(g.color)}"><div style="display:flex;gap:7px;align-items:center"><input type="checkbox" data-ag="${g.id}"><span class="txt"><b>${esc(g.t)}</b></span><span class="sub">objetivo</span></div>${subs.map(t=>`<div style="display:flex;gap:7px;align-items:center;margin-top:6px;padding-left:26px"><input type="checkbox" data-at="${t.id}"><span class="txt">${esc(t.t)}</span>${t.est?`<span class="tchip">⏱ ${t.est}′</span>`:""}<button class="btn iconbtn" data-atf="${t.id}" type="button" title="Enfocar" aria-label="Enfocar">▶</button></div>`).join("")||'<p class="sub" style="padding-left:26px">Sin subtareas pendientes.</p>'}</div>`; }
+  const g=t.goalId?S.goals.find(x=>x.id===t.goalId):null, gc=g?(g.color||t.color):t.color, est=t.est||25;
+  const w=Math.max(12,Math.min(100,Math.round(est/60*100)));
+  return `<div class="hitem obj" style="background:${PASTEL(gc)}"><input type="checkbox" data-at="${t.id}"><span class="txt">${esc(t.t)}</span><span class="tchip">⏱ ${est}′${est>60?" ≈"+(Math.round(est/60*10)/10)+"h":""}</span><button class="btn iconbtn" data-atf="${t.id}" type="button" title="Enfocar con temporizador" aria-label="Enfocar">▶</button><span class="dur"><i style="width:${w}%;background:${gc}"></i></span></div>`; }
+function agendaGoalCard(g){ const inboxSubs=S.tasks.filter(t=>t.goalId===g.id&&!t.done&&!AGENDA.hours[t.id]);
+  const anySubs=S.tasks.some(t=>t.goalId===g.id&&!t.done);
+  return `<div class="hitem obj" style="display:block;background:${PASTEL(g.color)}"><div style="display:flex;gap:7px;align-items:center"><input type="checkbox" data-ag="${g.id}"><span class="txt"><b>${esc(g.t)}</b></span><span class="sub">objetivo</span></div>${inboxSubs.map(t=>`<div style="display:flex;gap:7px;align-items:center;margin-top:6px;padding-left:26px"><input type="checkbox" data-at="${t.id}"><span class="txt">${esc(t.t)}</span>${t.est?`<span class="tchip">⏱ ${t.est}′</span>`:""}<button class="btn iconbtn" data-atf="${t.id}" type="button" title="Enfocar" aria-label="Enfocar">▶</button></div>`).join("")||(anySubs?'<p class="sub" style="padding-left:26px">Sus pasitos ya están en tus horas.</p>':'<p class="sub" style="padding-left:26px">Sin subtareas pendientes.</p>')}</div>`; }
 function agendaWireItems(root){ root.querySelectorAll("[data-at]").forEach(c=>c.onchange=()=>{ if(!c.checked) return;
     agendaComplete("task",S.tasks.find(x=>x.id===c.dataset.at)); agendaRender(); });
   root.querySelectorAll("[data-ag]").forEach(c=>c.onchange=()=>{ if(!c.checked) return;
@@ -1176,13 +1221,17 @@ function agendaWireItems(root){ root.querySelectorAll("[data-at]").forEach(c=>c.
   root.querySelectorAll("[data-atf]").forEach(b=>b.onclick=()=>{ const t=S.tasks.find(x=>x.id===b.dataset.atf); if(t) startFocus(t); });
   root.querySelectorAll("[data-ahour]").forEach(s=>s.onchange=()=>agendaSetHour(s.dataset.ahour,s.value||null)); }
 function agendaRenderHours(){ const tray=$("agendaTray"), box=$("agendaHours"); if(!tray||!box) return;
-  const cook=agendaTodayCooking();
-  const solo=S.tasks.filter(t=>!t.done&&!t.goalId), goals=S.goals.filter(g=>!g.done);
-  const at=h=>({cook:cook.filter(c=>c.row===h),items:[...solo.filter(t=>AGENDA.hours[t.id]==h),...goals.filter(g=>AGENDA.hours[g.id]==h)]});
-  const untray=[...solo.filter(t=>!AGENDA.hours[t.id]),...goals.filter(g=>!AGENDA.hours[g.id])];
+  const cook=agendaTodayCooking(), goals=S.goals.filter(g=>!g.done);
+  let changed=false;
+  S.tasks.filter(t=>!t.done&&(t.col==="dia"||t.col==="semana")&&!AGENDA.hours[t.id]).forEach(t=>{ ensureEst(t); const h=firstFreeHour(); if(h!=null){ AGENDA.hours[t.id]=h; changed=true; } });
+  if(changed) agendaSave();
+  const placed=S.tasks.filter(t=>!t.done&&AGENDA.hours[t.id]);
+  const at=h=>({cook:cook.filter(c=>c.row===h),items:[...placed.filter(t=>AGENDA.hours[t.id]==h),...goals.filter(g=>AGENDA.hours[g.id]==h)]});
+  const untray=[...S.tasks.filter(t=>!t.done&&!AGENDA.hours[t.id]),...goals.filter(g=>!AGENDA.hours[g.id])];
   tray.innerHTML=untray.length?`<p class="sub">Por acomodar: elige hora para cada una.</p>`+untray.map(e=>`<div class="hitem"><span class="txt">${esc(e.t)} <span class="sub">${S.goals.includes(e)?"objetivo":"tarea"}</span></span><select class="hsel" data-ahour="${e.id}" aria-label="Hora para ${esc(e.t)}">${agendaHourOpts("")}</select></div>`).join(""):`<p class="note">Todo acomodado por horas. ${cook.length?"Tu cocina ya está en su hora.":"Confirma tu menú y tu cocina aparece aquí sola."}</p>`;
+  const nowH=new Date().getHours();
   box.innerHTML=AGENDA_HOURS.map(h=>{ const s=at(h);
-    return `<div class="hrow"><div class="hh">${h}:00</div><div>${s.cook.map(c=>agendaTaskRow(null,c)).join("")+s.items.map(e=>S.goals.includes(e)?agendaGoalCard(e):agendaTaskRow(e)).join("")||'<p class="sub">—</p>'}</div></div>`; }).join("");
+    return `<div class="hrow${h<nowH?" past":""}${h===nowH?" now":""}"><div class="hh">${h}:00</div><div>${s.cook.map(c=>agendaTaskRow(null,c)).join("")+s.items.map(e=>S.goals.includes(e)?agendaGoalCard(e):agendaTaskRow(e)).join("")||'<p class="sub">—</p>'}</div></div>`; }).join("");
   agendaWireItems(tray); agendaWireItems(box); }
 function agendaAddTask(v,h){ v=(v||"").trim(); if(!v) return null;
   const t={id:uid("t"),t:v,done:false,color:window.__PALETTE[S.tasks.length%6],col:"inbox",est:proposeTime(v),tipo:tipoDetect(v),atraso:0,urgent:false,viaje:null,dia:""}; S.tasks.push(t);
@@ -1258,10 +1307,10 @@ function boardMove(t,dir){ if(!t||t.done) return; const order=["inbox","semana",
 function boardCycleEst(t){ if(!t) return; ensureEst(t);
   const i=ESTEPS.indexOf(t.est); t.est=ESTEPS[i<0?2:(i+1)%ESTEPS.length]; save(); renderAll(); agendaRender(); }
 function kGoalCard(g){ const subs=S.tasks.filter(t=>t.goalId===g.id), done=subs.filter(t=>t.done).length;
-  return `<div class="kcard" style="border-color:${g.color||"#7a5fb0"}"><div class="t">🎯 ${esc(g.t)}</div><div class="meta"><span class="tip">objetivo semanal</span><span class="sub">${done}/${subs.length} pasitos</span></div><div class="mv"><button class="btn" data-bgday="${g.id}" type="button">Subtareas → Día</button><button class="btn plain" data-bgprio="${g.id}" type="button">${isPrio(g.id)?"⭐"+prioRank(g.id):"⭐"}</button><button class="btn plain" data-bgdone="${g.id}" type="button">✓</button></div></div>`; }
+  return `<div class="kcard" style="border-color:${g.color||"#7a5fb0"}"><button class="tbtn" data-bopen="g:${g.id}" type="button">🎯 ${esc(g.t)}</button><div class="meta"><span class="tip">objetivo semanal</span><span class="sub">${done}/${subs.length} pasitos</span></div><div class="mv"><button class="btn" data-bgday="${g.id}" type="button">Subtareas → Día</button><button class="btn plain" data-bgprio="${g.id}" type="button">${isPrio(g.id)?"⭐"+prioRank(g.id):"⭐"}</button><button class="btn plain" data-bgdone="${g.id}" type="button">✓</button></div></div>`; }
 function kTaskCard(t,showFail){ const g=t.goalId?S.goals.find(x=>x.id===t.goalId):null; ensureEst(t);
   const atr=t.atraso>=3?" atr3":t.atraso===2?" atr2":t.atraso===1?" atr1":"";
-  return `<div class="kcard${t.done?" hecho":""}${t.urgent&&!t.done?" urgente":""}${atr}"${g?` style="border-color:${g.color}"`:""}><div class="t">${t.done?"✓ ":""}${esc(t.t)}</div><div class="meta"><button class="est" data-best="${t.id}" type="button" title="Toca para corregir el tiempo">⏱ ${t.est}′</button>${t.tipo?`<span class="tip">${t.tipo==="casa"?"🏠 casa":"🎧 foco"}</span>`:""}${t.viaje?`<span class="tip">🚌 ${esc(t.viaje.linea||"viaje")}</span>`:""}${t.urgent&&!t.done?`<span class="tip">❗urgente</span>`:""}${t.atraso>0&&!t.done?`<span class="tip">+${t.atraso}d</span>`:""}</div>${t.done?"":`<div class="mv">${t.col!=="inbox"?`<button class="btn plain" data-bmv="${t.id}|-1" type="button">◀</button>`:""}${t.col!=="dia"?`<button class="btn plain" data-bmv="${t.id}|1" type="button">▶</button>`:""}<button class="btn" data-bdone="${t.id}" type="button">✓ Hecha</button><button class="btn plain" data-bfocus="${t.id}" type="button">▶ Foco</button><button class="btn plain" data-bprio="${t.id}" type="button">${isPrio(t.id)?"⭐"+prioRank(t.id):"⭐"}</button><button class="btn plain" data-btravel="${t.id}" type="button">🚌</button>${showFail?`<button class="btn plain" data-bfail="${t.id}" type="button">😔</button>`:""}<button class="x" data-bdel="${t.id}" type="button" aria-label="Borrar">×</button></div>`}</div>`; }
+  return `<div class="kcard${t.done?" hecho":""}${t.urgent&&!t.done?" urgente":""}${atr}"${g?` style="border-color:${g.color}"`:""}><button class="tbtn" data-bopen="t:${t.id}" type="button">${t.done?"✓ ":""}${esc(t.t)}</button><div class="meta"><button class="est" data-best="${t.id}" type="button" title="Toca para corregir el tiempo">⏱ ${t.est}′</button>${t.tipo?`<span class="tip">${t.tipo==="casa"?"🏠 casa":"🎧 foco"}</span>`:""}${t.viaje?`<span class="tip">🚌 ${esc(t.viaje.linea||"viaje")}</span>`:""}${t.urgent&&!t.done?`<span class="tip">❗urgente</span>`:""}${t.atraso>0&&!t.done?`<span class="tip">+${t.atraso}d</span>`:""}</div>${t.done?"":`<div class="mv">${t.col!=="inbox"?`<button class="btn plain" data-bmv="${t.id}|-1" type="button">◀</button>`:""}${t.col!=="dia"?`<button class="btn plain" data-bmv="${t.id}|1" type="button">▶</button>`:""}<button class="btn" data-bdone="${t.id}" type="button">✓ Hecha</button><button class="btn plain" data-bfocus="${t.id}" type="button">▶ Foco</button><button class="btn plain" data-bprio="${t.id}" type="button">${isPrio(t.id)?"⭐"+prioRank(t.id):"⭐"}</button><button class="btn plain" data-btravel="${t.id}" type="button">🚌</button>${showFail?`<button class="btn plain" data-bfail="${t.id}" type="button">😔</button>`:""}<button class="x" data-bdel="${t.id}" type="button" aria-label="Borrar">×</button></div>`}</div>`; }
 function renderKanban(){ const box=$("kanban"); renderDayLoad(); renderCorner(); renderBadge();
   if(!box) return;
   const open=S.tasks.filter(t=>!t.done);
@@ -1283,6 +1332,7 @@ function renderKanban(){ const box=$("kanban"); renderDayLoad(); renderCorner();
   box.querySelectorAll("[data-bfocus]").forEach(b=>b.onclick=()=>{ const t=S.tasks.find(x=>x.id===b.dataset.bfocus); if(t) startFocus(t); });
   box.querySelectorAll("[data-bprio]").forEach(b=>b.onclick=()=>setPriority("task",S.tasks.find(x=>x.id===b.dataset.bprio)));
   box.querySelectorAll("[data-btravel]").forEach(b=>b.onclick=()=>openTravel(b.dataset.btravel));
+  box.querySelectorAll("[data-bopen]").forEach(b=>b.onclick=()=>{ const p=b.dataset.bopen.split(":"); openDetail(p[0],p[1]); });
   box.querySelectorAll("[data-bfail]").forEach(b=>b.onclick=()=>openFail(b.dataset.bfail));
   box.querySelectorAll("[data-bdel]").forEach(b=>b.onclick=()=>{ const t=S.tasks.find(x=>x.id===b.dataset.bdel); if(t) S.deleted.push(t.id); S.tasks=S.tasks.filter(x=>x.id!==b.dataset.bdel); save(); renderAll(); });
   box.querySelectorAll("[data-bgday]").forEach(b=>b.onclick=()=>{ S.tasks.filter(t=>t.goalId===b.dataset.bgday&&!t.done).forEach(t=>{ t.col="dia"; t.dia=dayKeyLocal(); ensureEst(t); if(!AGENDA.hours[t.id]){ const h=firstFreeHour(); if(h!=null) AGENDA.hours[t.id]=h; } }); agendaSave(); save(); renderAll(); agendaRender(); toast("Subtareas del objetivo movidas al Día, con hora propuesta."); });
@@ -1482,11 +1532,14 @@ if($("spotFoco")) $("spotFoco").onclick=()=>spotSaveTipo("foco");
 function paintTimerSize(){ const box=$("timerBox"), b=$("timerToggle"); if(!box) return;
   let c="1"; try{ c=localStorage.getItem("luzHoyTimerC")||"1"; }catch(e){}
   box.classList.toggle("compact",c==="1");
-  if(b) b.textContent=c==="1"?"Expandir ▾":"Compactar ▴"; }
+  if(b) b.textContent=c==="1"?"Expandir ▾":"Compactar ▴";
+  try{ if(document.body) document.body.style.paddingBottom=(typeof window!=="undefined"&&window.innerWidth<920)?(c==="1"?"180px":"48vh"):""; }catch(e){} }
 if($("timerToggle")) $("timerToggle").onclick=()=>{ const box=$("timerBox"), c=box?(!box.classList.contains("compact")):true;
   try{ localStorage.setItem("luzHoyTimerC",c?"1":"0"); }catch(e){} paintTimerSize(); };
 paintTimerSize();
 try{ if(document.body) document.body.classList.add("hasSideTimer"); }catch(e){}
+try{ const hn=(location.hostname||"").toLowerCase(), oh=$("officialHint");
+  if(oh&&(location.protocol==="file:"||/localhost|127\.0\.0\.1/.test(hn))){ oh.style.display="block"; oh.innerHTML='💡 Tu link oficial es <a class="btn plain small" href="https://fernandocalderon2023.github.io/Luz-Hoy/" target="_blank" rel="noopener">abrir Luz-Hoy oficial</a> — úsalo siempre ahí para no dividir tu info.'; } }catch(e){}
 function renderConds(){ const allT=S.tasks.map(t=>t.t).concat(S.goals.map(g=>g.t)).join(" ").toLowerCase();
   const menu=$("menuCard"); if(menu) menu.style.display=/cocin|menú|menu|comida|cena|desayuno|receta|súper|super/.test(allT)?"":"none";
   const dayT=S.tasks.filter(t=>t.col==="dia"&&!t.done).map(t=>t.t).join(" ").toLowerCase();
@@ -1510,7 +1563,59 @@ function renderHist(){ const ind=$("histInd"), rev=$("histRev");
 renderAll=function(){ renderAllPrev(); renderKanban(); renderQuarters(); renderGastos(); renderConds(); renderTaskMusic(); renderHist(); };
 rollover();
 reviewGateCheck();
-window.__luzBoard={weekKey,quarterOf,planYear,proposeTime,tipoDetect,similitud,falloSimilar,reviewDue,factibleTrim,boardMove,boardComplete,autoHours,musicFor,PASTEL,rollover,gateHTML:reviewGateHTML,trimKeyOf,state:()=>S};
+window.__luzBoard={weekKey,quarterOf,planYear,proposeTime,tipoDetect,similitud,falloSimilar,reviewDue,factibleTrim,boardMove,boardComplete,autoHours,musicFor,PASTEL,rollover,gateHTML:reviewGateHTML,trimKeyOf,detailHTML,openDetail,state:()=>S};
+function detailHTML(kind,id){
+  if(kind==="g"){ const g=S.goals.find(x=>x.id===id); if(!g) return "";
+    const subs=S.tasks.filter(t=>t.goalId===id), tot=subs.reduce((s,t)=>s+(t.est||0),0);
+    return `<h3>🎯 Objetivo</h3><div class="addrow"><input data-dtitle value="${esc(g.t)}" maxlength="90" autocomplete="off" aria-label="Nombre del objetivo"></div>`
+    +`<div class="mini">${window.__PALETTE.map(c=>`<button class="btn iconbtn" data-dcolor="${c}" type="button" style="background:${c}" aria-label="Elegir color"> </button>`).join("")}</div>`
+    +`<p class="sub">Pasitos con su tiempo (total ${Math.floor(tot/60)} h ${tot%60} min):</p><div class="list">`
+    +subs.map(t=>`<div class="item${t.done?" done":""}"><input type="checkbox" data-dsubdone="${t.id}"${t.done?" checked":""}><span class="txt">${esc(t.t)}</span><input data-dsubest="${t.id}" type="number" min="0" style="max-width:64px" value="${t.est||""}" placeholder="min" aria-label="Minutos"><button class="x" data-dsubdel="${t.id}" type="button" aria-label="Borrar">×</button></div>`).join("")+`</div>`
+    +`<form class="addrow" data-dsubform="${g.id}"><input data-dsubname placeholder="Nueva subtarea…" maxlength="90" autocomplete="off"><input data-dsubmin type="number" min="0" style="max-width:70px" placeholder="min" aria-label="Minutos"><button class="btn plain small" type="submit">Añadir</button></form>`
+    +`<div class="mini" style="margin-top:10px"><button class="btn" data-dsave type="button">Guardar</button><button class="btn plain" data-dgday type="button">Subtareas → Día</button><button class="btn plain" data-dfocus type="button">▶ Foco</button><button class="btn plain" data-dclose type="button">Cerrar</button><button class="x" data-ddel type="button" aria-label="Borrar objetivo">Borrar ×</button></div>`; }
+  const t=S.tasks.find(x=>x.id===id); if(!t) return ""; ensureEst(t);
+  const goals=S.goals.filter(g=>!g.done||g.id===t.goalId);
+  return `<h3>${t.done?"✓":"✎"} Tarea</h3><div class="addrow"><input data-dtitle value="${esc(t.t)}" maxlength="90" autocomplete="off" aria-label="Nombre de la tarea"></div>`
+  +`<div class="meta" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><span class="tip">⏱ propuestos: ${proposeTime(t.t)}′</span>${t.atraso?`<span class="tip">+${t.atraso}d atraso</span>`:""}${t.viaje?`<span class="tip">🚌 ${esc(t.viaje.dest||"")}</span>`:""}${t.doneDay?`<span class="tip">✔ ${esc(t.doneDay)}</span>`:""}</div>`
+  +`<div class="addrow"><input data-dest type="number" min="0" style="max-width:80px" value="${t.est}" aria-label="Minutos estimados"><select data-dtipo aria-label="Tipo"><option value=""${!t.tipo?" selected":""}>Auto</option><option value="casa"${t.tipo==="casa"?" selected":""}>🏠 Casa</option><option value="foco"${t.tipo==="foco"?" selected":""}>🎧 Foco</option></select><select data-dcol aria-label="Columna"><option value="inbox"${(t.col||"inbox")==="inbox"?" selected":""}>📥 Tareas</option><option value="semana"${t.col==="semana"?" selected":""}>🗓 Semana</option><option value="dia"${t.col==="dia"?" selected":""}>☀️ Día</option></select></div>`
+  +`<div class="addrow"><select data-dgoal aria-label="Objetivo"><option value="">Sin objetivo</option>${goals.map(g=>`<option value="${g.id}"${t.goalId===g.id?" selected":""}>🎯 ${esc(g.t)}</option>`).join("")}</select></div>`
+  +`<div class="mini" style="margin-top:10px"><button class="btn" data-dsave type="button">Guardar</button><button class="btn plain" data-dfocus type="button">▶ Foco</button><button class="btn plain" data-dtravel type="button">🚌 Viaje</button><a class="btn plain small spotlink" href="${esc(musicFor(t.tipo||tipoDetect(t.t)||"foco"))}" target="_blank" rel="noopener">🎧 Música</a>${t.done?`<button class="btn plain" data-dreopen type="button">Reabrir</button>`:`<button class="btn plain" data-ddone type="button">✓ Hecha</button>`}<button class="btn plain" data-dclose type="button">Cerrar</button><button class="x" data-ddel type="button" aria-label="Borrar">×</button></div>`; }
+let detailCtx=null;
+function openDetail(kind,id){ detailCtx={kind,id}; const box=$("detailBox"), m=$("detailModal"); if(!box||!m) return;
+  box.innerHTML=detailHTML(kind,id); m.classList.add("open");
+  box.querySelectorAll("[data-dsave]").forEach(b=>b.onclick=()=>detailSave());
+  box.querySelectorAll("[data-dclose]").forEach(b=>b.onclick=()=>m.classList.remove("open"));
+  box.querySelectorAll("[data-ddel]").forEach(b=>b.onclick=()=>{ detailDel(); m.classList.remove("open"); });
+  box.querySelectorAll("[data-ddone]").forEach(b=>b.onclick=()=>{ const t=S.tasks.find(x=>x.id===id); m.classList.remove("open"); if(t) boardComplete(t); });
+  box.querySelectorAll("[data-dreopen]").forEach(b=>b.onclick=()=>{ const t=S.tasks.find(x=>x.id===id); if(t){ t.done=false; t.col="inbox"; t.doneDay=""; } m.classList.remove("open"); save(); renderAll(); });
+  box.querySelectorAll("[data-dfocus]").forEach(b=>b.onclick=()=>{ m.classList.remove("open"); if(kind==="t"){ const t=S.tasks.find(x=>x.id===id); if(t) startFocus(t); } else { const st=S.tasks.find(x=>x.goalId===id&&!x.done); if(st) startFocus(st); else toast("Ese objetivo no tiene subtareas pendientes."); } });
+  box.querySelectorAll("[data-dtravel]").forEach(b=>b.onclick=()=>{ m.classList.remove("open"); openTravel(id); });
+  box.querySelectorAll("[data-dcolor]").forEach(b=>b.onclick=()=>{ const g=S.goals.find(x=>x.id===id); if(g){ g.color=b.dataset.dcolor; save(); renderAll(); openDetail(kind,id); } });
+  box.querySelectorAll("[data-dsubdone]").forEach(c=>c.onchange=()=>{ const t=S.tasks.find(x=>x.id===c.dataset.dsubdone); if(t){ t.done=c.checked; t.doneDay=c.checked?dayKeyLocal():""; if(t.done){ t.col="hecho"; recordPrioDone("task",t); clearPriorityIf(t.id); logEv("task",t.t); } save(); renderAll(); openDetail(kind,id); } });
+  box.querySelectorAll("[data-dsubest]").forEach(i=>i.onchange=()=>{ const t=S.tasks.find(x=>x.id===i.dataset.dsubest); if(t){ t.est=Math.max(0,+i.value||0); save(); renderAll(); openDetail(kind,id); } });
+  box.querySelectorAll("[data-dsubdel]").forEach(b=>b.onclick=()=>{ S.tasks=S.tasks.filter(x=>x.id!==b.dataset.dsubdel); save(); renderAll(); openDetail(kind,id); });
+  box.querySelectorAll("[data-dsubform]").forEach(f=>f.onsubmit=e=>{ e.preventDefault();
+    const ins=f.querySelectorAll("input"), v=((ins[0]||{}).value||"").trim(), mn=+(((ins[1]||{}).value)||0);
+    if(!v) return; S.tasks.push({id:uid("t"),t:v,done:false,goalId:f.dataset.dsubform||null,color:(S.goals.find(x=>x.id===f.dataset.dsubform)||{}).color||window.__PALETTE[S.tasks.length%6],col:"semana",est:mn||proposeTime(v),tipo:tipoDetect(v),atraso:0,urgent:false,viaje:null,dia:"",doneDay:""});
+    save(); renderAll(); boardAlertSimilar(v); openDetail(kind,id); });
+  box.querySelectorAll("[data-dgday]").forEach(b=>b.onclick=()=>{ S.tasks.filter(t=>t.goalId===id&&!t.done).forEach(t=>{ t.col="dia"; t.dia=dayKeyLocal(); ensureEst(t); if(!AGENDA.hours[t.id]){ const h=firstFreeHour(); if(h!=null) AGENDA.hours[t.id]=h; } }); agendaSave(); m.classList.remove("open"); save(); renderAll(); agendaRender(); }); }
+function detailSave(){ if(!detailCtx) return; const kind=detailCtx.kind, id=detailCtx.id, box=$("detailBox"); if(!box) return;
+  const one=sel=>{ const l=box.querySelectorAll(sel); return l.length?l[0]:null; };
+  if(kind==="g"){ const g=S.goals.find(x=>x.id===id); if(!g) return;
+    const ti=one("[data-dtitle]"); if(ti&&ti.value.trim()) g.t=ti.value.trim();
+  } else { const t=S.tasks.find(x=>x.id===id); if(!t) return;
+    const ti=one("[data-dtitle]"); if(ti&&ti.value.trim()) t.t=ti.value.trim();
+    const e=one("[data-dest]"); if(e) t.est=Math.max(0,+e.value||0);
+    const tp=one("[data-dtipo]"); if(tp) t.tipo=tp.value;
+    const c=one("[data-dcol]"); if(c&&c.value&&c.value!==t.col) boardMoveSilent(t,c.value);
+    const gl=one("[data-dgoal]"); if(gl) t.goalId=gl.value||null; }
+  if($("detailModal")) $("detailModal").classList.remove("open"); save(); renderAll(); agendaRender(); toast("Guardado."); }
+function boardMoveSilent(t,col){ t.col=col; ensureEst(t); if(col==="dia"){ t.dia=dayKeyLocal(); if(!AGENDA.hours[t.id]){ const h=firstFreeHour(); if(h!=null){ AGENDA.hours[t.id]=h; agendaSave(); } } } else t.dia=""; }
+function detailDel(){ if(!detailCtx) return; const kind=detailCtx.kind, id=detailCtx.id;
+  if(kind==="g"){ S.deleted.push(id); S.goals=S.goals.filter(x=>x.id!==id); S.tasks.forEach(t=>{ if(t.goalId===id) t.goalId=null; }); }
+  else { S.deleted.push(id); S.tasks=S.tasks.filter(x=>x.id!==id); }
+  save(); renderAll(); toast("Borrado."); }
+setInterval(()=>{ try{ agendaRender(); }catch(e){} },60000);
 menuInit(); agendaInit();
   renderAll(); paintCloud(); candyPriorities(false); if($("musicBtn")) $("musicBtn").textContent="Música: "+(S.music?"sí":"no"); $("soundBtn").textContent="Sonido: "+(S.sound?"sí":"no"); setMediaSession(); loadShared();
 </script>

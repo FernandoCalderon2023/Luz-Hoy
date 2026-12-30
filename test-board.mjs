@@ -27,6 +27,7 @@ vm.createContext(sandbox);
 vm.runInContext(script, sandbox);
 
 const B = sandbox.__luzBoard, A = sandbox.__luzAgenda;
+assert.ok(B && A, "tablero y agenda expuestos");
 assert.ok(B, "la app debe exponer el módulo del tablero 2.0");
 // HTML nuevo presente
 for (const id of ["kanban", "boardForm", "boardIn", "dayLoad", "reviewGate", "reviewBox", "failModal", "failReason", "travelModal", "travelBox", "yearCard", "yearQuarters", "expForm", "expList", "taskMusic", "weekBadge", "agendaCorner", "btnAutoHours", "btnExpDay", "btnExpSun", "btnExpCSV", "menuCard", "waCard", "resetBtn"])
@@ -146,6 +147,20 @@ sandbox.renderAll();
 assert.ok(els.histRev._h.includes("Curso de baile") && els.histRev._h.includes("Nació el coro"), "el historial muestra objetivos y novedades");
 assert.ok(els.histInd._h.includes("Revisiones trimestrales"), "los indicadores cuentan revisiones");
 assert.ok(els.histInd._h.includes("✅1"), "los indicadores resumen estados del trimestre");
+// Vista principal + detalle + agenda automática
+for (const id of ["deck", "vistaMain", "vistaSem", "boardPane", "dayPane", "weekPane", "calPane", "detailModal", "detailBox", "officialHint"])
+  assert.ok(html.includes(`id="${id}"`), "el HTML debe traer " + id);
+const dt = st.tasks.find(x => !x.done);
+assert.ok(B.detailHTML("t", dt.id).includes(dt.t), "el detalle muestra la tarea");
+assert.ok(B.detailHTML("t", dt.id).includes("data-dest"), "el detalle edita el tiempo");
+assert.ok(B.detailHTML("g", st.goals[0].id).includes("Pasitos con su tiempo"), "el detalle de objetivo trae subtareas con tiempo");
+sandbox.openDetail("t", dt.id);
+assert.ok(els.detailBox._h.includes(dt.t), "abrir detalle lo pinta");
+st.tasks.push({ id: "sw1", t: "Semanal auto", done: false, col: "semana", color: "#7a5fb0", est: 90, tipo: "", atraso: 0, urgent: false, viaje: null, dia: "", doneDay: "" });
+A.render();
+assert.ok(els.agendaHours._h.includes("Semanal auto"), "la tarea semanal aparece en la agenda");
+assert.ok(els.agendaHours._h.includes("dur"), "los bloques muestran duración");
+assert.equal(els.agendaHours._h.includes("hrow past"), new Date().getHours() > 6, "las horas pasadas se desaturan");
 // Temporizador compacto por defecto, expandible
 assert.ok(html.includes('id="timerToggle"'), "el HTML debe traer el botón de tamaño del timer");
 assert.equal(els.timerBox.classList.contains("compact"), true, "el timer nace compacto");
