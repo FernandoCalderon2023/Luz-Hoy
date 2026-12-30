@@ -181,6 +181,22 @@ assert.ok(B.detailHTML("g", st.goals[0].id).includes("data-dsim"), "el detalle d
 // Mosaico 2x2 en compu, apilado en celular
 assert.ok(html.includes("grid-template-columns:1fr 1fr"), "el deck usa mosaico 2x2 en pantalla grande");
 assert.ok(html.includes("#boardPane{border-top"), "cada recuadro tiene su tono");
+// Alta desde el tablero con hora, tipo y desglose
+assert.ok(html.includes('id="boardHour"') && html.includes('id="boardKind"'), "el alta trae hora y tipo");
+const $t = id => sandbox.document.getElementById(id);
+$t("boardIn").value = "Limpiar la casa"; $t("boardKind").value = "objetivo"; $t("boardHour").value = "";
+els.boardForm.onsubmit({ preventDefault() {} });
+const ngb = st.goals.find(g => g.t === "Limpiar la casa");
+assert.ok(ngb, "desde el tablero se crea el objetivo");
+const nsubs = st.tasks.filter(t => t.goalId === ngb.id);
+assert.ok(nsubs.length >= 3 && nsubs.every(t => t.col === "semana" && t.est > 0), "el objetivo nace con pasitos en semana y con tiempo");
+$t("boardIn").value = "Pagar la tarjeta"; $t("boardKind").value = "tarea"; $t("boardHour").value = "9";
+els.boardForm.onsubmit({ preventDefault() {} });
+const ntb = st.tasks.find(t => t.t === "Pagar la tarjeta");
+assert.equal(ntb.col, "dia", "con hora va directo al día");
+assert.equal(A.state().hours[ntb.id], "9", "conserva la hora elegida");
+assert.equal(ntb.subs.length, 4, "la app desglosa los pasitos con tiempo");
+assert.ok(B.detailHTML("t", ntb.id).includes("Pasitos"), "el detalle muestra los pasitos");
 // Temporizador compacto por defecto, expandible
 assert.ok(html.includes('id="timerToggle"'), "el HTML debe traer el botón de tamaño del timer");
 assert.equal(els.timerBox.classList.contains("compact"), true, "el timer nace compacto");
