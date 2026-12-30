@@ -214,6 +214,20 @@ els.btnMenu.onclick();
 assert.equal(els.menuCard.classList.contains("open"), true, "el menú abre como ventana");
 els.menuClose.onclick();
 assert.equal(els.menuCard.classList.contains("open"), false, "el menú cierra");
+// Cocina Lun-Vie hasta 2a semana de enero + encaje semanal
+assert.ok(st.cocinaDias.includes("2027-01-08"), "cocina hasta el viernes 8 de enero");
+assert.ok(!st.cocinaDias.includes("2027-01-09"), "sábado sin cocina");
+assert.ok(!st.cocinaDias.includes("2027-01-11"), "fuera del rango sin cocina");
+assert.ok(els.agendaWeek._h.includes("wday"), "la semana muestra los 7 días");
+assert.ok(html.includes("#dayPane{background:#ece5f5"), "la agenda diaria va en claro");
+st.tasks.push({ id: "enc1", t: "Encajar prueba", done: false, col: "inbox", color: "#7a5fb0", est: 30, tipo: "", atraso: 0, urgent: false, viaje: null, dia: "", doneDay: "", subs: [] });
+sandbox.encajarSemana();
+const _edk = st.tasks.find(x => x.id === "enc1").dia;
+assert.ok(A.week().some(d => d.k === _edk), "encajar ubica en la semana");
+st.tasks.push({ id: "hoy1", t: "Hoy prueba", done: false, col: "semana", color: "#7a5fb0", est: 20, tipo: "", atraso: 0, urgent: false, viaje: null, dia: _today, doneDay: "", subs: [] });
+sandbox.pasarHoy();
+assert.equal(st.tasks.find(x => x.id === "hoy1").col, "dia", "pasar hoy lo lleva al día");
+assert.ok(els.boardDls._h.includes("Pago prueba"), "el tablero muestra las fechas límite");
 // Temporizador compacto por defecto, expandible
 assert.ok(html.includes('id="timerToggle"'), "el HTML debe traer el botón de tamaño del timer");
 assert.equal(els.timerBox.classList.contains("compact"), true, "el timer nace compacto");

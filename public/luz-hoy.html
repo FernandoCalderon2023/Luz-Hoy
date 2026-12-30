@@ -334,6 +334,34 @@ header details{background:#241f2e!important;border-color:#3c3449!important}
 .flores{text-align:center;color:#8f7fa8;opacity:.55;font-size:13px;letter-spacing:6px;margin:2px 0}
 #menuCard.gate{border-top:0}
 #menuCard .modal{width:min(720px,100%)}
+/* Agenda diaria clara para leerla mejor */
+#dayPane{background:#ece5f5;border-color:#c9bde0}
+#dayPane h2{color:#3a2f52}
+#dayPane .sub,#dayPane .note,#dayPane .hh{color:#5b4a72}
+#dayPane .txt{color:#2c2440}
+#dayPane .ah{color:#5b4a72}
+#dayPane .hitem{background:#fff;border-color:#d9cdf2}
+#dayPane .hitem.cook{background:#dff0ea}
+#dayPane .hrow{border-color:#d9cdf2}
+#dayPane .tchip{background:#fff;border-color:#c9bde0;color:#3a2f52}
+#dayPane .pcard{background:#fff;border-color:#d9cdf2}
+#dayPane .pcard .pt{color:#3a2f52}
+#dayPane .item{background:#fff}
+#dayPane .item.done .txt{color:#8f7fa8}
+#dayPane .addrow input,#dayPane textarea{background:#fff;color:#2c2440;border-color:#c9bde0}
+#dayPane .hsel,#dayPane select{background:#fff;color:#2c2440;border-color:#c9bde0}
+#dayPane ::placeholder{color:#8f7fa8}
+#dayPane .dur{background:rgba(90,74,114,.25)}
+/* Semana navegable + fechas en tablero */
+.wgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.wday{background:#2a2433;border:1px solid #3c3449;border-radius:12px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;color:#d9d2e6;cursor:pointer}
+.wday b{font-size:15px}.wday span{font-size:11px;text-transform:uppercase;color:#8f7fa8}
+.wday i{font-style:normal;font-size:10px;background:#4b3f66;border-radius:99px;padding:0 6px;color:#f2ecfa}
+.wday.today{box-shadow:inset 0 0 0 2px #359086}
+.wday.sel{background:#4b3f66;border-color:#7a5fb0}
+.wdet{background:#2a2433;border:1px solid #3c3449;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:13px}
+.dlchips{display:flex;gap:6px;overflow-x:auto;padding:4px 2px;margin-bottom:6px}
+.dlchip{white-space:nowrap;font-size:12px;background:#3a2f52;border:1px solid #4b3f66;border-radius:999px;padding:4px 6px 4px 10px;color:#d9cdf2;display:inline-flex;gap:6px;align-items:center}
 #mapCard,#dlCard{display:none}
 #goalMapModal .modal{width:min(720px,100%)}
 .mapRow{display:flex;gap:12px;overflow-x:auto;padding:6px 2px;scroll-snap-type:x mandatory}
@@ -378,7 +406,7 @@ header details{background:#241f2e!important;border-color:#3c3449!important}
     <p class="focus" id="focusMsg"></p>
     <p id="weekBadge" role="status"></p>
     <p class="sub" id="officialHint" style="display:none"></p>
-    <div class="syncrow" style="margin-top:12px"><button class="btn" id="configBtn" type="button">⚙️ Ajustes</button><span class="sub" id="syncTxt">Versión 45 · Funciona aunque el Mac esté apagado</span></div>
+    <div class="syncrow" style="margin-top:12px"><button class="btn" id="configBtn" type="button">⚙️ Ajustes</button><span class="sub" id="syncTxt">Versión 46 · Funciona aunque el Mac esté apagado</span></div>
     <div id="configModal" class="gate" role="dialog" aria-modal="true" aria-label="Ajustes"><div class="modal">
       <h3>⚙️ Ajustes</h3>
       <div class="mini"><button class="btn" id="syncBtn" type="button">↻ Actualizar</button><button class="btn plain" id="soundBtn" type="button">Sonido: sí</button><button class="btn plain" id="dashBtn" type="button">Dashboard</button><button class="btn plain" id="resetBtn" type="button">Empezar de cero</button></div>
@@ -411,6 +439,7 @@ header details{background:#241f2e!important;border-color:#3c3449!important}
       <div id="boardPane">
         <div class="row"><div><h2>Mi tablero</h2><p class="sub">Tareas → Semana → Día → Hecho. Toca una tarjeta para verla y editarla.</p></div></div>
         <div id="dayLoad"></div>
+        <div id="boardDls"></div>
         <div class="kanban" id="kanban"></div>
         <form class="addrow" id="boardForm"><input id="boardIn" placeholder="Nueva tarea u objetivo…" maxlength="90" autocomplete="off"><select id="boardHour" aria-label="Hora"></select><select id="boardKind" aria-label="Tipo"><option value="tarea">Tarea</option><option value="objetivo">🎯 Objetivo semanal</option></select><button class="btn" type="submit">Añadir</button></form>
         <p class="sub deckHint">Desliza → para ver tu semana y el calendario</p>
@@ -585,7 +614,7 @@ function norm(d){ d.goals=d.goals||[]; d.dls=d.dls||[]; d.tasks=d.tasks||[]; d.m
   d.history=d.history||[]; d.pending=d.pending||[]; d.alarm=d.alarm||null; d.sound=d.sound!==false; d.deleted=d.deleted||[];
   d.reviews=d.reviews||[]; d.fallos=d.fallos||[]; d.trimestres=d.trimestres||[]; d.gastos=d.gastos||[]; d.semanas=d.semanas||[];
   d.musica=d.musica||{casa:[],foco:[]}; d.musica.casa=d.musica.casa||[]; d.musica.foco=d.musica.foco||[];
-  d.capSem=d.capSem||8; d.lastDay=d.lastDay||"";
+  d.capSem=d.capSem||8; d.lastDay=d.lastDay||""; d.cocinaDias=d.cocinaDias||[]; d.cocinaSeed=!!d.cocinaSeed;
   d.pendingV=d.pendingV||0; d.alarmV=d.alarmV||0; d.priorityNow=d.priorityNow||null; d.priorityV=d.priorityV||0; d.orderV=d.orderV||0; d.pendingGoalId=d.pendingGoalId||null;
   d.priorities=d.priorities||(d.priorityNow?[d.priorityNow.id]:[]); d.prioDone=d.prioDone||[]; d.showDone=d.showDone||false; d.music=d.music!==false; d.timer=d.timer||null; d.spotify=(d.spotify||[]).filter(x=>typeof x==="string").slice(0,10);
   d.goals.forEach((g,i)=>{ g.id=g.id||stableId("g",g.t); g.color=g.color||["#7a5fb0","#359086","#4a7fbc","#b0576f","#ab8430","#5a9a60"][i%6]; g.sem=g.sem||""; g.trim=g.trim||""; g.sim=g.sim||""; });
@@ -621,6 +650,7 @@ function mergeData(local,remote){ local=norm(structuredClone(local)); remote=nor
     semanas:[...new Map([...(local.semanas||[]),...(remote.semanas||[])].map(s=>[s.key,s])).values()],
     musica:{casa:[...new Set([...(local.musica.casa||[]),...(remote.musica.casa||[])])].slice(0,10),foco:[...new Set([...(local.musica.foco||[]),...(remote.musica.foco||[])])].slice(0,10)},
     capSem:local.capSem||remote.capSem||8, lastDay:[local.lastDay||"",remote.lastDay||""].sort()[1]||"",
+    cocinaDias:[...new Set([...(local.cocinaDias||[]),...(remote.cocinaDias||[])])], cocinaSeed:!!(local.cocinaSeed||remote.cocinaSeed),
     sound:local.sound, deleted, priorityNow:(local.priorityV||0)>=(remote.priorityV||0)?local.priorityNow:remote.priorityNow, priorityV:Math.max(local.priorityV||0,remote.priorityV||0),
     priorities:(()=>{ const hi=(local.priorityV||0)>=(remote.priorityV||0)?local:remote, lo=hi===local?remote:local;
       return [...new Set([...(hi.priorities||[]),...(lo.priorities||[])])].slice(0,3); })() }); }
@@ -1082,7 +1112,7 @@ $("cloudTest").onclick=()=>loadShared(true);
 $("cloudOff").onclick=()=>{ try{ localStorage.removeItem(APIKEY); }catch(e){} if($("apiBaseIn")) $("apiBaseIn").value=""; paintCloud(); toast("Modo solo este aparato: tus datos quedan guardados aquí."); };
 $("syncBtn").onclick=async()=>{ await loadShared(true);
   try{ const h=await (await fetch("/?check="+Date.now())).text();
-    if(!h.includes("Versión 45")){ toast("Hay una versión nueva: actualizando la app…"); location.replace("/?v="+Date.now()); } }catch(e){} };
+    if(!h.includes("Versión 46")){ toast("Hay una versión nueva: actualizando la app…"); location.replace("/?v="+Date.now()); } }catch(e){} };
 $("dashBtn").onclick=()=>{ if($("configModal")) $("configModal").classList.remove("open"); openPanel("trackPanel"); if($("trackPanel").scrollIntoView) $("trackPanel").scrollIntoView({behavior:"smooth",block:"start"}); };
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ loadShared(false); recalcTimer(); } });
 window.addEventListener("pageshow",()=>recalcTimer());
@@ -1306,11 +1336,37 @@ function agendaRender(){ if(!$("agendaHours")) return;
 function agendaWeekData(){ const days=[], now=new Date();
   const mon=new Date(now.getFullYear(),now.getMonth(),now.getDate()-((now.getDay()+6)%7));
   for(let i=0;i<7;i++){ const d=new Date(mon); d.setDate(mon.getDate()+i); const k=dayKeyLocal(d);
-    days.push({k,d,tasks:S.tasks.filter(t=>!t.done&&t.dia===k),dls:S.dls.filter(x=>x.d===k),cook:i===((now.getDay()+6)%7)?agendaTodayCooking():[],isToday:k===dayKeyLocal(now)}); }
+    days.push({k,d,tasks:S.tasks.filter(t=>!t.done&&t.dia===k),dls:S.dls.filter(x=>x.d===k),cook:i===((now.getDay()+6)%7)?agendaTodayCooking():[],cocina:(S.cocinaDias||[]).includes(k),isToday:k===dayKeyLocal(now)}); }
   return days; }
+let agendaSelDay=null;
 function agendaRenderWeek(){ const box=$("agendaWeek"); if(!box) return;
-  const wc=weekColor(weekKey(new Date()));
-  box.innerHTML=agendaWeekData().map(w=>`<div class="pcard"${' style="border-top:3px solid '+(w.isToday?"#359086":wc)+(w.isToday?";box-shadow:0 0 0 2px rgba(53,144,134,.4)":"")+'"'}><div><b class="rk">${w.d.getDate()}</b><span class="pt">${w.d.toLocaleDateString("es",{weekday:"long"})}${w.isToday?" · hoy":""}</span></div>${w.tasks.map(t=>`<p class="sub">· ${esc(t.t)}${AGENDA.hours[t.id]?` (${AGENDA.hours[t.id]}:00)`:""}</p>`).join("")}${w.dls.map(x=>`<p class="sub">📅 ${esc(x.t)}</p>`).join("")}${w.cook.length?`<p class="sub">🍳 Cocina (${w.cook.length})</p>`:""}${(!w.tasks.length&&!w.dls.length&&!w.cook.length)?'<p class="sub">—</p>':""}</div>`).join(""); }
+  const wc=weekColor(weekKey(new Date())), days=agendaWeekData();
+  if(!agendaSelDay||!days.some(d=>d.k===agendaSelDay)) agendaSelDay=dayKeyLocal();
+  const sel=days.find(d=>d.k===agendaSelDay)||days.find(d=>d.isToday)||days[0];
+  const load=d=>d.tasks.reduce((s,t)=>s+(t.est||0),0)+(d.cocina?45:0);
+  box.innerHTML=`<div class="wgrid">`+days.map(d=>{ const n=d.tasks.length+d.dls.length+(d.cocina?1:0);
+    return `<button class="wday${d.isToday?" today":""}${d.k===sel.k?" sel":""}" data-wday="${d.k}" type="button"><span>${d.d.toLocaleDateString("es",{weekday:"narrow"})}</span><b>${d.d.getDate()}</b>${n?`<i>${n}</i>`:""}</button>`; }).join("")+`</div>`
+  +`<div class="wdet" style="border-top:3px solid ${wc}"><b style="text-transform:capitalize">${sel.d.toLocaleDateString("es",{weekday:"long",day:"numeric"})} ${sel.isToday?"· hoy":""}</b><span class="sub"> · carga ${fmtH(load(sel))}</span>`
+  +sel.tasks.map(t=>`<p class="sub">· ${esc(t.t)}${t.est?` (${t.est}′)`:""}${AGENDA.hours[t.id]?` · ${AGENDA.hours[t.id]}:00`:""}</p>`).join("")
+  +sel.dls.map(x=>`<p class="sub">📅 ${esc(x.t)}</p>`).join("")
+  +(sel.cook.length?`<p class="sub">🍳 Cocina (${sel.cook.length} momentos)</p>`:sel.cocina?`<p class="sub">🍳 Cocinar (45 min planeados)</p>`:"")
+  +(!sel.tasks.length&&!sel.dls.length&&!sel.cook.length&&!sel.cocina?'<p class="sub">—</p>':"")
+  +`<div class="mini" style="margin-top:6px"><button class="btn plain small" data-wtoday type="button">☀️ Pasar hoy al Día</button><button class="btn plain small" data-wfit type="button">✨ Encajar semana</button></div></div>`;
+  box.querySelectorAll("[data-wday]").forEach(b=>b.onclick=()=>{ agendaSelDay=b.dataset.wday; agendaRenderWeek(); });
+  box.querySelectorAll("[data-wtoday]").forEach(b=>b.onclick=pasarHoy);
+  box.querySelectorAll("[data-wfit]").forEach(b=>b.onclick=encajarSemana); }
+function encajarSemana(){ const days=agendaWeekData();
+  const rem={}; days.forEach(d=>{ rem[d.k]=360-(d.cocina?45:0)-d.tasks.reduce((s,t)=>s+(t.est||0),0)-(d.cook.length?30:0); });
+  const cand=S.tasks.filter(t=>!t.done&&(t.col==="inbox"||t.col==="semana")&&(!t.dia||t.dia<days[0].k));
+  cand.sort((a,b)=>((isPrio(b.id)?1:0)-(isPrio(a.id)?1:0))||((b.est||0)-(a.est||0)));
+  let placed=0, left=0;
+  cand.forEach(t=>{ ensureEst(t); const d=days.find(x=>rem[x.k]>=(t.est||0)); if(d){ t.dia=d.k; t.col="semana"; rem[d.k]-=(t.est||0); placed++; } else left++; });
+  save(); renderAll(); agendaRender();
+  toast(placed?("Encajé "+placed+" tarea(s) en tu semana según tu tiempo."+(left?" "+left+" no cupieron: revisa tu semana.":"")):"Nada por encajar o sin hueco en la semana."); }
+function pasarHoy(){ const tk=dayKeyLocal(), list=S.tasks.filter(t=>!t.done&&t.dia===tk&&t.col!=="dia");
+  list.forEach(t=>{ t.col="dia"; ensureEst(t); if(!AGENDA.hours[t.id]){ const h=firstFreeHour(); if(h!=null) AGENDA.hours[t.id]=h; } });
+  agendaSave(); save(); renderAll(); agendaRender();
+  toast(list.length?list.length+" tarea(s) de hoy pasadas al Día con hora.":"Hoy no tiene nada planeado en la semana."); }
 function agendaInit(){ agendaLoad(); agendaRender();
   if($("forgetForm")) $("forgetForm").onsubmit=e=>{ e.preventDefault(); const v=$("forgetIn").value;
     if(agendaForgetAdd(v)){ $("forgetIn").value=""; toast("Anotado: te lo flotaré para que no se olvide."); } };
@@ -1389,7 +1445,7 @@ function kGoalCard(g){ const subs=S.tasks.filter(t=>t.goalId===g.id), done=subs.
 function kTaskCard(t,showFail){ const g=t.goalId?S.goals.find(x=>x.id===t.goalId):null; ensureEst(t);
   const atr=t.atraso>=3?" atr3":t.atraso===2?" atr2":t.atraso===1?" atr1":"";
   return `<div class="kcard${t.done?" hecho":""}${t.urgent&&!t.done?" urgente":""}${atr}"${g?` style="border-color:${g.color}"`:""}><button class="tbtn" data-bopen="t:${t.id}" type="button">${t.done?"✓ ":""}${g&&g.sim?esc(g.sim)+" ":""}${esc(t.t)}</button><div class="meta"><button class="est" data-best="${t.id}" type="button" title="Toca para corregir el tiempo">⏱ ${t.est}′</button>${(t.subs||[]).length?`<span class="tip">${t.subs.length} pasitos</span>`:""}${t.tipo?`<span class="tip">${t.tipo==="casa"?"🏠 casa":"🎧 foco"}</span>`:""}${t.viaje?`<span class="tip">🚌 ${esc(t.viaje.linea||"viaje")}</span>`:""}${t.urgent&&!t.done?`<span class="tip">❗urgente</span>`:""}${t.atraso>0&&!t.done?`<span class="tip">+${t.atraso}d</span>`:""}</div>${t.done?"":`<div class="mv">${t.col!=="inbox"?`<button class="btn plain" data-bmv="${t.id}|-1" type="button">◀</button>`:""}${t.col!=="dia"?`<button class="btn plain" data-bmv="${t.id}|1" type="button">▶</button>`:""}<button class="btn" data-bdone="${t.id}" type="button">✓ Hecha</button><button class="btn plain" data-bfocus="${t.id}" type="button">▶ Foco</button><button class="btn plain" data-bprio="${t.id}" type="button">${isPrio(t.id)?"⭐"+prioRank(t.id):"⭐"}</button><button class="btn plain" data-btravel="${t.id}" type="button">🚌</button>${showFail?`<button class="btn plain" data-bfail="${t.id}" type="button">😔</button>`:""}<button class="x" data-bdel="${t.id}" type="button" aria-label="Borrar">×</button></div>`}</div>`; }
-function renderKanban(){ const box=$("kanban"); renderDayLoad(); renderCorner(); renderBadge();
+function renderKanban(){ const box=$("kanban"); renderDayLoad(); renderCorner(); renderBadge(); renderBoardDls();
   if(!box) return;
   const open=S.tasks.filter(t=>!t.done);
   const colTasks={inbox:open.filter(t=>(t.col||"inbox")==="inbox"),semana:open.filter(t=>t.col==="semana"),dia:open.filter(t=>t.col==="dia")};
@@ -1631,7 +1687,7 @@ try{ if(document.body) document.body.classList.add("hasSideTimer"); }catch(e){}
 try{ const hn=(location.hostname||"").toLowerCase(), oh=$("officialHint");
   if(oh&&(location.protocol==="file:"||/localhost|127\.0\.0\.1/.test(hn))){ oh.style.display="block"; oh.innerHTML='💡 Tu link oficial es <a class="btn plain small" href="https://fernandocalderon2023.github.io/Luz-Hoy/" target="_blank" rel="noopener">abrir Luz-Hoy oficial</a> — úsalo siempre ahí para no dividir tu info.'; } }catch(e){}
 function renderConds(){ const allT=S.tasks.map(t=>t.t).concat(S.goals.map(g=>g.t)).join(" ").toLowerCase();
-  const showMenu=/cocin|menú|menu|comida|cena|desayuno|receta|súper|super/.test(allT);
+  const showMenu=/cocin|menú|menu|comida|cena|desayuno|receta|súper|super/.test(allT)||(S.cocinaDias||[]).some(k=>k>=dayKeyLocal());
   const menu=$("menuCard"); if(menu) menu.style.display=showMenu?"":"none";
   const mb=$("btnMenu"); if(mb) mb.style.display=showMenu?"":"none";
   const dayT=S.tasks.filter(t=>t.col==="dia"&&!t.done).map(t=>t.t).join(" ").toLowerCase();
@@ -1744,6 +1800,15 @@ function renderCalDls(){ const box=$("calDls"); if(!box) return;
     const q=dd===0?"¡Hoy!":dd===1?"Mañana":"En "+dd+" días";
     return `<div class="item"><span class="txt">📅 ${esc(x.t)} <span class="sub">· ${x.d.slice(8)}.${x.d.slice(5,7)} · ${q}</span></span><button class="x" data-cdl="${x.id}" type="button" aria-label="Borrar">×</button></div>`; }).join(""):'<p class="note">Sin fechas próximas.</p>');
   box.querySelectorAll("[data-cdl]").forEach(b=>b.onclick=()=>{ S.deleted.push(b.dataset.cdl); S.dls=S.dls.filter(x=>x.id!==b.dataset.cdl); save(); renderAll(); }); }
+function seedCocina(){ if(S.cocinaSeed) return; const out=[], d=new Date(2026,11,28), fin=new Date(2027,0,8);
+  while(d<=fin){ const dw=d.getDay(); if(dw>=1&&dw<=5) out.push(dayKeyLocal(d)); d.setDate(d.getDate()+1); }
+  S.cocinaDias=out; S.cocinaSeed=true; save(); }
+function renderBoardDls(){ const box=$("boardDls"); if(!box) return;
+  const tk=dayKeyLocal(), up=S.dls.filter(x=>x.d>=tk).sort((a,b)=>a.d.localeCompare(b.d)).slice(0,5);
+  box.innerHTML=up.length?`<div class="dlchips">`+up.map(x=>{ const dd=Math.round((new Date(x.d+"T12:00")-new Date(tk+"T12:00"))/864e5);
+    return `<span class="dlchip">📅 ${esc(x.t)} · ${x.d.slice(8)}.${x.d.slice(5,7)} · ${dd===0?"¡Hoy!":dd===1?"Mañana":"En "+dd+"d"}<button class="x" data-bdl="${x.id}" type="button" aria-label="Borrar">×</button></span>`; }).join("")+`</div>`:"";
+  box.querySelectorAll("[data-bdl]").forEach(b=>b.onclick=()=>{ S.deleted.push(b.dataset.bdl); S.dls=S.dls.filter(x=>x.id!==b.dataset.bdl); save(); renderAll(); }); }
+seedCocina();
 menuInit(); agendaInit();
   renderAll(); paintCloud(); candyPriorities(false); if($("musicBtn")) $("musicBtn").textContent="Música: "+(S.music?"sí":"no"); $("soundBtn").textContent="Sonido: "+(S.sound?"sí":"no"); setMediaSession(); loadShared();
 </script>
