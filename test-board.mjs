@@ -119,6 +119,16 @@ assert.ok(html.includes("Tema cerrado"), "el CSS trae el tema cerrado");
 assert.equal(B.PASTEL("#b9a5e3"), "#6d4fa355", "los bloques viejos se vuelven profundos");
 assert.equal(B.PASTEL("#7a5fb0"), "#7a5fb055", "los bloques nuevos son profundos");
 assert.ok(sandbox.__PALETTE.includes("#7a5fb0"), "la paleta nueva es cerrada");
+// Revisión trimestral responde a objetivos y pide novedades
+st.trimestres.push({ id: "qt1", trim: "2027-T1", obj: "Curso de baile", horas: 30 });
+const gq = B.gateHTML({ kind: "trimestral", key: "trim:2027-T1", title: "Rev T1" });
+assert.ok(gq.includes("Curso de baile"), "la trimestral muestra sus objetivos");
+assert.ok(gq.includes("Novedades"), "la trimestral pide novedades");
+assert.ok(gq.includes("trimOk"), "la trimestral trae su botón de guardar");
+assert.ok(gq.includes("data-qst"), "cada objetivo trae selector de estado");
+const gs = B.gateHTML({ kind: "semanal", key: "sem:x", title: "Rev S" });
+assert.ok(gs.includes("revOk"), "la semanal sigue igual");
+assert.equal(B.trimKeyOf({ key: "trim:2027-T1" }), "2027-T1", "la llave trimestral ubica el trimestre");
 // Temporizador compacto por defecto, expandible
 assert.ok(html.includes('id="timerToggle"'), "el HTML debe traer el botón de tamaño del timer");
 assert.equal(els.timerBox.classList.contains("compact"), true, "el timer nace compacto");

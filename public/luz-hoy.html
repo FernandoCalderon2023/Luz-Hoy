@@ -1304,12 +1304,18 @@ function reviewDue(now){ const n=now||new Date(), dow=n.getDay();
   if([0,3,6,9].indexOf(m)>=0&&dd<=3){ const p=new Date(n.getFullYear(),m,0); qref=quarterOf(p); }
   if(qref){ const k="trim:"+qref; if(!has(k)) return {kind:"trimestral",key:k,title:"Revisión trimestral "+qref+" ⛔ complétala para seguir"}; }
   return null; }
+function trimKeyOf(due){ return String((due&&due.key)||"").replace(/^trim:/,""); }
+function reviewGateHTML(due){ const logros=S.history.filter(h=>h.type==="goal"||h.type==="task").length;
+  const weekLogros=(S.prioDone||[]).length;
+  if(due.kind!=="trimestral") return `<h3>${esc(due.title)}</h3><p>Llevas ${logros} logros en total y ${weekLogros} prioridades cumplidas. Responde para ajustar con cabeza fría:</p><label>¿Qué sí lograste esta semana?</label><textarea id="revA1" placeholder="Mis logros…"></textarea><label>¿Qué no salió y por qué?</label><textarea id="revA2" placeholder="Lo que falló y su motivo…"></textarea><label>¿Qué ajuste harás esta semana que viene?</label><textarea id="revA3" placeholder="Mi ajuste…"></textarea><div class="mini" style="margin-top:10px"><button class="btn" id="revOk" type="button">Guardar revisión</button></div>`;
+  const qk=trimKeyOf(due), objs=S.trimestres.filter(o=>o.trim===qk);
+  return `<h3>${esc(due.title)}</h3><p>Responde qué pasó con cada objetivo de <b>${esc(qk)}</b>, anota tus novedades y define tu ajuste:</p>`
+  +(objs.length?objs.map(o=>`<div class="exp" style="margin-top:6px"><span class="txt" style="flex:1"><b>${esc(o.obj)}</b> <span class="sub">· ${o.horas} h</span></span></div><div class="addrow"><select data-qst="${o.id}" aria-label="Estado de ${esc(o.obj)}"><option value="">Estado…</option><option value="logrado">✅ Logrado</option><option value="medias">🟡 A medias</option><option value="no">❌ No se hizo</option><option value="mueve">➡️ Se mueve al siguiente</option></select><input data-qnote="${o.id}" placeholder="Nota (opcional)" maxlength="120" autocomplete="off"></div>`).join(""):`<p class="sub">No habías definido objetivos para ${esc(qk)}.</p>`)
+  +`<label>Novedades ✨ (lo no planeado que pasó o algo que quieras recordar)</label><textarea id="revNoved" placeholder="Pasó esto sin planearlo… / Quiero recordar…"></textarea><label>¿Qué ajuste harás el próximo trimestre?</label><textarea id="revAjuste" placeholder="Mi ajuste…"></textarea><div class="mini" style="margin-top:10px"><button class="btn" id="trimOk" type="button">Guardar revisión</button></div>`; }
 let gateDue=null;
 function reviewGateCheck(){ gateDue=reviewDue(); const gate=$("reviewGate"), box=$("reviewBox");
   if(!gateDue||!gate||!box){ if(gate) gate.classList.remove("open"); return; }
-  const logros=S.history.filter(h=>h.type==="goal"||h.type==="task").length;
-  const weekLogros=(S.prioDone||[]).length;
-  box.innerHTML=`<h3>${esc(gateDue.title)}</h3><p>Llevas ${logros} logros en total y ${weekLogros} prioridades cumplidas. Responde para ajustar con cabeza fría:</p><label>¿Qué sí lograste esta ${gateDue.kind==="semanal"?"semana":"temporada"}?</label><textarea id="revA1" placeholder="Mis logros…"></textarea><label>¿Qué no salió y por qué?</label><textarea id="revA2" placeholder="Lo que falló y su motivo…"></textarea><label>¿Qué ajuste harás ${gateDue.kind==="semanal"?"esta semana que viene":"el próximo trimestre"}?</label><textarea id="revA3" placeholder="Mi ajuste…"></textarea><div class="mini" style="margin-top:10px"><button class="btn" id="revOk" type="button">Guardar revisión</button></div>`;
+  box.innerHTML=reviewGateHTML(gateDue);
   gate.classList.add("open");
   if($("revOk")) $("revOk").onclick=()=>{ const a1=(($("revA1")||{}).value||""), a2=(($("revA2")||{}).value||""), a3=(($("revA3")||{}).value||"");
     if(!a1.trim()||!a2.trim()||!a3.trim()){ toast("Responde las 3 preguntas para seguir, con calma."); return; }
@@ -1317,6 +1323,17 @@ function reviewGateCheck(){ gateDue=reviewDue(); const gate=$("reviewGate"), box
     if(gateDue.kind==="semanal"&&!S.semanas.some(s=>s.key===gateDue.key)) S.semanas.push({key:gateDue.key,ts:new Date().toISOString()});
     save(); gate.classList.remove("open"); renderAll();
     candySay("Revisión guardada, Luz. Ajustamos con lo aprendido: menos culpa, más plan.",false);
+    reviewGateCheck(); };
+  if($("trimOk")) $("trimOk").onclick=()=>{ const qk=trimKeyOf(gateDue), objs=S.trimestres.filter(o=>o.trim===qk);
+    const rows=[]; let ok=true;
+    (box.querySelectorAll("[data-qst]")||[]).forEach(s=>{ rows.push({id:s.dataset.qst,status:s.value||"",note:""}); if(!s.value) ok=false; });
+    (box.querySelectorAll("[data-qnote]")||[]).forEach(i=>{ const r=rows.find(x=>x.id===i.dataset.qnote); if(r) r.note=(i.value||"").trim(); });
+    const nov=((($("revNoved")||{}).value)||"").trim(), aju=((($("revAjuste")||{}).value)||"").trim();
+    if(objs.length&&(rows.length<objs.length||!ok)){ toast("Elige el estado de cada objetivo del trimestre."); return; }
+    if(!aju){ toast("Escribe tu ajuste para el próximo trimestre."); return; }
+    S.reviews.push({key:gateDue.key,kind:"trimestral",ts:new Date().toISOString(),objs:rows.map(r=>{ const o=objs.find(x=>x.id===r.id)||{}; return {id:r.id,obj:o.obj||"",status:r.status,note:r.note}; }),novedades:nov,ajuste:aju});
+    save(); gate.classList.remove("open"); renderAll();
+    candySay("Trimestre cerrado, Luz: objetivos respondidos y novedades guardadas. Vamos por el siguiente.",false);
     reviewGateCheck(); }; }
 let failTarget=null;
 function openFail(id){ failTarget=id; if($("failReason")) $("failReason").value=""; if($("failModal")) $("failModal").classList.add("open"); }
@@ -1461,7 +1478,7 @@ const renderAllPrev=renderAll;
 renderAll=function(){ renderAllPrev(); renderKanban(); renderQuarters(); renderGastos(); renderConds(); renderTaskMusic(); };
 rollover();
 reviewGateCheck();
-window.__luzBoard={weekKey,quarterOf,planYear,proposeTime,tipoDetect,similitud,falloSimilar,reviewDue,factibleTrim,boardMove,boardComplete,autoHours,musicFor,PASTEL,rollover,state:()=>S};
+window.__luzBoard={weekKey,quarterOf,planYear,proposeTime,tipoDetect,similitud,falloSimilar,reviewDue,factibleTrim,boardMove,boardComplete,autoHours,musicFor,PASTEL,rollover,gateHTML:reviewGateHTML,trimKeyOf,state:()=>S};
 menuInit(); agendaInit();
   renderAll(); paintCloud(); candyPriorities(false); if($("musicBtn")) $("musicBtn").textContent="Música: "+(S.music?"sí":"no"); $("soundBtn").textContent="Sonido: "+(S.sound?"sí":"no"); setMediaSession(); loadShared();
 </script>
