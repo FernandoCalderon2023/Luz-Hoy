@@ -68,9 +68,9 @@ assert.equal(linked.length, 2, "las subtareas aceptadas deben quedar bajo el obj
 assert.deepEqual(st.pending, [], "tras aceptar, no debe quedar tablero sugerido");
 assert.equal(st.alarm, null, "tras aceptar, la alarma de tareas debe apagarse");
 assert.ok(st.tasks.filter(t => t.goalId !== nuevo.id).length >= 0, "los demás objetivos conservan sus tareas separadas");
-// Hacer prioridad una tarea debe verse en la única lista de Candy
+// Hacer prioridad una tarea debe verse en el carrusel de la agenda
 const unaTarea = st.tasks.find(t => !t.done);
 sandbox.__luzSetPriority("task", unaTarea);
 assert.ok(st.priorities.includes(unaTarea.id), "la tarea debe quedar entre las prioridades");
-assert.ok(els.prioList._h.includes(unaTarea.t), "Candy debe mostrar la tarea priorizada en su lista");
-console.log("TEST SYNC OK: objetivos de Mac y celular coexisten; lo borrado no revive; Candy analiza; objetivo nuevo agrupado por color; prioridad de tarea visible en Candy");
+assert.ok(els.agendaPrio._h.includes(unaTarea.t), "la agenda debe mostrar la tarea priorizada en su carrusel");
+console.log("TEST SYNC OK: objetivos de Mac y celular coexisten; lo borrado no revive; Candy analiza; objetivo nuevo agrupado por color; prioridad de tarea visible en la agenda");

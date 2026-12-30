@@ -161,6 +161,23 @@ A.render();
 assert.ok(els.agendaHours._h.includes("Semanal auto"), "la tarea semanal aparece en la agenda");
 assert.ok(els.agendaHours._h.includes("dur"), "los bloques muestran duración");
 assert.equal(els.agendaHours._h.includes("hrow past"), new Date().getHours() > 6, "las horas pasadas se desaturan");
+// Un solo botón de ajustes con todo dentro
+for (const id of ["configBtn", "configModal", "configClose", "syncBtn", "soundBtn", "dashBtn", "resetBtn", "cloudSave", "dlCard", "mapCard", "mindCard", "trackCard"])
+  assert.ok(html.includes(`id="${id}"`), "el HTML debe traer " + id);
+els.configBtn.onclick();
+assert.equal(els.configModal.classList.contains("open"), true, "ajustes abre el panel");
+els.configClose.onclick();
+assert.equal(els.configModal.classList.contains("open"), false, "ajustes cierra el panel");
+// Semanas por color y semanas con eventos del mismo color
+assert.match(B.weekColor("S2027-01-04"), /^#[0-9a-f]{6}$/, "el color de semana es hexadecimal");
+assert.equal(B.weekColor("S2027-01-04"), B.weekColor("S2027-01-04"), "la misma semana da el mismo color");
+assert.ok(els.grid._h.includes("background:"), "el calendario pinta semanas por color");
+// Símbolos florales según objetivos
+assert.equal(B.simSuggest("clase de baile"), "💃", "el baile sugiere su símbolo");
+assert.equal(B.simSuggest("cosa neutra zzz"), "", "sin pista no sugiere");
+st.goals[0].sim = "🌻"; sandbox.renderAll();
+assert.ok(els.kanban._h.includes("🌻"), "el símbolo del objetivo se ve en el tablero");
+assert.ok(B.detailHTML("g", st.goals[0].id).includes("data-dsim"), "el detalle deja elegir símbolo");
 // Temporizador compacto por defecto, expandible
 assert.ok(html.includes('id="timerToggle"'), "el HTML debe traer el botón de tamaño del timer");
 assert.equal(els.timerBox.classList.contains("compact"), true, "el timer nace compacto");
