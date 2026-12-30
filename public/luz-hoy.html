@@ -362,6 +362,20 @@ header details{background:#241f2e!important;border-color:#3c3449!important}
 .wdet{background:#2a2433;border:1px solid #3c3449;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:13px}
 .dlchips{display:flex;gap:6px;overflow-x:auto;padding:4px 2px;margin-bottom:6px}
 .dlchip{white-space:nowrap;font-size:12px;background:#3a2f52;border:1px solid #4b3f66;border-radius:999px;padding:4px 6px 4px 10px;color:#d9cdf2;display:inline-flex;gap:6px;align-items:center}
+/* Ventanas pulidas: aire y toda la info visible */
+.gate{padding:14px}
+.gate h3{margin:0 0 6px;font-size:17px}
+.gate p{margin:6px 0}
+.gate .addrow{margin-top:10px}
+.gate .mini{gap:8px}
+.gate .modal .btn{min-height:38px}
+.gate textarea{min-height:72px}
+#detailBox .item{padding:7px 8px}
+#detailBox input[type=number]{padding:7px 6px}
+.corner .csec{margin-top:8px}
+.corner .csec:first-child{margin-top:0}
+.corner .crow{display:flex;gap:7px;align-items:baseline;margin-top:2px}
+.corner .rn{font-weight:800;background:rgba(255,255,255,.45);border-radius:8px;padding:0 7px;font-size:12px}
 #mapCard,#dlCard{display:none}
 #goalMapModal .modal{width:min(720px,100%)}
 .mapRow{display:flex;gap:12px;overflow-x:auto;padding:6px 2px;scroll-snap-type:x mandatory}
@@ -406,7 +420,7 @@ header details{background:#241f2e!important;border-color:#3c3449!important}
     <p class="focus" id="focusMsg"></p>
     <p id="weekBadge" role="status"></p>
     <p class="sub" id="officialHint" style="display:none"></p>
-    <div class="syncrow" style="margin-top:12px"><button class="btn" id="configBtn" type="button">⚙️ Ajustes</button><span class="sub" id="syncTxt">Versión 46 · Funciona aunque el Mac esté apagado</span></div>
+    <div class="syncrow" style="margin-top:12px"><button class="btn" id="configBtn" type="button">⚙️ Ajustes</button><span class="sub" id="syncTxt">Versión 47 · Funciona aunque el Mac esté apagado</span></div>
     <div id="configModal" class="gate" role="dialog" aria-modal="true" aria-label="Ajustes"><div class="modal">
       <h3>⚙️ Ajustes</h3>
       <div class="mini"><button class="btn" id="syncBtn" type="button">↻ Actualizar</button><button class="btn plain" id="soundBtn" type="button">Sonido: sí</button><button class="btn plain" id="dashBtn" type="button">Dashboard</button><button class="btn plain" id="resetBtn" type="button">Empezar de cero</button></div>
@@ -1112,7 +1126,7 @@ $("cloudTest").onclick=()=>loadShared(true);
 $("cloudOff").onclick=()=>{ try{ localStorage.removeItem(APIKEY); }catch(e){} if($("apiBaseIn")) $("apiBaseIn").value=""; paintCloud(); toast("Modo solo este aparato: tus datos quedan guardados aquí."); };
 $("syncBtn").onclick=async()=>{ await loadShared(true);
   try{ const h=await (await fetch("/?check="+Date.now())).text();
-    if(!h.includes("Versión 46")){ toast("Hay una versión nueva: actualizando la app…"); location.replace("/?v="+Date.now()); } }catch(e){} };
+    if(!h.includes("Versión 47")){ toast("Hay una versión nueva: actualizando la app…"); location.replace("/?v="+Date.now()); } }catch(e){} };
 $("dashBtn").onclick=()=>{ if($("configModal")) $("configModal").classList.remove("open"); openPanel("trackPanel"); if($("trackPanel").scrollIntoView) $("trackPanel").scrollIntoView({behavior:"smooth",block:"start"}); };
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ loadShared(false); recalcTimer(); } });
 window.addEventListener("pageshow",()=>recalcTimer());
@@ -1279,7 +1293,9 @@ function agendaTodayCooking(){ const t=(new Date().getDay()+6)%7;
 function agendaRenderPrio(){ const box=$("agendaPrio"); if(!box) return;
   const items=(S.priorities||[]).map((id,i)=>{ const g=S.goals.find(x=>x.id===id&&!x.done), t=S.tasks.find(x=>x.id===id&&!x.done);
     const e=g?{kind:"goal",item:g}:t?{kind:"task",item:t}:null; return e?{...e,rank:i+1}:null; }).filter(Boolean);
-  box.innerHTML=items.map(e=>`<div class="pcard"><div><b class="rk">${e.rank}</b><span class="pt">${esc(e.item.t)}</span></div><p class="sub">${e.kind==="goal"?"objetivo":"tarea"}</p><div class="mini"><button class="btn small" data-afocus="${e.kind}:${e.item.id}" type="button">▶ Enfocar</button><button class="btn plain small" data-adone="${e.kind}:${e.item.id}" type="button">✓ Hecha</button></div></div>`).join("")||'<p class="note">Sin prioridades: elige hasta 3 con ⭐ y aparecen aquí.</p>';
+  box.innerHTML=items.map(e=>{ const est=e.kind==="goal"?S.tasks.filter(t=>t.goalId===e.item.id&&!t.done).reduce((s,t)=>s+(t.est||0),0):(e.item.est||0);
+    const hr=AGENDA.hours[e.item.id];
+    return `<div class="pcard"><div><b class="rk">${e.rank}</b><span class="pt">${esc(e.item.t)}</span></div><p class="sub">${e.kind==="goal"?"objetivo":"tarea"}${est?` · ⏱ ${est}′`:""}${hr?` · ${hr}:00`:""}</p><div class="mini"><button class="btn small" data-afocus="${e.kind}:${e.item.id}" type="button">▶ Enfocar</button><button class="btn plain small" data-adone="${e.kind}:${e.item.id}" type="button">✓ Hecha</button></div></div>`; }).join("")||'<p class="note">Sin prioridades: elige hasta 3 con ⭐ y aparecen aquí.</p>';
   box.querySelectorAll("[data-adone]").forEach(b=>b.onclick=()=>{ const [k,id]=b.dataset.adone.split(":");
     agendaComplete(k,(k==="goal"?S.goals:S.tasks).find(x=>x.id===id)); agendaRender(); });
   box.querySelectorAll("[data-afocus]").forEach(b=>b.onclick=()=>{ const [k,id]=b.dataset.afocus.split(":");
@@ -1482,7 +1498,7 @@ function renderDayLoad(){ const box=$("dayLoad"); if(!box) return;
 function renderCorner(){ const box=$("agendaCorner"); if(!box) return;
   const goals=S.goals.filter(g=>!g.done).slice(0,2);
   const prios=(S.priorities||[]).map(id=>S.goals.find(x=>x.id===id)||S.tasks.find(x=>x.id===id)).filter(x=>x&&!x.done);
-  box.innerHTML=`<b>🎯 Objetivos</b><br>${goals.map(g=>"· "+(g.sim?g.sim+" ":"")+esc(g.t)).join("<br>")||"· Sin objetivos"}<br><b>⭐ Hoy</b><br>${prios.map((p,i)=>(i+1)+". "+esc(p.t)).join("<br>")||"· Elige 3 con ⭐"}`; }
+  box.innerHTML=`<div class="csec"><b>🎯 Objetivos</b>${goals.map(g=>`<div class="crow"><span>·</span><span>${(g.sim?g.sim+" ":"")+esc(g.t)}</span></div>`).join("")||'<div class="crow"><span>·</span><span>Sin objetivos</span></div>'}</div><div class="csec"><b>⭐ Hoy</b>${prios.map((p,i)=>`<div class="crow"><span class="rn">${i+1}</span><span>${esc(p.t)}${p.est?` (${p.est}′)`:""}</span></div>`).join("")||'<div class="crow"><span>·</span><span>Elige 3 con ⭐</span></div>'}</div>`; }
 function renderBadge(){ const box=$("weekBadge"); if(!box) return;
   const n=(S.semanas||[]).length;
   if(!n){ box.style.display="none"; return; }

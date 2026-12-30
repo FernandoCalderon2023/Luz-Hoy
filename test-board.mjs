@@ -228,6 +228,12 @@ st.tasks.push({ id: "hoy1", t: "Hoy prueba", done: false, col: "semana", color: 
 sandbox.pasarHoy();
 assert.equal(st.tasks.find(x => x.id === "hoy1").col, "dia", "pasar hoy lo lleva al día");
 assert.ok(els.boardDls._h.includes("Pago prueba"), "el tablero muestra las fechas límite");
+// Agenda con prioridades informativas y esquina ordenada
+st.tasks.push({ id: "pri1", t: "Prioridad visible", done: false, col: "dia", color: "#7a5fb0", est: 35, tipo: "", atraso: 0, urgent: false, viaje: null, dia: _today, doneDay: "", subs: [] });
+st.priorities = ["pri1"]; sandbox.renderAll();
+assert.ok(els.agendaPrio._h.includes("35′"), "la prioridad muestra su tiempo");
+assert.ok(els.agendaCorner._h.includes("csec"), "la esquina va por secciones");
+assert.ok(html.includes(".gate .modal .btn{min-height:38px}"), "las ventanas usan botones amplios");
 // Temporizador compacto por defecto, expandible
 assert.ok(html.includes('id="timerToggle"'), "el HTML debe traer el botón de tamaño del timer");
 assert.equal(els.timerBox.classList.contains("compact"), true, "el timer nace compacto");
