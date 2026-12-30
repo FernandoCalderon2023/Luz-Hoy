@@ -319,7 +319,7 @@ header details{background:#241f2e!important;border-color:#3c3449!important}
     <p class="date" id="todayLine"></p>
     <p class="focus" id="focusMsg"></p>
     <p id="weekBadge" role="status"></p>
-    <div class="syncrow" style="margin-top:12px"><button class="btn" id="syncBtn" type="button">↻ Actualizar</button><button class="btn plain" id="soundBtn" type="button">Sonido: sí</button><button class="btn plain" id="dashBtn" type="button">Dashboard</button><button class="btn plain" id="resetBtn" type="button">Empezar de cero</button><span class="sub" id="syncTxt">Versión 37 · Funciona aunque el Mac esté apagado</span></div>
+    <div class="syncrow" style="margin-top:12px"><button class="btn" id="syncBtn" type="button">↻ Actualizar</button><button class="btn plain" id="soundBtn" type="button">Sonido: sí</button><button class="btn plain" id="dashBtn" type="button">Dashboard</button><button class="btn plain" id="resetBtn" type="button">Empezar de cero</button><span class="sub" id="syncTxt">Versión 38 · Funciona aunque el Mac esté apagado</span></div>
     <details style="margin-top:8px;background:#f6f1fd;border:1px solid #e3d8f3;border-radius:12px;padding:9px 12px"><summary class="sub" style="cursor:pointer">☁️ Conexión en la nube <span id="cloudState">· sin configurar</span></summary>
       <div class="addrow" style="margin-top:8px"><input id="apiBaseIn" placeholder="https://tu-app.vercel.app" autocomplete="off" aria-label="Dirección de la nube"><input id="apiTokIn" placeholder="Clave (si la pusiste)" autocomplete="off" style="max-width:150px" aria-label="Clave de la nube"></div>
       <div class="mini"><button class="btn" id="cloudSave" type="button">Guardar conexión</button><button class="btn plain" id="cloudTest" type="button">Probar</button><button class="btn plain" id="cloudOff" type="button">Solo este aparato</button></div>
@@ -427,6 +427,16 @@ header details{background:#241f2e!important;border-color:#3c3449!important}
     </div>
   </section>
 
+  <section class="card" id="histCard" aria-label="Historial e indicadores">
+    <div class="row"><div><h2>Historial e indicadores</h2><p class="sub">Todo lo guardado, para ver tu avance en el tiempo.</p></div>
+      <button class="btn" data-tog="histPanel" aria-expanded="true">Ver <span class="chev">▾</span></button></div>
+    <div class="panel open" id="histPanel">
+      <div id="histInd"></div>
+      <h3 class="ah">Revisiones guardadas</h3>
+      <div class="list" id="histRev"></div>
+    </div>
+  </section>
+
   <section class="card w-cabeza" id="waCard" aria-label="WhatsApp">
     <div class="row"><div><h2>WhatsApp</h2><p class="sub">Redacta y edita tu mensaje aquí, y envíalo en un toque.</p></div></div>
     <div class="addrow"><textarea id="waIn" placeholder="Tu mensaje para WhatsApp…"></textarea></div>
@@ -500,7 +510,7 @@ function norm(d){ d.goals=d.goals||[]; d.dls=d.dls||[]; d.tasks=d.tasks||[]; d.m
   d.tasks.forEach((t,i)=>{ t.id=t.id||stableId("t",t.t); t.color=t.color||PALETTE[i%PALETTE.length];
     t.area=t.area||"Personal"; t.dep=t.dep||"mia"; t.who=t.who||"";
     t.col=t.done?"hecho":(t.col||"inbox"); t.est=(t.est==null||isNaN(+t.est))?null:+t.est;
-    t.tipo=t.tipo||""; t.atraso=t.atraso||0; t.urgent=!!t.urgent; t.viaje=t.viaje||null; t.dia=t.dia||""; });
+    t.tipo=t.tipo||""; t.atraso=t.atraso||0; t.urgent=!!t.urgent; t.viaje=t.viaje||null; t.dia=t.dia||""; t.doneDay=t.doneDay||""; });
   d.trimestres.forEach(x=>{ x.id=x.id||stableId("q",x.obj||""); x.horas=+x.horas||0; });
   d.gastos.forEach(x=>{ x.id=x.id||stableId("e",(x.concepto||"")+(x.fecha||"")); x.monto=+x.monto||0; });
   d.dls.forEach(x=>x.id=x.id||stableId("d",x.t,x.d)); return d; }
@@ -545,7 +555,7 @@ function renderPrio(){ const el=$("prioList"); if(!el) return;
   if(doneToday.length) el.innerHTML+=doneToday.map(x=>`<div class="item done"><span>✓</span><span class="txt" style="text-decoration:line-through">${esc(x.text)}</span><span class="sub">logro de hoy</span></div>`).join("");
   el.querySelectorAll("[data-prio]").forEach(c=>c.onchange=()=>{ if(!c.checked) return;
     const [kind,id]=c.dataset.prio.split(":"); const it=(kind==="goal"?S.goals:S.tasks).find(x=>x.id===id); if(!it) return;
-    it.done=true; recordPrioDone(kind,it); clearPriorityIf(id); logEv(kind,it.t); playSound(kind); save(); renderAll();
+    it.done=true; it.doneDay=dayKeyLocal(); recordPrioDone(kind,it); clearPriorityIf(id); logEv(kind,it.t); playSound(kind); save(); renderAll();
     candySay("¡Muy bien, Luz! Tachaste “"+it.t+"” de tus prioridades. Estoy tan orgullosa de ti.",false); }); }
 const AREAS={"Trabajo":"💼","Personal":"🌸","Familiar":"🏡"};
 function stateOf(t){ if(t.done) return "✓ Hecha";
@@ -574,12 +584,12 @@ function renderMap(){ const el=$("mindMap"); if(!el) return;
   const groups=S.goals.map((g,gi)=>node(g,S.tasks.filter(t=>(t.goalId||null)===g.id),gi));
   if(S.tasks.some(t=>!t.goalId)) groups.push(node({t:"Otras tareas",color:"#359086"},S.tasks.filter(t=>!t.goalId),S.goals.length));
   el.innerHTML=groups.join("")||'<p class="note">Tu mapa aparecerá cuando agregues un objetivo.</p>';
-  el.querySelectorAll("[data-g]").forEach(c=>c.onchange=()=>{ const g=S.goals[+c.dataset.g]; g.done=c.checked; if(c.checked){ recordPrioDone("goal",g); clearPriorityIf(g.id); logEv("goal",g.t); playSound("goal"); } save(); renderAll(); });
+  el.querySelectorAll("[data-g]").forEach(c=>c.onchange=()=>{ const g=S.goals[+c.dataset.g]; g.done=c.checked; g.doneDay=c.checked?dayKeyLocal():""; if(c.checked){ recordPrioDone("goal",g); clearPriorityIf(g.id); logEv("goal",g.t); playSound("goal"); } save(); renderAll(); });
   el.querySelectorAll("[data-xg]").forEach(b=>b.onclick=()=>{ const g=S.goals[+b.dataset.xg]; if(g){ S.deleted.push(g.id); clearPriorityIf(g.id); } S.goals.splice(+b.dataset.xg,1); save(); renderAll(); });
   el.querySelectorAll("[data-upg]").forEach(b=>b.onclick=()=>moveItem(S.goals,+b.dataset.upg,-1));
   el.querySelectorAll("[data-dng]").forEach(b=>b.onclick=()=>moveItem(S.goals,+b.dataset.dng,1));
   el.querySelectorAll("[data-starg]").forEach(b=>b.onclick=()=>setPriority("goal",S.goals[+b.dataset.starg]));
-  el.querySelectorAll("[data-t]").forEach(c=>c.onchange=()=>{ const t=S.tasks[+c.dataset.t]; t.done=c.checked; if(c.checked){ recordPrioDone("task",t); clearPriorityIf(t.id); logEv("task",t.t); playSound("task"); } save(); renderAll(); });
+  el.querySelectorAll("[data-t]").forEach(c=>c.onchange=()=>{ const t=S.tasks[+c.dataset.t]; t.done=c.checked; t.doneDay=c.checked?dayKeyLocal():""; if(c.checked){ recordPrioDone("task",t); clearPriorityIf(t.id); logEv("task",t.t); playSound("task"); } save(); renderAll(); });
   el.querySelectorAll("[data-xt]").forEach(b=>b.onclick=()=>{ const t=S.tasks[+b.dataset.xt]; if(t){ S.deleted.push(t.id); clearPriorityIf(t.id); } S.tasks.splice(+b.dataset.xt,1); save(); renderAll(); });
   el.querySelectorAll("[data-start]").forEach(b=>b.onclick=()=>setPriority("task",S.tasks[+b.dataset.start]));
   el.querySelectorAll("[data-al]").forEach(b=>b.onclick=()=>{ const pn=$("alPanel"+b.dataset.al); if(pn) pn.classList.toggle("open"); });
@@ -608,13 +618,21 @@ function tokHeader(){ const t=syncTok(); return t?{"x-sync-token":t}:{}; }
 function apiHeaders(){ return Object.assign({"Content-Type":"application/json"},tokHeader()); }
 function stamp(){ lastSync=new Date().toLocaleTimeString("es",{hour:"2-digit",minute:"2-digit"});
   if($("syncTxt")) $("syncTxt").textContent="Actualizado "+lastSync+" · misma memoria en todos tus aparatos"; }
-function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){}
-  if(location.protocol==="file:"){ return; }
+function stampLocal(){ const t=new Date().toLocaleTimeString("es",{hour:"2-digit",minute:"2-digit"});
+  if($("syncTxt")&&!apiBase()) $("syncTxt").textContent="Guardado "+t+" · solo en este link"; }
+function save(){ let localOk=true; try{ localStorage.setItem(KEY,JSON.stringify(S));
+    const back=JSON.parse(localStorage.getItem(KEY)); if((back.reviews||[]).length!==(S.reviews||[]).length) localOk=false;
+  }catch(e){ localOk=false; }
+  if(!localOk){ const w=$("warn"); w.textContent="⚠️ Este navegador no deja guardar (modo privado o sin espacio). Lo que ves en pantalla SE PERDERÁ al recargar. Sal del modo privado o usa otro navegador."; w.style.display="block"; }
+  if(location.protocol==="file:"){ stampLocal(); return; }
   clearTimeout(saveTimer); saveTimer=setTimeout(async()=>{ try{
-    const base=apiBase();
+    const base=apiBase(); if(!base){ stampLocal(); return; }
     const gr=await fetch(base+"/api/data",{headers:tokHeader()}); if(gr.ok){ const remote=norm(await gr.json()); S=mergeData(S,remote); }
     const r=await fetch(base+"/api/data",{method:"POST",headers:apiHeaders(),body:JSON.stringify(S)});
-    if(!r.ok) throw 0; $("warn").style.display="none"; try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){} renderAll(); stamp();
+    if(!r.ok) throw 0; let pers=null; try{ pers=await r.json(); }catch(e){}
+    if(pers&&pers.persistent===false){ const w=$("warn"); w.textContent="☁️ Nube conectada pero SIN memoria permanente: falta activar el KV en Vercel. Tus datos solo viven en este link: ábrelo siempre aquí."; w.style.display="block"; }
+    else if(localOk){ $("warn").style.display="none"; }
+    try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){} renderAll(); stamp();
   }catch(e){ const w=$("warn"); w.textContent="No se pudo guardar en la nube. Revisa tu internet; tu copia local sigue a salvo aquí."; w.style.display="block"; } },250); }
 async function loadShared(manual){ if(location.protocol==="file:"){ if(manual) toast("Abre la página web (no el archivo) para actualizar."); return; }
   const base=apiBase();
@@ -839,7 +857,7 @@ function drawFocus(){ const donePct=tTotal?Math.round((1-tLeft/tTotal)*100):0;
   $("gainTxt").textContent="Llevas ganado "+Math.floor((tTotal-tLeft)/60)+" min · "+donePct+"% de esta tarea. No es tiempo perdido: es tiempo logrado."; }
 $("focusPause").onclick=()=>$("timerGo").click();
 $("focusExit").onclick=()=>$("focusOverlay").classList.remove("open");
-$("focusDone").onclick=()=>{ const t=focusTask(); if(t){ t.done=true; recordPrioDone("task",t); clearPriorityIf(t.id); logEv("task",t.t); }
+$("focusDone").onclick=()=>{ const t=focusTask(); if(t){ t.done=true; t.doneDay=dayKeyLocal(); recordPrioDone("task",t); clearPriorityIf(t.id); logEv("task",t.t); }
   clearInterval(tInt); tInt=null; stopMusic(); unlockScreen(); document.body.classList.remove("dim"); if($("dimBtn")) $("dimBtn").textContent="Atenuar pantalla"; tRun=false; S.timer=null; playSound("task"); $("focusOverlay").classList.remove("open"); save(); setMediaSession(); renderAll();
   candySay("¡Lo lograste, Luz! Tarea cumplida en foco. Candy está orgullosa de ti.",false); };
 $("focusCal").onclick=()=>{ const t=focusTask(); if(!t||!S.timer) return; const end=new Date(S.timer.endsAt), st=new Date(end.getTime()-60000);
@@ -970,7 +988,7 @@ $("cloudTest").onclick=()=>loadShared(true);
 $("cloudOff").onclick=()=>{ try{ localStorage.removeItem(APIKEY); }catch(e){} if($("apiBaseIn")) $("apiBaseIn").value=""; paintCloud(); toast("Modo solo este aparato: tus datos quedan guardados aquí."); };
 $("syncBtn").onclick=async()=>{ await loadShared(true);
   try{ const h=await (await fetch("/?check="+Date.now())).text();
-    if(!h.includes("Versión 37")){ toast("Hay una versión nueva: actualizando la app…"); location.replace("/?v="+Date.now()); } }catch(e){} };
+    if(!h.includes("Versión 38")){ toast("Hay una versión nueva: actualizando la app…"); location.replace("/?v="+Date.now()); } }catch(e){} };
 $("dashBtn").onclick=()=>{ openPanel("trackPanel"); $("trackPanel").scrollIntoView({behavior:"smooth",block:"start"}); };
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ loadShared(false); recalcTimer(); } });
 window.addEventListener("pageshow",()=>recalcTimer());
@@ -1116,7 +1134,7 @@ function agendaLoad(){ try{ AGENDA=JSON.parse(localStorage.getItem(AGENDA_KEY))|
   if(!AGENDA||!Array.isArray(AGENDA.forget)) AGENDA={forget:[],hours:{}};
   AGENDA.hours=AGENDA.hours||{}; }
 function agendaSave(){ try{ localStorage.setItem(AGENDA_KEY,JSON.stringify(AGENDA)); }catch(e){} }
-function agendaComplete(kind,item){ if(!item||item.done) return; item.done=true;
+function agendaComplete(kind,item){ if(!item||item.done) return; item.done=true; item.doneDay=dayKeyLocal();
   recordPrioDone(kind,item); clearPriorityIf(item.id); logEv(kind,item.t); playSound(kind); save(); renderAll(); }
 function agendaTodayCooking(){ const t=(new Date().getDay()+6)%7;
   if(!MENU||!MENU.confirmed||!MENU.confirmed[t]) return [];
@@ -1227,7 +1245,7 @@ function boardAlertSimilar(v){ const f=falloSimilar(v); if(!f) return;
   w.textContent="⚠️ La última vez “"+f.text+"” salió mal: "+f.motivo+" Tenlo en cuenta al planificar."; w.style.display="block";
   setTimeout(()=>{ if(w.textContent.indexOf("La última vez")===3) w.style.display="none"; },9000); }
 function ensureEst(t){ if(t&&t.est==null) t.est=proposeTime(t.t); if(t&&!t.tipo) t.tipo=tipoDetect(t.t); }
-function boardComplete(t){ if(!t||t.done) return; t.done=true; t.col="hecho"; t.urgent=false;
+function boardComplete(t){ if(!t||t.done) return; t.done=true; t.col="hecho"; t.urgent=false; t.doneDay=dayKeyLocal();
   recordPrioDone("task",t); clearPriorityIf(t.id); logEv("task",t.t); playSound("task"); save(); renderAll();
   candySay("¡Hecho, Luz! “"+t.t+"” ya está en tu columna de logros. Sigue así.",false); }
 function firstFreeHour(){ const used=new Set(Object.values(AGENDA.hours||{}).map(Number));
@@ -1248,14 +1266,16 @@ function renderKanban(){ const box=$("kanban"); renderDayLoad(); renderCorner();
   if(!box) return;
   const open=S.tasks.filter(t=>!t.done);
   const colTasks={inbox:open.filter(t=>(t.col||"inbox")==="inbox"),semana:open.filter(t=>t.col==="semana"),dia:open.filter(t=>t.col==="dia")};
-  const done=S.tasks.filter(t=>t.done).slice(-12);
+  const tk=dayKeyLocal();
+  const doneToday=S.tasks.filter(t=>t.done&&t.doneDay===tk).slice(-12);
+  const doneOldN=S.tasks.filter(t=>t.done&&t.doneDay!==tk).length;
   const goals=S.goals.filter(g=>!g.done);
   box.innerHTML=COLS.map(([key,label])=>{
     let cards="";
     if(key==="semana") cards+=goals.map(kGoalCard).join("");
-    if(key==="hecho") cards+=done.map(t=>kTaskCard(t,false)).join("")||'<p class="note">Aquí verás tus logros en gris.</p>';
+    if(key==="hecho") cards+=(doneToday.map(t=>kTaskCard(t,false)).join("")+(doneOldN?`<p class="sub">+${doneOldN} de días anteriores, guardados en historial.</p>`:"")||'<p class="note">Aquí verás tus logros de hoy, en gris.</p>');
     else cards+=(colTasks[key].map(t=>kTaskCard(t,key==="dia")).join("")||'<p class="note">Vacío.</p>');
-    const n=key==="hecho"?S.tasks.filter(t=>t.done).length:(key==="semana"?goals.length+colTasks.semana.length:colTasks[key].length);
+    const n=key==="hecho"?doneToday.length:(key==="semana"?goals.length+colTasks.semana.length:colTasks[key].length);
     return `<div class="kcol"><h3>${label} <span class="n">${n}</span></h3>${cards}</div>`; }).join("");
   box.querySelectorAll("[data-bmv]").forEach(b=>b.onclick=()=>{ const p=b.dataset.bmv.split("|"), t=S.tasks.find(x=>x.id===p[0]); if(t) boardMove(t,+p[1]); });
   box.querySelectorAll("[data-bdone]").forEach(b=>b.onclick=()=>boardComplete(S.tasks.find(x=>x.id===b.dataset.bdone)));
@@ -1267,7 +1287,7 @@ function renderKanban(){ const box=$("kanban"); renderDayLoad(); renderCorner();
   box.querySelectorAll("[data-bdel]").forEach(b=>b.onclick=()=>{ const t=S.tasks.find(x=>x.id===b.dataset.bdel); if(t) S.deleted.push(t.id); S.tasks=S.tasks.filter(x=>x.id!==b.dataset.bdel); save(); renderAll(); });
   box.querySelectorAll("[data-bgday]").forEach(b=>b.onclick=()=>{ S.tasks.filter(t=>t.goalId===b.dataset.bgday&&!t.done).forEach(t=>{ t.col="dia"; t.dia=dayKeyLocal(); ensureEst(t); if(!AGENDA.hours[t.id]){ const h=firstFreeHour(); if(h!=null) AGENDA.hours[t.id]=h; } }); agendaSave(); save(); renderAll(); agendaRender(); toast("Subtareas del objetivo movidas al Día, con hora propuesta."); });
   box.querySelectorAll("[data-bgprio]").forEach(b=>b.onclick=()=>setPriority("goal",S.goals.find(x=>x.id===b.dataset.bgprio)));
-  box.querySelectorAll("[data-bgdone]").forEach(b=>b.onclick=()=>{ const g=S.goals.find(x=>x.id===b.dataset.bgdone); if(!g) return; g.done=true; recordPrioDone("goal",g); clearPriorityIf(g.id); logEv("goal",g.t); playSound("goal"); save(); renderAll(); });
+  box.querySelectorAll("[data-bgdone]").forEach(b=>b.onclick=()=>{ const g=S.goals.find(x=>x.id===b.dataset.bgdone); if(!g) return; g.done=true; g.doneDay=dayKeyLocal(); recordPrioDone("goal",g); clearPriorityIf(g.id); logEv("goal",g.t); playSound("goal"); save(); renderAll(); });
   paintTimer(); }
 function renderDayLoad(){ const box=$("dayLoad"); if(!box) return;
   const dia=S.tasks.filter(t=>!t.done&&t.col==="dia"); dia.forEach(ensureEst);
@@ -1475,7 +1495,19 @@ if($("resetBtn")) $("resetBtn").onclick=()=>{ if(!confirm("¿Empezar de cero? Se
   try{ localStorage.removeItem(KEY); localStorage.removeItem("luzHoyAgendaV1"); localStorage.removeItem("luzHoyMenuV1"); }catch(e){}
   location.reload(); };
 const renderAllPrev=renderAll;
-renderAll=function(){ renderAllPrev(); renderKanban(); renderQuarters(); renderGastos(); renderConds(); renderTaskMusic(); };
+function renderHist(){ const ind=$("histInd"), rev=$("histRev");
+  if(ind){ const log=S.history.filter(h=>h.type==="goal"||h.type==="task");
+    const sem=(S.reviews||[]).filter(r=>r.kind==="semanal").length, tri=(S.reviews||[]).filter(r=>r.kind==="trimestral").length;
+    const qs=[...new Set(S.trimestres.map(o=>o.trim))].sort();
+    ind.innerHTML=`<div class="stat"><span>Logros totales</span><b>${log.length}</b></div><div class="stat"><span>Revisiones semanales</span><b>${sem}</b></div><div class="stat"><span>Revisiones trimestrales</span><b>${tri}</b></div>`
+    +qs.map(q=>{ const objs=S.trimestres.filter(o=>o.trim===q), r=(S.reviews||[]).find(x=>x.key==="trim:"+q), st=(r&&r.objs)||[];
+      const c=s=>st.filter(x=>x.status===s).length;
+      return `<div class="stat"><span>${esc(q)} · ${objs.length} obj.</span><b>${r?("✅"+c("logrado")+" 🟡"+c("medias")+" ❌"+c("no")+" ➡️"+c("mueve")):"sin revisar"}</b></div>`; }).join(""); }
+  if(rev){ const rs=[...(S.reviews||[])].sort((a,b)=>(b.ts||"").localeCompare(a.ts||""));
+    rev.innerHTML=rs.map(r=>{ const f=(r.ts||"").slice(0,10);
+      const body=r.kind==="trimestral"?`${(r.objs||[]).map(o=>`${o.status==="logrado"?"✅":o.status==="medias"?"🟡":o.status==="no"?"❌":"➡️"} ${esc(o.obj)}`).join(" · ")||"sin objetivos"}${r.novedades?`<br>✨ ${esc(r.novedades)}`:""}${r.ajuste?`<br>🔧 ${esc(r.ajuste)}`:""}`:`${esc(r.a1||"")} · ${esc(r.a2||"")} · ${esc(r.a3||"")}`;
+      return `<div class="item"><span class="txt">${r.kind==="trimestral"?"📊 Trimestral":"📅 Semanal"} <span class="sub">${esc(f)} · ${esc(r.key||"")}</span><br>${body}</span></div>`; }).join("")||'<p class="note">Aún no guardas revisiones. Aparecerán aquí.</p>'; } }
+renderAll=function(){ renderAllPrev(); renderKanban(); renderQuarters(); renderGastos(); renderConds(); renderTaskMusic(); renderHist(); };
 rollover();
 reviewGateCheck();
 window.__luzBoard={weekKey,quarterOf,planYear,proposeTime,tipoDetect,similitud,falloSimilar,reviewDue,factibleTrim,boardMove,boardComplete,autoHours,musicFor,PASTEL,rollover,gateHTML:reviewGateHTML,trimKeyOf,state:()=>S};

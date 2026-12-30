@@ -129,6 +129,23 @@ assert.ok(gq.includes("data-qst"), "cada objetivo trae selector de estado");
 const gs = B.gateHTML({ kind: "semanal", key: "sem:x", title: "Rev S" });
 assert.ok(gs.includes("revOk"), "la semanal sigue igual");
 assert.equal(B.trimKeyOf({ key: "trim:2027-T1" }), "2027-T1", "la llave trimestral ubica el trimestre");
+// Hecho solo muestra hoy; lo anterior va al historial
+const _tk = new Date(), _today = _tk.getFullYear() + "-" + String(_tk.getMonth() + 1).padStart(2, "0") + "-" + String(_tk.getDate()).padStart(2, "0");
+st.tasks.push({ id: "hh1", t: "Hecho hoy ejemplo", done: true, col: "hecho", doneDay: _today, color: "#7a5fb0", est: 10, tipo: "", atraso: 0, urgent: false, viaje: null, dia: "" });
+st.tasks.push({ id: "hh2", t: "Hecho viejo ejemplo", done: true, col: "hecho", doneDay: "2000-01-01", color: "#7a5fb0", est: 10, tipo: "", atraso: 0, urgent: false, viaje: null, dia: "" });
+sandbox.renderAll();
+assert.ok(els.kanban._h.includes("Hecho hoy ejemplo"), "Hecho muestra lo de hoy");
+assert.ok(!els.kanban._h.includes("Hecho viejo ejemplo"), "Hecho esconde lo anterior");
+assert.match(els.kanban._h, /guardados en historial/, "Hecho avisa que lo anterior se guardó");
+const hc = { id: "hc1", t: "Por completar", done: false, col: "dia", color: "#7a5fb0", est: 10, tipo: "", atraso: 0, urgent: false, viaje: null, dia: "" };
+st.tasks.push(hc); B.boardComplete(hc);
+assert.equal(hc.doneDay, _today, "al completar se marca el día");
+// Historial de revisiones e indicadores en el tiempo
+st.reviews.push({ key: "trim:2027-T1", kind: "trimestral", ts: "2027-01-01T00:00:00.000Z", objs: [{ id: "q", obj: "Curso de baile", status: "logrado", note: "" }], novedades: "Nació el coro", ajuste: "Seguir" });
+sandbox.renderAll();
+assert.ok(els.histRev._h.includes("Curso de baile") && els.histRev._h.includes("Nació el coro"), "el historial muestra objetivos y novedades");
+assert.ok(els.histInd._h.includes("Revisiones trimestrales"), "los indicadores cuentan revisiones");
+assert.ok(els.histInd._h.includes("✅1"), "los indicadores resumen estados del trimestre");
 // Temporizador compacto por defecto, expandible
 assert.ok(html.includes('id="timerToggle"'), "el HTML debe traer el botón de tamaño del timer");
 assert.equal(els.timerBox.classList.contains("compact"), true, "el timer nace compacto");
