@@ -210,6 +210,9 @@ body.dim #focusName,body.dim #gainTxt{color:#cbbbdc!important}
 #timerBox.compact #timerTitle,#timerBox.compact #timerTask,#timerBox.compact .spotrow,#timerBox.compact #spotList,#timerBox.compact #timerReset,#timerBox.compact #dimBtn{display:none}
 #timerBox.compact{padding:8px 10px}
 #timerBox.compact #clock{font-size:20px}
+#timerBox.mini{padding:6px 10px}
+#timerBox.mini #timerTitle,#timerBox.mini #timerTask,#timerBox.mini .spotrow,#timerBox.mini #spotList,#timerBox.mini #timerReset,#timerBox.mini #dimBtn,#timerBox.mini #taskMusic,#timerBox.mini .chip,#timerBox.mini #musicBtn{display:none}
+#timerBox.mini #clock{font-size:18px}
 @media(min-width:920px){body.hasSideTimer{padding-right:236px}#timerBox{position:fixed;right:12px;top:100px;width:212px;z-index:15;margin:0;max-height:calc(100vh - 120px);overflow:auto}}
 @media(max-width:919px){#timerBox{position:fixed;left:12px;right:12px;bottom:12px;z-index:15;margin:0;max-height:46vh;overflow:auto}body.hasSideTimer{padding-bottom:180px}#menuPill{top:12px;bottom:auto;max-width:44vw;font-size:11px}#forgetFloat{bottom:190px}}
 #timerBox .clock{font-variant-numeric:tabular-nums}
@@ -313,6 +316,7 @@ header details{background:#241f2e!important;border-color:#3c3449!important}
 /* Vista principal: tablero + día juntos, semana + mes al deslizar */
 .mainGrid,.semGrid{display:grid;gap:14px;grid-template-columns:1fr}
 .deckHint{display:none}
+#dayPane #agendaCorner{float:none;width:auto;margin:0 0 10px}
 @media(min-width:920px){
  #deck{display:contents}
  .mainGrid{grid-template-columns:minmax(0,1fr) 350px;align-items:start}
@@ -321,9 +325,7 @@ header details{background:#241f2e!important;border-color:#3c3449!important}
  #dayPane #agendaHours{max-height:calc(100vh - 430px);min-height:200px;overflow-y:auto}
 }
 @media(max-width:919px){
- #deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:6px}
- #deck>section{flex:0 0 94%;scroll-snap-align:center;margin:0}
- .deckHint{display:block}
+ #deck{display:contents}
  #boardPane .kcol{max-height:50vh;overflow-y:auto}
  #dayPane #agendaHours{max-height:48vh;overflow-y:auto}
 }
@@ -345,7 +347,7 @@ header details{background:#241f2e!important;border-color:#3c3449!important}
     <p class="focus" id="focusMsg"></p>
     <p id="weekBadge" role="status"></p>
     <p class="sub" id="officialHint" style="display:none"></p>
-    <div class="syncrow" style="margin-top:12px"><button class="btn" id="syncBtn" type="button">↻ Actualizar</button><button class="btn plain" id="soundBtn" type="button">Sonido: sí</button><button class="btn plain" id="dashBtn" type="button">Dashboard</button><button class="btn plain" id="resetBtn" type="button">Empezar de cero</button><span class="sub" id="syncTxt">Versión 39 · Funciona aunque el Mac esté apagado</span></div>
+    <div class="syncrow" style="margin-top:12px"><button class="btn" id="syncBtn" type="button">↻ Actualizar</button><button class="btn plain" id="soundBtn" type="button">Sonido: sí</button><button class="btn plain" id="dashBtn" type="button">Dashboard</button><button class="btn plain" id="resetBtn" type="button">Empezar de cero</button><span class="sub" id="syncTxt">Versión 40 · Funciona aunque el Mac esté apagado</span></div>
     <details style="margin-top:8px;background:#f6f1fd;border:1px solid #e3d8f3;border-radius:12px;padding:9px 12px"><summary class="sub" style="cursor:pointer">☁️ Conexión en la nube <span id="cloudState">· sin configurar</span></summary>
       <div class="addrow" style="margin-top:8px"><input id="apiBaseIn" placeholder="https://tu-app.vercel.app" autocomplete="off" aria-label="Dirección de la nube"><input id="apiTokIn" placeholder="Clave (si la pusiste)" autocomplete="off" style="max-width:150px" aria-label="Clave de la nube"></div>
       <div class="mini"><button class="btn" id="cloudSave" type="button">Guardar conexión</button><button class="btn plain" id="cloudTest" type="button">Probar</button><button class="btn plain" id="cloudOff" type="button">Solo este aparato</button></div>
@@ -1031,7 +1033,7 @@ $("cloudTest").onclick=()=>loadShared(true);
 $("cloudOff").onclick=()=>{ try{ localStorage.removeItem(APIKEY); }catch(e){} if($("apiBaseIn")) $("apiBaseIn").value=""; paintCloud(); toast("Modo solo este aparato: tus datos quedan guardados aquí."); };
 $("syncBtn").onclick=async()=>{ await loadShared(true);
   try{ const h=await (await fetch("/?check="+Date.now())).text();
-    if(!h.includes("Versión 39")){ toast("Hay una versión nueva: actualizando la app…"); location.replace("/?v="+Date.now()); } }catch(e){} };
+    if(!h.includes("Versión 40")){ toast("Hay una versión nueva: actualizando la app…"); location.replace("/?v="+Date.now()); } }catch(e){} };
 $("dashBtn").onclick=()=>{ openPanel("trackPanel"); $("trackPanel").scrollIntoView({behavior:"smooth",block:"start"}); };
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ loadShared(false); recalcTimer(); } });
 window.addEventListener("pageshow",()=>recalcTimer());
@@ -1530,12 +1532,15 @@ function spotSaveTipo(tipo){ let v=(($("spotIn")||{}).value||"").trim(); if(!v){
 if($("spotCasa")) $("spotCasa").onclick=()=>spotSaveTipo("casa");
 if($("spotFoco")) $("spotFoco").onclick=()=>spotSaveTipo("foco");
 function paintTimerSize(){ const box=$("timerBox"), b=$("timerToggle"); if(!box) return;
-  let c="1"; try{ c=localStorage.getItem("luzHoyTimerC")||"1"; }catch(e){}
-  box.classList.toggle("compact",c==="1");
-  if(b) b.textContent=c==="1"?"Expandir ▾":"Compactar ▴";
-  try{ if(document.body) document.body.style.paddingBottom=(typeof window!=="undefined"&&window.innerWidth<920)?(c==="1"?"180px":"48vh"):""; }catch(e){} }
-if($("timerToggle")) $("timerToggle").onclick=()=>{ const box=$("timerBox"), c=box?(!box.classList.contains("compact")):true;
-  try{ localStorage.setItem("luzHoyTimerC",c?"1":"0"); }catch(e){} paintTimerSize(); };
+  let c=null; try{ c=localStorage.getItem("luzHoyTimerC"); }catch(e){}
+  if(c!=="0"&&c!=="1"&&c!=="2") c=(typeof window!=="undefined"&&window.innerWidth<920)?"0":"1";
+  box.classList.toggle("compact",c==="1"); box.classList.toggle("mini",c==="0");
+  if(b) b.textContent=c==="1"?"Mini ▸":c==="0"?"Todo ▾":"Compactar ▴";
+  const pad=(typeof window!=="undefined"&&window.innerWidth<920)?(c==="0"?"110px":c==="1"?"180px":"48vh"):"";
+  try{ if(document.body) document.body.style.paddingBottom=pad; }catch(e){} }
+if($("timerToggle")) $("timerToggle").onclick=()=>{ let c="1"; try{ c=localStorage.getItem("luzHoyTimerC")||"1"; }catch(e){}
+  const nx=c==="1"?"0":c==="0"?"2":"1";
+  try{ localStorage.setItem("luzHoyTimerC",nx); }catch(e){} paintTimerSize(); };
 paintTimerSize();
 try{ if(document.body) document.body.classList.add("hasSideTimer"); }catch(e){}
 try{ const hn=(location.hostname||"").toLowerCase(), oh=$("officialHint");

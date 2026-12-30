@@ -165,7 +165,10 @@ assert.equal(els.agendaHours._h.includes("hrow past"), new Date().getHours() > 6
 assert.ok(html.includes('id="timerToggle"'), "el HTML debe traer el botón de tamaño del timer");
 assert.equal(els.timerBox.classList.contains("compact"), true, "el timer nace compacto");
 els.timerToggle.onclick();
-assert.equal(els.timerBox.classList.contains("compact"), false, "expandir quita lo compacto");
+assert.equal(els.timerBox.classList.contains("mini"), true, "pasa a mini");
+els.timerToggle.onclick();
+assert.equal(els.timerBox.classList.contains("mini"), false, "sale de mini");
+assert.equal(els.timerBox.classList.contains("compact"), false, "queda expandido");
 els.timerToggle.onclick();
 assert.equal(els.timerBox.classList.contains("compact"), true, "compactar vuelve a lo compacto");
 console.log("TEST BOARD OK: kanban 4 columnas; tiempos y música por tipo; memoria de fallos; revisión dominical y trimestral; trimestres con factibilidad; hora automática; rollover urgente; fusión 2.0; timer compacto");
