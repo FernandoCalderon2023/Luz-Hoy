@@ -113,6 +113,12 @@ els.focusPickGo.onclick();
 assert.equal(els.focusModal.classList.contains("open"), false, "al iniciar se cierra el selector");
 assert.equal(B.state().timer.total, 600, "el foco arranca con los minutos elegidos");
 assert.equal(els.focusOverlay.classList.contains("open"), true, "el foco abre la pantalla completa");
+// Tema cerrado: paleta profunda y modo oscuro
+assert.ok(html.includes("color-scheme:dark"), "el tema declara controles oscuros");
+assert.ok(html.includes("Tema cerrado"), "el CSS trae el tema cerrado");
+assert.equal(B.PASTEL("#b9a5e3"), "#6d4fa355", "los bloques viejos se vuelven profundos");
+assert.equal(B.PASTEL("#7a5fb0"), "#7a5fb055", "los bloques nuevos son profundos");
+assert.ok(sandbox.__PALETTE.includes("#7a5fb0"), "la paleta nueva es cerrada");
 // Temporizador compacto por defecto, expandible
 assert.ok(html.includes('id="timerToggle"'), "el HTML debe traer el botón de tamaño del timer");
 assert.equal(els.timerBox.classList.contains("compact"), true, "el timer nace compacto");
