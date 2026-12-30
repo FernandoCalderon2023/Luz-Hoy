@@ -197,6 +197,23 @@ assert.equal(ntb.col, "dia", "con hora va directo al día");
 assert.equal(A.state().hours[ntb.id], "9", "conserva la hora elegida");
 assert.equal(ntb.subs.length, 4, "la app desglosa los pasitos con tiempo");
 assert.ok(B.detailHTML("t", ntb.id).includes("Pasitos"), "el detalle muestra los pasitos");
+// Mapa de objetivos y fechas dentro del calendario + menú como ventana
+for (const id of ["goalMapModal", "goalMapBox", "btnGoalMap", "calDls", "dlFormC", "dlInC", "dlDateC", "btnMenu", "menuClose"])
+  assert.ok(html.includes(`id="${id}"`), "el HTML debe traer " + id);
+assert.ok(html.includes("#mapCard,#dlCard{display:none}"), "mapa y fechas salen del flujo");
+sandbox.openGoalMap();
+assert.ok(els.goalMapBox._h.includes("Mapa de tus objetivos"), "el mapa se pinta");
+assert.ok(els.goalMapBox._h.includes(st.goals[0].t), "el mapa trae tus objetivos");
+const _fd = new Date(); _fd.setDate(_fd.getDate() + 3);
+const _fk = _fd.getFullYear() + "-" + String(_fd.getMonth() + 1).padStart(2, "0") + "-" + String(_fd.getDate()).padStart(2, "0");
+$t("dlInC").value = "Pago prueba"; $t("dlDateC").value = _fk;
+els.dlFormC.onsubmit({ preventDefault() {} });
+assert.ok(st.dls.some(x => x.t === "Pago prueba"), "la fecha se guarda desde el calendario");
+assert.ok(els.calDls._h.includes("Pago prueba"), "la fecha aparece bajo el calendario");
+els.btnMenu.onclick();
+assert.equal(els.menuCard.classList.contains("open"), true, "el menú abre como ventana");
+els.menuClose.onclick();
+assert.equal(els.menuCard.classList.contains("open"), false, "el menú cierra");
 // Temporizador compacto por defecto, expandible
 assert.ok(html.includes('id="timerToggle"'), "el HTML debe traer el botón de tamaño del timer");
 assert.equal(els.timerBox.classList.contains("compact"), true, "el timer nace compacto");

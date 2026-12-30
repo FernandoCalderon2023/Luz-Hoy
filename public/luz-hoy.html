@@ -11,7 +11,7 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;padding:22px 16px 40px;font-family:"Avenir Next",-apple-system,"Segoe UI",sans-serif;color:#3d3a3a;background:#f7f3fc}
-main{width:min(1360px,100%);margin:0 auto;display:grid;gap:14px;grid-template-columns:repeat(12,1fr)}
+main{width:min(1240px,100%);margin:0 auto;display:grid;gap:14px;grid-template-columns:repeat(12,1fr)}
 main>header,main>div,main>section{grid-column:1/-1}
 @media(min-width:920px){
  .w-fechas{grid-column:1/8!important}.w-candy{grid-column:8/-1!important}
@@ -332,6 +332,13 @@ header details{background:#241f2e!important;border-color:#3c3449!important}
 #mindCard{border-top:3px solid #933f59}
 #trackCard{border-top:3px solid #5f92c9}
 .flores{text-align:center;color:#8f7fa8;opacity:.55;font-size:13px;letter-spacing:6px;margin:2px 0}
+#menuCard.gate{border-top:0}
+#menuCard .modal{width:min(720px,100%)}
+#mapCard,#dlCard{display:none}
+#goalMapModal .modal{width:min(720px,100%)}
+.mapRow{display:flex;gap:12px;overflow-x:auto;padding:6px 2px;scroll-snap-type:x mandatory}
+.mapNode{flex:0 0 220px;scroll-snap-align:start;background:#2a2433;border:1px solid #3c3449;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;font-size:13px}
+.mapNode b{font-size:14px;line-height:1.35}
 @media(min-width:920px){
  #deck{display:contents}
  #boardPane .kcol{max-height:calc(100vh - 320px);min-height:200px;overflow-y:auto}
@@ -371,7 +378,7 @@ header details{background:#241f2e!important;border-color:#3c3449!important}
     <p class="focus" id="focusMsg"></p>
     <p id="weekBadge" role="status"></p>
     <p class="sub" id="officialHint" style="display:none"></p>
-    <div class="syncrow" style="margin-top:12px"><button class="btn" id="configBtn" type="button">⚙️ Ajustes</button><span class="sub" id="syncTxt">Versión 44 · Funciona aunque el Mac esté apagado</span></div>
+    <div class="syncrow" style="margin-top:12px"><button class="btn" id="configBtn" type="button">⚙️ Ajustes</button><span class="sub" id="syncTxt">Versión 45 · Funciona aunque el Mac esté apagado</span></div>
     <div id="configModal" class="gate" role="dialog" aria-modal="true" aria-label="Ajustes"><div class="modal">
       <h3>⚙️ Ajustes</h3>
       <div class="mini"><button class="btn" id="syncBtn" type="button">↻ Actualizar</button><button class="btn plain" id="soundBtn" type="button">Sonido: sí</button><button class="btn plain" id="dashBtn" type="button">Dashboard</button><button class="btn plain" id="resetBtn" type="button">Empezar de cero</button></div>
@@ -418,7 +425,7 @@ header details{background:#241f2e!important;border-color:#3c3449!important}
           <div class="list" id="agendaForget" style="margin-top:6px"></div>
           <form class="addrow" id="forgetForm"><input id="forgetIn" placeholder="No debo olvidar…" maxlength="90" autocomplete="off"><button class="btn" type="submit">Añadir</button></form>
           <div class="corner" id="agendaCorner"></div>
-          <div class="mini"><button class="btn plain small" id="btnAutoHours" type="button">✨ Acomodar horas solo</button><button class="btn plain small" id="btnExpDay" type="button">📅 Día al calendario</button><button class="btn plain small" id="btnExpSun" type="button">🔔 Recordatorio dominical</button><button class="btn plain small" id="btnExpCSV" type="button">💰 Gastos CSV</button></div>
+          <div class="mini"><button class="btn plain small" id="btnAutoHours" type="button">✨ Acomodar horas solo</button><button class="btn plain small" id="btnExpDay" type="button">📅 Día al calendario</button><button class="btn plain small" id="btnExpSun" type="button">🔔 Recordatorio dominical</button><button class="btn plain small" id="btnExpCSV" type="button">💰 Gastos CSV</button><button class="btn plain small" id="btnMenu" type="button">🍽 Menú</button></div>
           <h3 class="ah">Mi día por horas</h3>
           <div id="agendaTray"></div>
           <div id="agendaHours"></div>
@@ -443,6 +450,9 @@ header details{background:#241f2e!important;border-color:#3c3449!important}
           <div class="cal-head"><button class="nav" id="prev" aria-label="Mes anterior">‹</button><span class="month" id="monthLabel"></span><button class="nav" id="next" aria-label="Mes siguiente">›</button></div>
           <div class="grid" id="grid" aria-label="Mini calendario"></div>
         </div>
+        <div class="mini" style="margin-top:8px"><button class="btn plain small" id="btnGoalMap" type="button">🗺 Mapa de objetivos</button></div>
+        <div class="list" id="calDls" style="margin-top:8px"></div>
+        <form class="addrow" id="dlFormC"><input id="dlInC" placeholder="Nueva fecha límite…" maxlength="60" autocomplete="off"><input id="dlDateC" type="date" aria-label="Fecha"><button class="btn plain small" type="submit">Añadir</button></form>
       </div>
     </div>
   </section>
@@ -461,7 +471,7 @@ header details{background:#241f2e!important;border-color:#3c3449!important}
     </div>
   </section>
 
-  <section class="card" id="menuCard" aria-label="Menú saludable">
+  <div id="menuCard" class="gate" role="dialog" aria-modal="true" aria-label="Menú saludable"><div class="modal"><div class="mini" style="justify-content:flex-end"><button class="btn plain small" id="menuClose" type="button">Cerrar ✕</button></div>
     <div class="row"><div><h2>Menú saludable</h2><p class="sub">Alto en proteína · rico y ligero · ingredientes de Veracruz</p></div>
       <button class="btn" data-tog="menuPanel" aria-expanded="true">Ver <span class="chev">▾</span></button></div>
     <div class="panel open" id="menuPanel">
@@ -477,7 +487,7 @@ header details{background:#241f2e!important;border-color:#3c3449!important}
         <div class="mini"><button class="btn" data-tog="shopPanel" aria-expanded="true">Ver <span class="chev">▾</span></button><button class="btn plain small" id="btnShopClear" type="button">Desmarcar todo</button></div></div>
       <div class="panel open" id="shopPanel"><div class="shop" id="menuShop"></div></div>
     </div>
-  </section>
+  </div></div>
   <div id="menuPill" role="status"></div>
 
   <section class="card w-map" id="mapCard" aria-label="Mapa de objetivos">
@@ -545,6 +555,7 @@ header details{background:#241f2e!important;border-color:#3c3449!important}
 <div id="travelModal" class="gate" role="dialog" aria-modal="true" aria-label="Planear viaje"><div class="modal" id="travelBox"></div></div>
 <div id="focusModal" class="gate" role="dialog" aria-modal="true" aria-label="Elegir tiempo de foco"><div class="modal"><h3>▶ Enfocar</h3><p id="focusPickName" style="font-size:14px"></p><p class="sub">¿Cuánto tiempo le das? (propuesto según la tarea, tú decides)</p><div class="mini" id="focusPickBtns"></div><div class="addrow"><input id="focusPickMin" type="number" min="1" max="240" style="max-width:90px" placeholder="min" aria-label="Minutos personalizados"><button class="btn" id="focusPickGo" type="button">Iniciar</button><button class="btn plain" id="focusPickNo" type="button">Cancelar</button></div></div></div>
 <div id="detailModal" class="gate" role="dialog" aria-modal="true" aria-label="Detalle"><div class="modal" id="detailBox"></div></div>
+<div id="goalMapModal" class="gate" role="dialog" aria-modal="true" aria-label="Mapa de objetivos"><div class="modal" id="goalMapBox"></div></div>
 <div id="focusOverlay" role="dialog" aria-modal="true" aria-label="Modo foco">
   <div><div class="emoji" id="focusEmoji">🌱</div>
   <p class="sub">Estás ganando tiempo en:</p><h2 id="focusName" style="font-size:20px"></h2>
@@ -846,7 +857,9 @@ $("goalForm").onsubmit=e=>{e.preventDefault();const v=$("goalIn").value.trim();i
   S.pending=suggest(v); S.pendingGoalId=ng.id; S.pendingV=Date.now(); S.alarm={since:S.pendingV,until:0}; S.alarmV=S.pendingV;
   logEv("goalAdded",v); $("goalIn").value=""; save(); renderGoals(); renderSug(); renderAlarm(); renderTracker();
   candySay("Luz, ya anoté tu nuevo objetivo: "+v+". "+analyzeDay(),false); toast("Objetivo creado. Candy ya revisó si cabe en tu día."); };
-$("dlForm").onsubmit=e=>{e.preventDefault();const v=$("dlIn").value.trim(),d=$("dlDate").value;if(!v||!d)return;S.dls.push({id:uid("d"),t:v,d});$("dlIn").value="";save();renderDls();toast("Fecha añadida. Toca Calendario si quieres aviso de Apple.");};
+function dlAdd(v,d){ v=(v||"").trim(); d=d||""; if(!v||!d) return false; S.dls.push({id:uid("d"),t:v,d}); save(); renderAll(); return true; }
+$("dlForm").onsubmit=e=>{e.preventDefault();if(dlAdd($("dlIn").value,$("dlDate").value)){$("dlIn").value="";toast("Fecha añadida. Toca Calendario si quieres aviso de Apple.");}};
+if($("dlFormC")) $("dlFormC").onsubmit=e=>{ e.preventDefault(); if(dlAdd($("dlInC").value,$("dlDateC").value)){ $("dlInC").value=""; $("dlDateC").value=""; toast("Fecha guardada en tu calendario."); } };
 function renderMind(){ $("mindList").innerHTML=S.mind.map((t,i)=>`<div class="item"><span class="txt">${esc(t)}</span><button class="x" data-xm="${i}" aria-label="Borrar">×</button></div>`).join("");
   $("mindList").querySelectorAll("[data-xm]").forEach(b=>b.onclick=()=>{ S.deleted.push("mind:"+S.mind[+b.dataset.xm]); S.mind.splice(+b.dataset.xm,1);save();renderMind();}); }
 $("journalBtn").onclick=()=>{ const f=new Date().toLocaleDateString("es",{weekday:"long",day:"numeric",month:"long"});
@@ -1069,7 +1082,7 @@ $("cloudTest").onclick=()=>loadShared(true);
 $("cloudOff").onclick=()=>{ try{ localStorage.removeItem(APIKEY); }catch(e){} if($("apiBaseIn")) $("apiBaseIn").value=""; paintCloud(); toast("Modo solo este aparato: tus datos quedan guardados aquí."); };
 $("syncBtn").onclick=async()=>{ await loadShared(true);
   try{ const h=await (await fetch("/?check="+Date.now())).text();
-    if(!h.includes("Versión 44")){ toast("Hay una versión nueva: actualizando la app…"); location.replace("/?v="+Date.now()); } }catch(e){} };
+    if(!h.includes("Versión 45")){ toast("Hay una versión nueva: actualizando la app…"); location.replace("/?v="+Date.now()); } }catch(e){} };
 $("dashBtn").onclick=()=>{ if($("configModal")) $("configModal").classList.remove("open"); openPanel("trackPanel"); if($("trackPanel").scrollIntoView) $("trackPanel").scrollIntoView({behavior:"smooth",block:"start"}); };
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ loadShared(false); recalcTimer(); } });
 window.addEventListener("pageshow",()=>recalcTimer());
@@ -1618,7 +1631,9 @@ try{ if(document.body) document.body.classList.add("hasSideTimer"); }catch(e){}
 try{ const hn=(location.hostname||"").toLowerCase(), oh=$("officialHint");
   if(oh&&(location.protocol==="file:"||/localhost|127\.0\.0\.1/.test(hn))){ oh.style.display="block"; oh.innerHTML='💡 Tu link oficial es <a class="btn plain small" href="https://fernandocalderon2023.github.io/Luz-Hoy/" target="_blank" rel="noopener">abrir Luz-Hoy oficial</a> — úsalo siempre ahí para no dividir tu info.'; } }catch(e){}
 function renderConds(){ const allT=S.tasks.map(t=>t.t).concat(S.goals.map(g=>g.t)).join(" ").toLowerCase();
-  const menu=$("menuCard"); if(menu) menu.style.display=/cocin|menú|menu|comida|cena|desayuno|receta|súper|super/.test(allT)?"":"none";
+  const showMenu=/cocin|menú|menu|comida|cena|desayuno|receta|súper|super/.test(allT);
+  const menu=$("menuCard"); if(menu) menu.style.display=showMenu?"":"none";
+  const mb=$("btnMenu"); if(mb) mb.style.display=showMenu?"":"none";
   const dayT=S.tasks.filter(t=>t.col==="dia"&&!t.done).map(t=>t.t).join(" ").toLowerCase();
   const wa=$("waCard"); if(wa) wa.style.display=/whatsapp|enviar mensaje|escribirle|avisarle/.test(dayT)?"":"none"; }
 if($("resetBtn")) $("resetBtn").onclick=()=>{ if(!confirm("¿Empezar de cero? Se borra todo en este aparato (la nube se actualizará al sincronizar).")) return;
@@ -1639,7 +1654,7 @@ function renderHist(){ const ind=$("histInd"), rev=$("histRev");
     rev.innerHTML=rs.map(r=>{ const f=(r.ts||"").slice(0,10);
       const body=r.kind==="trimestral"?`${(r.objs||[]).map(o=>`${o.status==="logrado"?"✅":o.status==="medias"?"🟡":o.status==="no"?"❌":"➡️"} ${esc(o.obj)}`).join(" · ")||"sin objetivos"}${r.novedades?`<br>✨ ${esc(r.novedades)}`:""}${r.ajuste?`<br>🔧 ${esc(r.ajuste)}`:""}`:`${esc(r.a1||"")} · ${esc(r.a2||"")} · ${esc(r.a3||"")}`;
       return `<div class="item"><span class="txt">${r.kind==="trimestral"?"📊 Trimestral":"📅 Semanal"} <span class="sub">${esc(f)} · ${esc(r.key||"")}</span><br>${body}</span></div>`; }).join("")||'<p class="note">Aún no guardas revisiones. Aparecerán aquí.</p>'; } }
-renderAll=function(){ renderAllPrev(); renderKanban(); renderQuarters(); renderGastos(); renderConds(); renderTaskMusic(); renderHist(); };
+renderAll=function(){ renderAllPrev(); renderKanban(); renderQuarters(); renderGastos(); renderConds(); renderTaskMusic(); renderHist(); renderCalDls(); };
 rollover();
 reviewGateCheck();
 window.__luzBoard={weekKey,quarterOf,planYear,proposeTime,tipoDetect,similitud,falloSimilar,reviewDue,factibleTrim,boardMove,boardComplete,autoHours,musicFor,PASTEL,rollover,gateHTML:reviewGateHTML,trimKeyOf,detailHTML,openDetail,weekColor,simSuggest,state:()=>S};
@@ -1706,6 +1721,29 @@ function detailDel(){ if(!detailCtx) return; const kind=detailCtx.kind, id=detai
   else { S.deleted.push(id); S.tasks=S.tasks.filter(x=>x.id!==id); }
   save(); renderAll(); toast("Borrado."); }
 setInterval(()=>{ try{ agendaRender(); }catch(e){} },60000);
+function fmtH(m){ m=Math.max(0,Math.round(m||0)); return m>=60?(Math.floor(m/60)+" h "+(m%60?m%60+" min":"").trim()):(m+" min"); }
+function renderGoalMap(){ const box=$("goalMapBox"); if(!box) return;
+  const goals=S.goals.filter(g=>!g.done);
+  const est=g=>S.tasks.filter(t=>t.goalId===g.id).reduce((s,t)=>s+(t.est||0),0);
+  const estDone=g=>S.tasks.filter(t=>t.goalId===g.id&&t.done).reduce((s,t)=>s+(t.est||0),0);
+  const tot=goals.reduce((s,g)=>s+est(g),0), dn=goals.reduce((s,g)=>s+estDone(g),0);
+  box.innerHTML=`<h3>🗺 Mapa de tus objetivos</h3><p class="sub">${goals.length} objetivo(s) · ${fmtH(dn)} avanzados de ${fmtH(tot)} planeados. Ver tu avance te jala a la meta: cada pasito cuenta.</p>`
+  +`<div class="mapRow">`+(goals.map(g=>{ const subs=S.tasks.filter(t=>t.goalId===g.id), dd=subs.filter(t=>t.done).length;
+    const pct=subs.length?Math.round(dd/subs.length*100):0, C=(2*Math.PI*26).toFixed(1), off=(2*Math.PI*26*(1-pct/100)).toFixed(1);
+    return `<div class="mapNode" style="border-top:3px solid ${g.color||"#7a5fb0"}"><svg viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="${pct}% avanzado"><circle cx="32" cy="32" r="26" fill="none" stroke="#3a3049" stroke-width="8"/><circle cx="32" cy="32" r="26" fill="none" stroke="${g.color||"#7a5fb0"}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}" transform="rotate(-90 32 32)"/></svg><b>${esc(g.sim||"🎯")} ${esc(g.t)}</b><span class="sub">${pct}% · ${dd}/${subs.length} pasitos</span><span class="sub">⏱ ${fmtH(estDone(g))} de ${fmtH(est(g))}</span><span class="dur"><i style="width:${pct}%;background:${g.color||"#7a5fb0"}"></i></span><div class="mini"><button class="btn plain small" data-gmopen="${g.id}" type="button">Abrir ✎</button></div></div>`; }).join("")||'<p class="note">Sin objetivos. Crea uno desde el tablero.</p>')+`</div>`
+  +`<div class="mini" style="margin-top:10px"><button class="btn plain" data-gmclose type="button">Cerrar</button></div>`;
+  box.querySelectorAll("[data-gmopen]").forEach(b=>b.onclick=()=>{ if($("goalMapModal")) $("goalMapModal").classList.remove("open"); openDetail("g",b.dataset.gmopen); });
+  box.querySelectorAll("[data-gmclose]").forEach(b=>b.onclick=()=>{ if($("goalMapModal")) $("goalMapModal").classList.remove("open"); }); }
+function openGoalMap(){ renderGoalMap(); if($("goalMapModal")) $("goalMapModal").classList.add("open"); }
+if($("btnGoalMap")) $("btnGoalMap").onclick=openGoalMap;
+if($("btnMenu")) $("btnMenu").onclick=()=>{ if($("menuCard")) $("menuCard").classList.add("open"); };
+if($("menuClose")) $("menuClose").onclick=()=>{ if($("menuCard")) $("menuCard").classList.remove("open"); };
+function renderCalDls(){ const box=$("calDls"); if(!box) return;
+  const tk=dayKeyLocal(), up=S.dls.filter(x=>x.d>=tk).sort((a,b)=>a.d.localeCompare(b.d)).slice(0,5);
+  box.innerHTML=(up.length?`<p class="sub">Próximas fechas:</p>`+up.map(x=>{ const dd=Math.round((new Date(x.d+"T12:00")-new Date(tk+"T12:00"))/864e5);
+    const q=dd===0?"¡Hoy!":dd===1?"Mañana":"En "+dd+" días";
+    return `<div class="item"><span class="txt">📅 ${esc(x.t)} <span class="sub">· ${x.d.slice(8)}.${x.d.slice(5,7)} · ${q}</span></span><button class="x" data-cdl="${x.id}" type="button" aria-label="Borrar">×</button></div>`; }).join(""):'<p class="note">Sin fechas próximas.</p>');
+  box.querySelectorAll("[data-cdl]").forEach(b=>b.onclick=()=>{ S.deleted.push(b.dataset.cdl); S.dls=S.dls.filter(x=>x.id!==b.dataset.cdl); save(); renderAll(); }); }
 menuInit(); agendaInit();
   renderAll(); paintCloud(); candyPriorities(false); if($("musicBtn")) $("musicBtn").textContent="Música: "+(S.music?"sí":"no"); $("soundBtn").textContent="Sonido: "+(S.sound?"sí":"no"); setMediaSession(); loadShared();
 </script>
