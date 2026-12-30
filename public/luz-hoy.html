@@ -337,7 +337,17 @@ header details{background:#241f2e!important;border-color:#3c3449!important}
  #boardPane .kcol{max-height:calc(100vh - 320px);min-height:200px;overflow-y:auto}
  #dayPane #agendaHours{max-height:calc(100vh - 430px);min-height:200px;overflow-y:auto}
 }
-/* Bloques apilados a lo ancho: tablero, agenda, semana y mes, uno debajo del otro */
+/* Mixto: mosaico 2x2 compacto en compu, apilado con scroll vertical en celular */
+@media(min-width:1100px){
+ #deck{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:1100px;margin:0 auto}
+ #vistaMain,#vistaSem,.mainGrid,.semGrid{display:contents}
+ #deck .flores{grid-column:1/-1}
+ #boardPane,#dayPane,#weekPane,#calPane{background:#262130;border:1px solid #3c3449;border-radius:20px;padding:16px 18px 14px;box-shadow:0 10px 30px rgba(0,0,0,.35);min-width:0}
+ #boardPane{border-top:3px solid #7a5fb0}
+ #dayPane{border-top:3px solid #359086}
+ #weekPane{border-top:3px solid #4a7fbc}
+ #calPane{border-top:3px solid #ab8430}
+}
 @media(max-width:919px){
  #deck{display:contents}
  #boardPane .kcol{max-height:50vh;overflow-y:auto}
@@ -361,7 +371,7 @@ header details{background:#241f2e!important;border-color:#3c3449!important}
     <p class="focus" id="focusMsg"></p>
     <p id="weekBadge" role="status"></p>
     <p class="sub" id="officialHint" style="display:none"></p>
-    <div class="syncrow" style="margin-top:12px"><button class="btn" id="configBtn" type="button">⚙️ Ajustes</button><span class="sub" id="syncTxt">Versión 42 · Funciona aunque el Mac esté apagado</span></div>
+    <div class="syncrow" style="margin-top:12px"><button class="btn" id="configBtn" type="button">⚙️ Ajustes</button><span class="sub" id="syncTxt">Versión 43 · Funciona aunque el Mac esté apagado</span></div>
     <div id="configModal" class="gate" role="dialog" aria-modal="true" aria-label="Ajustes"><div class="modal">
       <h3>⚙️ Ajustes</h3>
       <div class="mini"><button class="btn" id="syncBtn" type="button">↻ Actualizar</button><button class="btn plain" id="soundBtn" type="button">Sonido: sí</button><button class="btn plain" id="dashBtn" type="button">Dashboard</button><button class="btn plain" id="resetBtn" type="button">Empezar de cero</button></div>
@@ -1055,7 +1065,7 @@ $("cloudTest").onclick=()=>loadShared(true);
 $("cloudOff").onclick=()=>{ try{ localStorage.removeItem(APIKEY); }catch(e){} if($("apiBaseIn")) $("apiBaseIn").value=""; paintCloud(); toast("Modo solo este aparato: tus datos quedan guardados aquí."); };
 $("syncBtn").onclick=async()=>{ await loadShared(true);
   try{ const h=await (await fetch("/?check="+Date.now())).text();
-    if(!h.includes("Versión 42")){ toast("Hay una versión nueva: actualizando la app…"); location.replace("/?v="+Date.now()); } }catch(e){} };
+    if(!h.includes("Versión 43")){ toast("Hay una versión nueva: actualizando la app…"); location.replace("/?v="+Date.now()); } }catch(e){} };
 $("dashBtn").onclick=()=>{ if($("configModal")) $("configModal").classList.remove("open"); openPanel("trackPanel"); if($("trackPanel").scrollIntoView) $("trackPanel").scrollIntoView({behavior:"smooth",block:"start"}); };
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ loadShared(false); recalcTimer(); } });
 window.addEventListener("pageshow",()=>recalcTimer());

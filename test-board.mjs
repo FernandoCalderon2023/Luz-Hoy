@@ -178,6 +178,9 @@ assert.equal(B.simSuggest("cosa neutra zzz"), "", "sin pista no sugiere");
 st.goals[0].sim = "🌻"; sandbox.renderAll();
 assert.ok(els.kanban._h.includes("🌻"), "el símbolo del objetivo se ve en el tablero");
 assert.ok(B.detailHTML("g", st.goals[0].id).includes("data-dsim"), "el detalle deja elegir símbolo");
+// Mosaico 2x2 en compu, apilado en celular
+assert.ok(html.includes("grid-template-columns:1fr 1fr"), "el deck usa mosaico 2x2 en pantalla grande");
+assert.ok(html.includes("#boardPane{border-top"), "cada recuadro tiene su tono");
 // Temporizador compacto por defecto, expandible
 assert.ok(html.includes('id="timerToggle"'), "el HTML debe traer el botón de tamaño del timer");
 assert.equal(els.timerBox.classList.contains("compact"), true, "el timer nace compacto");
