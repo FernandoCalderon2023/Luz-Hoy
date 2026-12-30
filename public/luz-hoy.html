@@ -129,6 +129,34 @@ button.day{cursor:pointer}button.day:hover{background:#fdf0f2}
 .sitem.done .txt{color:#a89a9e;text-decoration:line-through}
 .sitem .txt{flex:1}
 #menuPill{position:fixed;right:12px;bottom:12px;z-index:15;background:#5b4a72;color:#fff;font-size:12.5px;font-weight:650;padding:10px 14px;border-radius:999px;box-shadow:0 8px 22px rgba(91,74,114,.35);max-width:min(92vw,430px)}
+.nutri{margin-top:12px;background:#f6f1fd;border:1px solid #e3d8f3;border-radius:16px;padding:12px 14px}
+.nutri .ntot{font-size:14px;font-weight:700;margin:0}
+.nutri .nrow{display:flex;align-items:center;gap:8px;font-size:12.5px;margin-top:6px}
+.nutri .nlab{flex:0 0 74px;color:#5b4a4e;font-weight:650}
+.nbar{flex:1;height:8px;border-radius:99px;background:#eee5f7;overflow:hidden}
+.nbar i{display:block;height:100%;background:#8fd0c9}
+.nbar.p i{background:#b9a5e3}
+.cchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.cchip{border:1px solid #e8dff5;background:#fff;border-radius:999px;font:inherit;font-size:12.5px;font-weight:650;color:#5b4a4e;padding:7px 10px;cursor:pointer}
+.cchip[aria-pressed="true"]{background:#8fd0c9;border-color:#8fd0c9;color:#23403c}
+.ah{font-size:14px;margin:14px 0 6px;color:#5b4a72}
+.car{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px}
+.pcard{flex:0 0 min(260px,82vw);scroll-snap-align:start;background:#fdfaff;border:1px solid #e3d8f3;border-radius:16px;padding:11px 12px}
+.pcard b.rk{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#5b4a72;color:#fff;font-size:13px;margin-right:6px}
+.pcard .pt{font-size:13.5px;font-weight:650}
+.hrow{display:grid;grid-template-columns:52px 1fr;gap:8px;padding:7px 0;border-top:1px solid #f3ecf7}
+.hh{font-size:12px;font-weight:700;color:#97868b;padding-top:8px}
+.hitem{display:flex;gap:7px;align-items:center;background:#fdf6f7;border-radius:12px;padding:7px 9px;font-size:13.5px;margin-bottom:6px}
+.hitem .txt{flex:1}
+.hitem.cook{background:#eefaf8}
+.tchip{flex:none;font-size:11.5px;font-weight:700;background:#fff;border:1px solid #e8dff5;border-radius:999px;padding:3px 8px;color:#5b4a4e}
+.hsel{flex:none;font:inherit;font-size:12px;border:1px solid #eed6da;border-radius:10px;padding:5px 6px;background:#fff;max-width:96px}
+#agendaForm select{flex:0 0 110px;border:1px solid #eed6da;border-radius:12px;padding:10px;font:inherit;font-size:14px;background:#fff}
+#forgetFloat{position:fixed;left:12px;bottom:12px;z-index:14;display:grid;gap:8px;max-width:min(92vw,330px)}
+.fmsg{background:#5b4a72;color:#fff;border-radius:14px;padding:10px 12px;font-size:13px;box-shadow:0 8px 22px rgba(91,74,114,.35)}
+.fmsg .mini{margin-top:6px}
+.fmsg .btn{font-size:12px;padding:5px 9px}
+@media (prefers-reduced-motion:reduce){.car{scroll-snap-type:none}}
 body.dim{background:#0b0912}
 body.dim main>*{opacity:.06;pointer-events:none}
 body.dim main>#focusOverlay,body.dim main>.timer{opacity:1;pointer-events:auto}
@@ -139,6 +167,53 @@ body.dim #focusName,body.dim #gainTxt{color:#cbbbdc!important}
 .spotrow{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;width:100%}
 .spotrow input{flex:1 1 180px;max-width:260px}
 .spotlink{display:inline-block;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
+/* Luz-Hoy 2.0: tablero, revisiones, año */
+#focusOverlay{display:none;position:fixed;inset:0;background:rgba(247,243,252,.97);place-items:center;padding:20px;z-index:30;overflow:auto}
+#focusOverlay.open{display:grid}
+#focusOverlay .big{font-size:44px;font-weight:700;letter-spacing:2px;text-align:center;margin:8px 0}
+#focusOverlay .gain{height:10px;border-radius:99px;background:#eee5f7;overflow:hidden;max-width:420px;margin:10px auto}
+#focusOverlay .gain i{display:block;height:100%;background:#8fd0c9}
+#focusOverlay .emoji{font-size:40px;text-align:center}
+.kanban{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+@media(max-width:919px){.kanban{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.kcol{flex:0 0 84vw;scroll-snap-align:start}}
+.kcol{background:#f6f1fd;border:1px solid #e3d8f3;border-radius:16px;padding:10px;min-width:0}
+.kcol>h3{margin:2px 2px 8px;font-size:13.5px;display:flex;justify-content:space-between;align-items:center}
+.kcol>h3 .n{background:#fff;border:1px solid #e8dff5;border-radius:999px;font-size:11.5px;padding:1px 8px}
+.kcard{background:#fff;border:1px solid #e8dff5;border-radius:12px;padding:8px 9px;margin-bottom:8px;font-size:13px}
+.kcard .t{font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+.kcard .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;align-items:center}
+.kcard .mv{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}
+.kcard .mv .btn{font-size:11.5px;padding:5px 8px}
+.kcard.hecho{background:#f1eef2;border-color:#d9d4dc;color:#8d8590}
+.kcard.hecho .t{text-decoration:line-through}
+.kcard.urgente{border-color:#f2b96d;box-shadow:0 0 0 2px #ffefd2}
+.kcard.atr1{box-shadow:inset 3px 0 0 #f2b8c6}.kcard.atr2{box-shadow:inset 5px 0 0 #e58a9a}.kcard.atr3{box-shadow:inset 7px 0 0 #c2506a;border-color:#e58a9a}
+.est{font-size:11px;font-weight:700;background:#eefaf8;border:1px solid #a9dcd8;border-radius:999px;padding:2px 8px;color:#33634a;cursor:pointer}
+.tip{font-size:11px;font-weight:700;background:#f6f1fd;border:1px solid #e3d8f3;border-radius:999px;padding:2px 8px;color:#5b4a72}
+.gate{display:none;position:fixed;inset:0;background:rgba(61,48,52,.45);place-items:center;padding:18px;z-index:40}
+.gate.open{display:grid}
+.gate .modal{width:min(480px,100%);max-height:92vh;overflow:auto}
+.gate textarea{border:1px solid #eed6da;border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;min-height:64px}
+.gate label{font-size:13.5px;font-weight:650;display:block;margin:12px 0 4px}
+.qgrid{display:grid;gap:10px;margin-top:12px}
+@media(min-width:700px){.qgrid{grid-template-columns:1fr 1fr}}
+.qcard{background:#fdfaff;border:1px solid #e3d8f3;border-radius:16px;padding:12px 13px}
+.qcard h3{margin:0;font-size:14.5px}
+.verd{font-size:13px;border-radius:12px;padding:8px 10px;margin-top:8px;line-height:1.5}
+.verd.ok{background:#e7f4ec;color:#33634a}.verd.mid{background:#ffefd2;color:#8a5a17}.verd.bad{background:#fde8ec;color:#8f3049}
+.corner{background:linear-gradient(120deg,#e7dcf7,#d9f2f0);border-radius:14px;padding:10px 12px;font-size:12.5px;line-height:1.6;margin-top:10px}
+.corner b{color:#5b4a72}
+@media(min-width:920px){#agendaCorner{float:right;width:300px;margin:0 0 10px 12px}}
+#weekBadge{display:none;font-size:13px;font-weight:700;background:#e7dcf7;border-radius:999px;padding:6px 12px;margin:10px 0 0}
+.hitem.obj{border:1px solid #e8dff5}
+.exp{display:flex;gap:7px;align-items:center;font-size:13px;padding:6px 8px;border-radius:10px;background:#fdf6f7}
+#timerBox.compact #timerTitle,#timerBox.compact #timerTask,#timerBox.compact .spotrow,#timerBox.compact #spotList,#timerBox.compact #timerReset,#timerBox.compact #dimBtn{display:none}
+#timerBox.compact{padding:8px 10px}
+#timerBox.compact #clock{font-size:20px}
+@media(min-width:920px){body.hasSideTimer{padding-right:236px}#timerBox{position:fixed;right:12px;top:100px;width:212px;z-index:15;margin:0;max-height:calc(100vh - 120px);overflow:auto}}
+@media(max-width:919px){#timerBox{position:fixed;left:12px;right:12px;bottom:12px;z-index:15;margin:0;max-height:46vh;overflow:auto}body.hasSideTimer{padding-bottom:180px}#menuPill{top:12px;bottom:auto}#forgetFloat{bottom:190px}}
+#timerBox .clock{font-variant-numeric:tabular-nums}
+#calPanel.open{position:sticky;top:12px;z-index:5;background:#fff;border-radius:16px;padding:6px 8px;box-shadow:0 6px 18px rgba(190,120,130,.12)}
 </style>
 </head>
 <body>
@@ -147,7 +222,8 @@ body.dim #focusName,body.dim #gainTxt{color:#cbbbdc!important}
     <h1>Hola, Luz</h1>
     <p class="date" id="todayLine"></p>
     <p class="focus" id="focusMsg"></p>
-    <div class="syncrow" style="margin-top:12px"><button class="btn" id="syncBtn" type="button">↻ Actualizar</button><button class="btn plain" id="soundBtn" type="button">Sonido: sí</button><button class="btn plain" id="dashBtn" type="button">Dashboard</button><span class="sub" id="syncTxt">Versión 35 · Funciona aunque el Mac esté apagado</span></div>
+    <p id="weekBadge" role="status"></p>
+    <div class="syncrow" style="margin-top:12px"><button class="btn" id="syncBtn" type="button">↻ Actualizar</button><button class="btn plain" id="soundBtn" type="button">Sonido: sí</button><button class="btn plain" id="dashBtn" type="button">Dashboard</button><button class="btn plain" id="resetBtn" type="button">Empezar de cero</button><span class="sub" id="syncTxt">Versión 36 · Funciona aunque el Mac esté apagado</span></div>
     <details style="margin-top:8px;background:#f6f1fd;border:1px solid #e3d8f3;border-radius:12px;padding:9px 12px"><summary class="sub" style="cursor:pointer">☁️ Conexión en la nube <span id="cloudState">· sin configurar</span></summary>
       <div class="addrow" style="margin-top:8px"><input id="apiBaseIn" placeholder="https://tu-app.vercel.app" autocomplete="off" aria-label="Dirección de la nube"><input id="apiTokIn" placeholder="Clave (si la pusiste)" autocomplete="off" style="max-width:150px" aria-label="Clave de la nube"></div>
       <div class="mini"><button class="btn" id="cloudSave" type="button">Guardar conexión</button><button class="btn plain" id="cloudTest" type="button">Probar</button><button class="btn plain" id="cloudOff" type="button">Solo este aparato</button></div>
@@ -155,18 +231,48 @@ body.dim #focusName,body.dim #gainTxt{color:#cbbbdc!important}
     </details>
   </header>
     <div class="timer" id="timerBox">
-      <p class="sub">Temporizador de foco · toma el color de tu tarea</p>
+      <button class="btn plain small" id="timerToggle" type="button" style="position:absolute;top:8px;right:8px">Expandir ▾</button>
+      <p class="sub" id="timerTitle">Temporizador de foco · toma el color de tu tarea</p>
       <div class="clock" id="clock">25:00</div>
       <p class="sub" id="timerTask">Elige cuánto y toca Iniciar</p>
       <div class="mini" style="justify-content:center"><button class="btn plain chip" data-min="10" type="button">10 min</button><button class="btn plain chip" data-min="25" type="button" aria-pressed="true">25 min</button><button class="btn plain chip" data-min="45" type="button">45 min</button></div>
       <div class="mini" style="justify-content:center"><button class="btn" id="timerGo" type="button">Iniciar foco</button><button class="btn plain" id="timerReset" type="button">Reiniciar</button><button class="btn plain" id="musicBtn" type="button">Música: sí</button><button class="btn plain" id="dimBtn" type="button">Atenuar pantalla</button></div>
-      <div class="spotrow"><input id="spotIn" placeholder="Pega tu playlist de Spotify o YouTube…" autocomplete="off" aria-label="Enlace de música de Luz"><button class="btn plain" id="spotAdd" type="button">Guardar</button></div>
+      <div class="spotrow"><input id="spotIn" placeholder="Pega tu playlist de Spotify o YouTube…" autocomplete="off" aria-label="Enlace de música de Luz"><button class="btn plain" id="spotAdd" type="button">Guardar</button><button class="btn plain" id="spotCasa" type="button" title="Guardar para tareas de casa">🏠 Casa</button><button class="btn plain" id="spotFoco" type="button" title="Guardar para concentración">🎧 Foco</button></div>
       <div class="mini" id="spotList" style="justify-content:center"></div>
+      <div class="mini" id="taskMusic" style="justify-content:center"></div>
       <audio id="calmAudio" loop preload="auto" src="calma-loop.wav"></audio>
     </div>
   <div id="warn" role="alert"></div>
   <div id="toast" role="status"></div>
   <div id="alarmBanner" role="alert"></div>
+
+  <section class="card" id="boardCard" aria-label="Tablero">
+    <div class="row"><div><h2>Mi tablero</h2><p class="sub">Tareas → Semana → Día → Hecho. Lo hecho se mueve solo.</p></div></div>
+    <div id="dayLoad"></div>
+    <div class="kanban" id="kanban"></div>
+    <form class="addrow" id="boardForm"><input id="boardIn" placeholder="Nueva tarea al inbox…" maxlength="90" autocomplete="off"><button class="btn" type="submit">Añadir</button></form>
+  </section>
+
+  <section class="card" aria-label="Agenda de hoy">
+    <div class="row"><div><h2>Agenda de hoy</h2><p class="sub" id="agendaDate"></p></div>
+      <button class="btn" data-tog="agendaPanel" aria-expanded="true">Ver <span class="chev">▾</span></button></div>
+    <div class="panel open" id="agendaPanel">
+      <h3 class="ah">Mis 3 prioridades</h3>
+      <div class="car" id="agendaPrio"></div>
+      <h3 class="ah">Lo que NO debo olvidar</h3>
+      <div class="list" id="agendaForget" style="margin-top:6px"></div>
+      <form class="addrow" id="forgetForm"><input id="forgetIn" placeholder="No debo olvidar…" maxlength="90" autocomplete="off"><button class="btn" type="submit">Añadir</button></form>
+      <div class="corner" id="agendaCorner"></div>
+      <div class="mini"><button class="btn plain small" id="btnAutoHours" type="button">✨ Acomodar horas solo</button><button class="btn plain small" id="btnExpDay" type="button">📅 Día al calendario</button><button class="btn plain small" id="btnExpSun" type="button">🔔 Recordatorio dominical</button><button class="btn plain small" id="btnExpCSV" type="button">💰 Gastos CSV</button></div>
+      <h3 class="ah">Mi día por horas</h3>
+      <div id="agendaTray"></div>
+      <div id="agendaHours"></div>
+      <form class="addrow" id="agendaForm"><input id="agendaIn" placeholder="Nueva tarea…" maxlength="90" autocomplete="off"><select id="agendaHour" aria-label="Hora"></select><button class="btn" type="submit">Añadir</button></form>
+      <h3 class="ah">Mi semana completa</h3>
+      <div class="car" id="agendaWeek"></div>
+    </div>
+  </section>
+  <div id="forgetFloat" aria-live="polite"></div>
 
   <section class="card w-fechas" aria-label="Fechas límite">
     <div class="row"><div><h2>Fechas límite</h2><p class="sub" id="nextLine"></p></div>
@@ -190,16 +296,19 @@ body.dim #focusName,body.dim #gainTxt{color:#cbbbdc!important}
     <div class="prioWrap"><div><div class="list" id="prioList" style="margin:0"></div><a class="btn plain small" href="https://mx.pinterest.com/?tabId=1019432134342590542" target="_blank" rel="noopener" style="margin-top:8px">📌 Inspiración en Pinterest · ver hoy</a></div><a href="https://www.pinterest.com/oluz2024/daily-%2B-vibes/" target="_blank" rel="noopener" title="Abrir tu tablero Daily + Vibes"><img class="boardCover" src="board-cover.jpg" alt="Portada de tu tablero Daily + Vibes"></a></div>
   </section>
 
-  <section class="card" aria-label="Menú saludable">
+  <section class="card" id="menuCard" aria-label="Menú saludable">
     <div class="row"><div><h2>Menú saludable</h2><p class="sub">Alto en proteína · rico y ligero · ingredientes de Veracruz</p></div>
       <button class="btn" data-tog="menuPanel" aria-expanded="true">Ver <span class="chev">▾</span></button></div>
     <div class="panel open" id="menuPanel">
       <div class="mstrip" id="menuStrip" aria-label="Días de la semana"></div>
+      <div class="cchips" id="menuCarbs" aria-label="Carbohidrato base"></div>
+      <p class="sub" id="menuCarbNote" style="margin-top:6px"></p>
+      <div class="nutri" id="menuNutri"></div>
       <div class="mgrid" id="menuCards"></div>
-      <div class="mini"><button class="btn" id="btnMenuDay" type="button">↻ Otro menú del día</button><button class="btn plain" id="btnMenuWeek" type="button">↻ Nueva semana</button></div>
+      <div class="mini"><button class="btn" id="btnMenuDay" type="button">↻ Otro menú del día</button><button class="btn plain" id="btnMenuWeek" type="button">↻ Nueva semana</button><button class="btn plain" id="btnMenuConfirm" type="button">✓ Confirmar menú del día</button></div>
       <div class="row" style="margin-top:14px"><div><h2>Lista de súper</h2><p class="sub">Se arma sola con tu semana · márcala al comprar</p></div>
-        <button class="btn plain small" id="btnShopClear" type="button">Desmarcar todo</button></div>
-      <div class="shop" id="menuShop"></div>
+        <div class="mini"><button class="btn" data-tog="shopPanel" aria-expanded="true">Ver <span class="chev">▾</span></button><button class="btn plain small" id="btnShopClear" type="button">Desmarcar todo</button></div></div>
+      <div class="panel open" id="shopPanel"><div class="shop" id="menuShop"></div></div>
     </div>
   </section>
   <div id="menuPill" role="status"></div>
@@ -211,7 +320,18 @@ body.dim #focusName,body.dim #gainTxt{color:#cbbbdc!important}
     <div class="map" id="mindMap"></div>
   </section>
 
-  <section class="card w-cabeza" aria-label="WhatsApp">
+  <section class="card" id="yearCard" aria-label="Plan del año">
+    <div class="row"><div><h2 id="yearTitle">Mi año por trimestres</h2><p class="sub">Tú defines los objetivos; la app te dice si caben en esos meses. <span class="sub">Horas semanales para objetivos:</span> <input id="capSemIn" type="number" min="1" max="60" style="width:64px;border:1px solid #eed6da;border-radius:10px;padding:5px 8px;font:inherit;font-size:13px" aria-label="Horas semanales para objetivos"></p></div>
+      <button class="btn" data-tog="yearPanel" aria-expanded="true">Ver <span class="chev">▾</span></button></div>
+    <div class="panel open" id="yearPanel">
+      <div class="qgrid" id="yearQuarters"></div>
+      <div class="row" style="margin-top:14px"><div><h2>Gastos planeados</h2><p class="sub">Transporte, súper y salud · se exportan a tu app de finanzas</p></div></div>
+      <form class="addrow" id="expForm"><input id="expConcept" placeholder="Concepto…" maxlength="60" autocomplete="off"><select id="expCat" aria-label="Categoría"><option>Transporte</option><option>Súper</option><option>Salud</option><option>Otro</option></select><input id="expMonto" type="number" min="0" step="0.01" placeholder="$" style="max-width:90px" aria-label="Monto"><button class="btn" type="submit">Añadir</button></form>
+      <div class="list" id="expList" style="margin-top:8px"></div>
+    </div>
+  </section>
+
+  <section class="card w-cabeza" id="waCard" aria-label="WhatsApp">
     <div class="row"><div><h2>WhatsApp</h2><p class="sub">Redacta y edita tu mensaje aquí, y envíalo en un toque.</p></div></div>
     <div class="addrow"><textarea id="waIn" placeholder="Tu mensaje para WhatsApp…"></textarea></div>
     <div class="mini"><button class="btn plain" id="waFill" type="button">Redactar desde mi día</button>
@@ -243,6 +363,10 @@ body.dim #focusName,body.dim #gainTxt{color:#cbbbdc!important}
     </div>
   </section>
 
+<div id="reviewGate" class="gate" role="dialog" aria-modal="true" aria-label="Revisión obligatoria"><div class="modal" id="reviewBox"></div></div>
+<div id="failModal" class="gate" role="dialog" aria-modal="true" aria-label="No salió bien"><div class="modal"><h3>No salió bien 😔</h3><p>Cuéntame por qué, para que la próxima vez te avise a tiempo.</p><textarea id="failReason" placeholder="¿Por qué no salió? (obligatorio)"></textarea><div class="mini" style="margin-top:10px"><button class="btn" id="failOk" type="button">Guardar y aprender</button><button class="btn plain" id="failNo" type="button">Cancelar</button></div></div></div>
+<div id="travelModal" class="gate" role="dialog" aria-modal="true" aria-label="Planear viaje"><div class="modal" id="travelBox"></div></div>
+<div id="focusModal" class="gate" role="dialog" aria-modal="true" aria-label="Elegir tiempo de foco"><div class="modal"><h3>▶ Enfocar</h3><p id="focusPickName" style="font-size:14px"></p><p class="sub">¿Cuánto tiempo le das? (propuesto según la tarea, tú decides)</p><div class="mini" id="focusPickBtns"></div><div class="addrow"><input id="focusPickMin" type="number" min="1" max="240" style="max-width:90px" placeholder="min" aria-label="Minutos personalizados"><button class="btn" id="focusPickGo" type="button">Iniciar</button><button class="btn plain" id="focusPickNo" type="button">Cancelar</button></div></div></div>
 <div id="focusOverlay" role="dialog" aria-modal="true" aria-label="Modo foco">
   <div><div class="emoji" id="focusEmoji">🌱</div>
   <p class="sub">Estás ganando tiempo en:</p><h2 id="focusName" style="font-size:20px"></h2>
@@ -270,12 +394,19 @@ function uid(p){ return p+Date.now().toString(36)+Math.random().toString(36).sli
 function stableId(p,text,extra){ let h=0; const s=p+text+(extra||""); for(let i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))>>>0; return p+"m"+h.toString(36); }
 function norm(d){ d.goals=d.goals||[]; d.dls=d.dls||[]; d.tasks=d.tasks||[]; d.mind=d.mind||[];
   d.history=d.history||[]; d.pending=d.pending||[]; d.alarm=d.alarm||null; d.sound=d.sound!==false; d.deleted=d.deleted||[];
+  d.reviews=d.reviews||[]; d.fallos=d.fallos||[]; d.trimestres=d.trimestres||[]; d.gastos=d.gastos||[]; d.semanas=d.semanas||[];
+  d.musica=d.musica||{casa:[],foco:[]}; d.musica.casa=d.musica.casa||[]; d.musica.foco=d.musica.foco||[];
+  d.capSem=d.capSem||8; d.lastDay=d.lastDay||"";
   d.pendingV=d.pendingV||0; d.alarmV=d.alarmV||0; d.priorityNow=d.priorityNow||null; d.priorityV=d.priorityV||0; d.orderV=d.orderV||0; d.pendingGoalId=d.pendingGoalId||null;
   d.priorities=d.priorities||(d.priorityNow?[d.priorityNow.id]:[]); d.prioDone=d.prioDone||[]; d.showDone=d.showDone||false; d.music=d.music!==false; d.timer=d.timer||null; d.spotify=(d.spotify||[]).filter(x=>typeof x==="string").slice(0,10);
-  d.goals.forEach((g,i)=>{ g.id=g.id||stableId("g",g.t); g.color=g.color||["#b9a5e3","#8fd0c9","#a8cdf0","#f2b8c6","#f6cf8b","#a9dcc0"][i%6]; });
+  d.goals.forEach((g,i)=>{ g.id=g.id||stableId("g",g.t); g.color=g.color||["#b9a5e3","#8fd0c9","#a8cdf0","#f2b8c6","#f6cf8b","#a9dcc0"][i%6]; g.sem=g.sem||""; g.trim=g.trim||""; });
   const PALETTE=["#b9a5e3","#8fd0c9","#a8cdf0","#f2b8c6","#f6cf8b","#a9dcc0"];
   d.tasks.forEach((t,i)=>{ t.id=t.id||stableId("t",t.t); t.color=t.color||PALETTE[i%PALETTE.length];
-    t.area=t.area||"Personal"; t.dep=t.dep||"mia"; t.who=t.who||""; });
+    t.area=t.area||"Personal"; t.dep=t.dep||"mia"; t.who=t.who||"";
+    t.col=t.done?"hecho":(t.col||"inbox"); t.est=(t.est==null||isNaN(+t.est))?null:+t.est;
+    t.tipo=t.tipo||""; t.atraso=t.atraso||0; t.urgent=!!t.urgent; t.viaje=t.viaje||null; t.dia=t.dia||""; });
+  d.trimestres.forEach(x=>{ x.id=x.id||stableId("q",x.obj||""); x.horas=+x.horas||0; });
+  d.gastos.forEach(x=>{ x.id=x.id||stableId("e",(x.concepto||"")+(x.fecha||"")); x.monto=+x.monto||0; });
   d.dls.forEach(x=>x.id=x.id||stableId("d",x.t,x.d)); return d; }
 function mergeList(a,b,deleted,orderSrc){ const map=new Map();
   [...(b||[]),...(a||[])].forEach(it=>{ if(!it||deleted.includes(it.id)) return;
@@ -293,7 +424,15 @@ function mergeData(local,remote){ local=norm(structuredClone(local)); remote=nor
     history:[...hist.values()].sort((x,y)=>y.ts.localeCompare(x.ts)).slice(0,200),
     pending:useLocalPending?local.pending:remote.pending, pendingV:Math.max(local.pendingV||0,remote.pendingV||0),
     alarm:useLocalAlarm?local.alarm:remote.alarm, alarmV:Math.max(local.alarmV||0,remote.alarmV||0),
-    timer:(local.timer&&remote.timer)?(local.timer.endsAt>=remote.timer.endsAt?local.timer:remote.timer):(local.timer||remote.timer), spotify:[...new Set([...(local.spotify||[]),...(remote.spotify||[])])].slice(0,10), pendingGoalId:local.pendingGoalId||remote.pendingGoalId, prioDone:(()=>{ const m=new Map(); [...(remote.prioDone||[]),...(local.prioDone||[])].forEach(x=>m.set(x.id+"|"+x.ts,x)); return [...m.values()].slice(0,30); })(), sound:local.sound, deleted, priorityNow:(local.priorityV||0)>=(remote.priorityV||0)?local.priorityNow:remote.priorityNow, priorityV:Math.max(local.priorityV||0,remote.priorityV||0),
+    timer:(local.timer&&remote.timer)?(local.timer.endsAt>=remote.timer.endsAt?local.timer:remote.timer):(local.timer||remote.timer), spotify:[...new Set([...(local.spotify||[]),...(remote.spotify||[])])].slice(0,10), pendingGoalId:local.pendingGoalId||remote.pendingGoalId, prioDone:(()=>{ const m=new Map(); [...(remote.prioDone||[]),...(local.prioDone||[])].forEach(x=>m.set(x.id+"|"+x.ts,x)); return [...m.values()].slice(0,30); })(),
+    reviews:(()=>{ const m=new Map(); [...(remote.reviews||[]),...(local.reviews||[])].forEach(r=>{ const p=m.get(r.key); if(!p||(r.ts||"")>=(p.ts||"")) m.set(r.key,r); }); return [...m.values()]; })(),
+    fallos:[...new Map([...(local.fallos||[]),...(remote.fallos||[])].map(f=>[f.ts+"|"+f.text,f])).values()].slice(0,100),
+    trimestres:mergeList(local.trimestres,remote.trimestres,deleted,ordLocal?local.trimestres:remote.trimestres),
+    gastos:mergeList(local.gastos,remote.gastos,deleted,ordLocal?local.gastos:remote.gastos),
+    semanas:[...new Map([...(local.semanas||[]),...(remote.semanas||[])].map(s=>[s.key,s])).values()],
+    musica:{casa:[...new Set([...(local.musica.casa||[]),...(remote.musica.casa||[])])].slice(0,10),foco:[...new Set([...(local.musica.foco||[]),...(remote.musica.foco||[])])].slice(0,10)},
+    capSem:local.capSem||remote.capSem||8, lastDay:[local.lastDay||"",remote.lastDay||""].sort()[1]||"",
+    sound:local.sound, deleted, priorityNow:(local.priorityV||0)>=(remote.priorityV||0)?local.priorityNow:remote.priorityNow, priorityV:Math.max(local.priorityV||0,remote.priorityV||0),
     priorities:(()=>{ const hi=(local.priorityV||0)>=(remote.priorityV||0)?local:remote, lo=hi===local?remote:local;
       return [...new Set([...(hi.priorities||[]),...(lo.priorities||[])])].slice(0,3); })() }); }
 window.__luzMerge=mergeData;
@@ -354,16 +493,16 @@ function renderMap(){ const el=$("mindMap"); if(!el) return;
     save(); renderAll(); toast("Estado actualizado: "+stateOf(t)+"."); });
   el.querySelectorAll("[data-rep]").forEach(b=>b.onclick=()=>{ const t=S.tasks[+b.dataset.rep]; if(!t) return;
     const tm=new Date(); tm.setDate(tm.getDate()+1);
-    S.tasks.push({id:uid("t"),t:t.t,done:false,goalId:t.goalId||null,color:t.color,alarm:{date:tm.toISOString().slice(0,10),time:t.alarm?.time||"09:00"}});
+    S.tasks.push({id:uid("t"),t:t.t,done:false,goalId:t.goalId||null,color:t.color,col:"inbox",est:t.est!=null?t.est:proposeTime(t.t),tipo:t.tipo||tipoDetect(t.t),atraso:0,urgent:false,viaje:null,dia:"",alarm:{date:tm.toISOString().slice(0,10),time:t.alarm?.time||"09:00"}});
     save(); renderAll(); candySay("Luz, repetí “"+t.t+"” para mañana a las "+(t.alarm?.time||"09:00")+". Quedó en el mismo objetivo, con su color.",false); });
   el.querySelectorAll("[data-alcal]").forEach(b=>b.onclick=()=>alarmCalendar(S.tasks[+b.dataset.alcal],+b.dataset.alcal));
   el.querySelectorAll("[data-alrem]").forEach(b=>b.onclick=()=>alarmReminder(S.tasks[+b.dataset.alrem],+b.dataset.alrem));
   el.querySelectorAll("[data-aloff]").forEach(b=>b.onclick=()=>{ delete S.tasks[+b.dataset.aloff].alarm; save(); renderAll(); });
   el.querySelectorAll("[data-addtask]").forEach(f=>f.onsubmit=e=>{ e.preventDefault(); const inp=f.querySelector("input"), v=inp.value.trim(); if(!v) return;
-    S.tasks.push({id:uid("t"),t:v,done:false,goalId:f.dataset.addtask||null,color:window.__PALETTE[S.tasks.length%6]}); save(); renderAll(); toast("Subtarea agregada a su objetivo."); });
+    S.tasks.push({id:uid("t"),t:v,done:false,goalId:f.dataset.addtask||null,color:window.__PALETTE[S.tasks.length%6],col:"semana",est:proposeTime(v),tipo:tipoDetect(v),atraso:0,urgent:false,viaje:null,dia:""}); save(); renderAll(); boardAlertSimilar(v); toast("Subtarea agregada a su objetivo y a la Semana."); });
   el.querySelectorAll("[data-node]").forEach(b=>b.onclick=()=>{ const pn=$("nodePanel"+b.dataset.node); if(pn){ const o=pn.classList.toggle("open"); b.textContent=o?"Ocultar tareas ▴":"Ver tareas ▾"; } });
   makeDraggable(S.goals,"[data-dragg]"); makeDraggable(S.tasks,"[data-dragt]"); paintTimer(); }
-function renderAll(){ renderMap(); renderDls(); renderMind(); renderSug(); renderTracker(); renderAlarm(); renderPrio(); if(typeof renderSpotify==="function") renderSpotify(); }
+function renderAll(){ renderMap(); renderDls(); renderMind(); renderSug(); renderTracker(); renderAlarm(); renderPrio(); if(typeof renderSpotify==="function") renderSpotify(); if(typeof agendaRender==="function") agendaRender(); }
 function logEv(type,text){ S.history.unshift({ts:new Date().toISOString(),type,text}); S.history=S.history.slice(0,200); }
 let saveTimer=null, lastSync="";
 const APIKEY="luzHoyApi", TOKKEY="luzHoyTok";
@@ -501,13 +640,15 @@ function renderSug(){ const box=$("sugBox"); if(!box) return;
     if(!chosen.length){ toast("Elige al menos un pasito, o descarta las sugerencias."); return; }
     acceptSuggestions(chosen); openPanel("taskPanel"); toast("Tareas guardadas. Ya están en Tareas, colapsadas y tranquilas."); }; }
 function acceptSuggestions(chosen){ const gid=S.pendingGoalId||null;
-  chosen.forEach(t=>S.tasks.push({id:uid("t"),t,done:false,goalId:gid,color:window.__PALETTE[S.tasks.length%6]}));
+  chosen.forEach(t=>S.tasks.push({id:uid("t"),t,done:false,goalId:gid,color:window.__PALETTE[S.tasks.length%6],col:"semana",est:proposeTime(t),tipo:tipoDetect(t),atraso:0,urgent:false,viaje:null,dia:""}));
   S.pendingGoalId=null; S.pending=[]; S.pendingV=Date.now(); S.alarm=null; S.alarmV=S.pendingV; save(); renderAll(); }
 window.__luzAccept=acceptSuggestions; window.__luzSetPriority=setPriority; window.__luzState=()=>S;
 function openPanel(id){ const p=$(id); if(p && !p.classList.contains("open")){ p.classList.add("open");
   document.querySelectorAll("[data-tog]").forEach(b=>{ if(b.dataset.tog===id) b.setAttribute("aria-expanded","true"); }); } }
 $("goalForm").onsubmit=e=>{e.preventDefault();const v=$("goalIn").value.trim();if(!v)return;
-  const ng={id:uid("g"),t:v,done:false,color:window.__PALETTE[S.goals.length%6]}; S.goals.push(ng); S.pending=suggest(v); S.pendingGoalId=ng.id; S.pendingV=Date.now(); S.alarm={since:S.pendingV,until:0}; S.alarmV=S.pendingV;
+  const ng={id:uid("g"),t:v,done:false,color:window.__PALETTE[S.goals.length%6],sem:weekKey()}; S.goals.push(ng);
+  if(S.goals.filter(g=>!g.done).length>2) setTimeout(()=>toast("Ojito: tienes más de 2 objetivos semanales. Quédate con 2 y el resto a otra semana."),600);
+  S.pending=suggest(v); S.pendingGoalId=ng.id; S.pendingV=Date.now(); S.alarm={since:S.pendingV,until:0}; S.alarmV=S.pendingV;
   logEv("goalAdded",v); $("goalIn").value=""; save(); renderGoals(); renderSug(); renderAlarm(); renderTracker();
   candySay("Luz, ya anoté tu nuevo objetivo: "+v+". "+analyzeDay(),false); toast("Objetivo creado. Candy ya revisó si cabe en tu día."); };
 $("dlForm").onsubmit=e=>{e.preventDefault();const v=$("dlIn").value.trim(),d=$("dlDate").value;if(!v||!d)return;S.dls.push({id:uid("d"),t:v,d});$("dlIn").value="";save();renderDls();toast("Fecha añadida. Toca Calendario si quieres aviso de Apple.");};
@@ -516,7 +657,7 @@ function renderMind(){ $("mindList").innerHTML=S.mind.map((t,i)=>`<div class="it
 $("journalBtn").onclick=()=>{ const f=new Date().toLocaleDateString("es",{weekday:"long",day:"numeric",month:"long"});
   $("mindIn").value="Journal · "+f+"\nHoy me siento… \nLo que sí logré… \nLo que suelto por hoy… \n"; $("mindIn").focus(); toast("Tu journal de hoy está listo: complétalo y toca Guardar nota."); };
 $("saveMind").onclick=()=>{const v=$("mindIn").value.trim();if(!v)return;S.mind.unshift(v);$("mindIn").value="";save();renderMind();toast("Guardado en tu cabeza, sin desordenar lo demás.");};
-$("mindToTask").onclick=()=>{const v=$("mindIn").value.trim();if(!v)return;v.split("\n").filter(Boolean).forEach(t=>S.tasks.push({id:uid("t"),t:t.trim(),done:false,color:window.__PALETTE[S.tasks.length%6]}));$("mindIn").value="";save();renderTasks();toast("Pasó a Tareas. Ábrela cuando quieras, sigue colapsada.");};
+$("mindToTask").onclick=()=>{const v=$("mindIn").value.trim();if(!v)return;v.split("\n").filter(Boolean).forEach(t=>S.tasks.push({id:uid("t"),t:t.trim(),done:false,color:window.__PALETTE[S.tasks.length%6],col:"inbox",est:proposeTime(t),tipo:tipoDetect(t),atraso:0,urgent:false,viaje:null,dia:""}));$("mindIn").value="";save();renderTasks();toast("Pasó al inbox del tablero.");};
 let rec=null,on=false;
 $("micBtn").onclick=()=>{ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){ toast("Este navegador no dicta aquí. Usa el micrófono del teclado del iPhone/Mac."); $("mindIn").focus(); return; }
@@ -575,11 +716,26 @@ function focusTask(){ if(focusId){ const ft=S.tasks.find(x=>x.id===focusId&&!x.d
 function paintTimer(){ const t=focusTask(), box=$("timerBox"); if(!box) return; const c=t?t.color||"#b9a5e3":"#b9a5e3";
   box.style.boxShadow="inset 0 0 0 2px "+c; box.style.background=c+"22"; $("clock").style.color=c;
   if(!tRun) $("timerTask").textContent=t?("En foco: "+t.t):"Elige cuánto y toca Iniciar"; }
-function startFocus(t){ if(!t) return; focusId=t.id;
+let focusPickTask=null, focusPickMin=25;
+function startFocus(t){ if(!t) return; ensureEst(t); focusPickTask=t; focusPickMin=t.est||25;
+  const m=$("focusModal"); if(!m){ startFocusNow(t,focusPickMin); return; }
+  if($("focusPickName")) $("focusPickName").textContent="“"+t.t+"”";
+  if($("focusPickMin")) $("focusPickMin").value="";
+  const box=$("focusPickBtns");
+  if(box){ const opts=[["Su tiempo: "+focusPickMin+"′",focusPickMin],["10′",10],["25′",25],["45′",45]];
+    box.innerHTML=opts.map(([l,v])=>`<button class="btn${v===focusPickMin?"":" plain"} small" data-fpick="${v}" type="button">${l}</button>`).join("");
+    box.querySelectorAll("[data-fpick]").forEach(b=>b.onclick=()=>{ if($("focusModal")) $("focusModal").classList.remove("open"); focusPickTask=null; startFocusNow(t,+b.dataset.fpick); }); }
+  m.classList.add("open"); }
+if($("focusPickNo")) $("focusPickNo").onclick=()=>{ if($("focusModal")) $("focusModal").classList.remove("open"); focusPickTask=null; };
+if($("focusPickGo")) $("focusPickGo").onclick=()=>{ const custom=+((($("focusPickMin")||{}).value)||0);
+  const mins=custom>0?Math.min(240,custom):focusPickMin; const t=focusPickTask;
+  if($("focusModal")) $("focusModal").classList.remove("open"); focusPickTask=null;
+  if(t) startFocusNow(t,mins); };
+function startFocusNow(t,mins){ if(!t) return; focusId=t.id;
   if(tRun){ clearInterval(tInt); stopMusic(); tRun=false; }
-  tLeft=tTotal; dingDone=false; S.timer={taskId:t.id,endsAt:Date.now()+tLeft*1000,total:tTotal}; save();
-  $("focusName").textContent=t.t; $("focusOverlay").classList.add("open"); paintTimer();
-  playSound("timer"); $("timerGo").click(); candySay("Luz, a ganar tiempo en “"+t.t+"”. Yo te acompaño hasta el final.",false); }
+  tTotal=tLeft=Math.max(1,(mins||25))*60; dingDone=false; S.timer={taskId:t.id,endsAt:Date.now()+tLeft*1000,total:tTotal}; save();
+  drawClock(); $("focusName").textContent=t.t; $("focusOverlay").classList.add("open"); paintTimer();
+  playSound("timer"); $("timerGo").click(); candySay("Luz, a ganar tiempo en “"+t.t+"” ("+(mins||25)+" min). Yo te acompaño hasta el final.",false); }
 function drawFocus(){ const donePct=tTotal?Math.round((1-tLeft/tTotal)*100):0;
   $("focusClock").textContent=$("clock").textContent;
   $("focusEmoji").textContent=donePct<34?"🌱":donePct<67?"🌸":donePct<100?"⭐":"🏆";
@@ -718,7 +874,7 @@ $("cloudTest").onclick=()=>loadShared(true);
 $("cloudOff").onclick=()=>{ try{ localStorage.removeItem(APIKEY); }catch(e){} if($("apiBaseIn")) $("apiBaseIn").value=""; paintCloud(); toast("Modo solo este aparato: tus datos quedan guardados aquí."); };
 $("syncBtn").onclick=async()=>{ await loadShared(true);
   try{ const h=await (await fetch("/?check="+Date.now())).text();
-    if(!h.includes("Versión 35")){ toast("Hay una versión nueva: actualizando la app…"); location.replace("/?v="+Date.now()); } }catch(e){} };
+    if(!h.includes("Versión 36")){ toast("Hay una versión nueva: actualizando la app…"); location.replace("/?v="+Date.now()); } }catch(e){} };
 $("dashBtn").onclick=()=>{ openPanel("trackPanel"); $("trackPanel").scrollIntoView({behavior:"smooth",block:"start"}); };
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ loadShared(false); recalcTimer(); } });
 window.addEventListener("pageshow",()=>recalcTimer());
@@ -761,7 +917,9 @@ const MENU_D=[
 {id:"D4",m:"D",n:"Omelette de claras con champiñones",kcal:330,p:30,c:22,f:11,fib:4,ing:[["4 claras + 1 huevo","A"],["1 taza de champiñones rebanados","V"],["1 taza de espinaca","V"],["30 g de queso Oaxaca light","A"],["1 cucharadita de aceite de oliva","A"],["1 tortilla de maíz","A"]],steps:["Saltea champiñones y espinaca 3 minutos; reserva.","Vacía el huevo batido al sartén a fuego bajo.","Rellena con verduras y queso; dobla y sirve con tortilla."],kid:"relleno solo de queso y espinaca bien cocida, sin champiñón si aún no lo acepta; en cuadritos."},
 {id:"D5",m:"D",n:"Bowl de yogur griego con mango",kcal:360,p:24,c:48,f:8,fib:5,ing:[["1 taza de yogur griego natural","A"],["1 mango manila picado","V"],["3 cucharadas de amaranto tostado","A"],["5 mitades de nuez picadas","A"],["1 cucharadita de miel (opcional)","A"]],steps:["Vacía el yogur en un tazón.","Agrega mango, amaranto y nuez.","Endulza con miel solo si lo necesitas."],kid:"misma base con mango en cubitos y amaranto; omite la nuez entera y usa solo 1 cucharadita molida."},
 {id:"D6",m:"D",n:"Tacos de huevo con nopales",kcal:370,p:24,c:40,f:12,fib:8,ing:[["2 huevos batidos","A"],["2 nopales en cuadritos","V"],["1/4 de cebolla","V"],["30 g de queso fresco light","A"],["3 tortillas de maíz","A"],["Salsa verde al gusto","V"]],steps:["Cuece los nopales con cebolla 6 minutos; escurre.","Revuelve con el huevo en sartén hasta cuajar.","Sirve en tacos con queso fresco y salsa."],kid:"sin salsa y con nopales bien cocidos; 1 taco en tiritas con poco queso."},
-{id:"D7",m:"D",n:"Licuado tropical proteico",kcal:430,p:26,c:62,f:9,fib:7,ing:[["1 taza de leche light","A"],["1/2 taza de yogur griego","A"],["1 taza de mango o papaya","V"],["3 cucharadas de avena","A"],["2 rebanadas de pan integral tostado","A"],["1 cucharada de crema de cacahuate","A"]],steps:["Licúa leche, yogur, fruta y avena 1 minuto.","Sirve frío en vaso alto.","Acompaña con el pan untado de crema de cacahuate."],kid:"un vaso chico del mismo licuado; pan con capa delgada de crema de cacahuate."}];
+{id:"D7",m:"D",n:"Licuado tropical proteico",kcal:430,p:26,c:62,f:9,fib:7,ing:[["1 taza de leche light","A"],["1/2 taza de yogur griego","A"],["1 taza de mango o papaya","V"],["3 cucharadas de avena","A"],["2 rebanadas de pan integral tostado","A"],["1 cucharada de crema de cacahuate","A"]],steps:["Licúa leche, yogur, fruta y avena 1 minuto.","Sirve frío en vaso alto.","Acompaña con el pan untado de crema de cacahuate."],kid:"un vaso chico del mismo licuado; pan con capa delgada de crema de cacahuate."},
+{id:"D8",m:"D",n:"Arroz con huevo y plátano macho",kcal:410,p:22,c:58,f:9,fib:5,ing:[["1 taza de arroz cocido","A"],["2 huevos","A"],["1/2 plátano macho asado","V"],["1 cucharadita de aceite","A"],["Sal al gusto","A"]],steps:["Revuelve los huevos en sartén con poco aceite.","Calienta el arroz y ásalo 2 minutos con el huevo.","Sirve con plátano macho asado en rodajas."],kid:"arroz suave con huevo revuelto y plátano aplastado; perfecto para ella."},
+{id:"D9",m:"D",n:"Papas con huevo a la mexicana",kcal:400,p:24,c:44,f:12,fib:6,ing:[["1 papa grande en cubos","V"],["2 huevos batidos","A"],["1 jitomate picado","V"],["1/4 de cebolla","V"],["1 cucharadita de aceite","A"],["2 tortillas de maíz","A"]],steps:["Dora la papa tapada 10 minutos.","Agrega jitomate y cebolla 3 minutos.","Vacía el huevo y cocina revolviendo; sirve con tortillas."],kid:"papa suave con huevo y jitomate bien cocido, sin cebolla cruda; tortilla en tiritas."}];
 const MENU_C=[
 {id:"C1",m:"C",n:"Pescado a la veracruzana light",kcal:480,p:38,c:45,f:14,fib:6,ing:[["150 g de robalo o huachinango","C"],["2 jitomates picados","V"],["1/4 de cebolla en juliana","V"],["6 aceitunas verdes","A"],["1 cucharada de alcaparras","A"],["1 cucharadita de aceite de oliva","A"],["3/4 de taza de arroz integral cocido","A"]],steps:["Sofríe cebolla y jitomate 5 minutos; agrega aceitunas y alcaparras.","Acomoda el pescado sobre la salsa, tapa y cocina 8 minutos.","Sirve sobre arroz integral con la salsa encima."],kid:"pescado desmenuzado revisando espinas, con arroz y jitomate de la salsa; sin aceitunas ni alcaparras."},
 {id:"C2",m:"C",n:"Silpancho saludable",kcal:560,p:42,c:55,f:16,fib:6,ing:[["120 g de milanesa de res delgada","C"],["1/2 taza de arroz integral cocido","A"],["1 papa mediana en gajos","V"],["1 huevo","A"],["1 taza de ensalada de lechuga, jitomate y cebolla","V"],["1 cucharadita de aceite","A"],["Sal, pimienta y comino","A"]],steps:["Hornea la papa en gajos 25 minutos a 200 °C.","Sella la milanesa a la plancha 3 minutos por lado.","Estrella el huevo con poco aceite.","Arma el plato: arroz, papa, milanesa, huevo y ensalada."],kid:"milanesa en tiritas suaves, arroz, papa aplastada y huevo revuelto en vez de estrellado."},
@@ -783,9 +941,11 @@ const MENU_RECIPES=[...MENU_D,...MENU_C,...MENU_N];
 const menuById={}; MENU_RECIPES.forEach(r=>menuById[r.id]=r);
 const menuByMeal=m=>MENU_RECIPES.filter(r=>r.m===m);
 const menuPick=(arr,not)=>{ const p=arr.filter(r=>r.id!==not), s=p.length?p:arr; return s[Math.floor(Math.random()*s.length)].id; };
-function menuGenDayIds(cur){ cur=cur||{}; return {D:menuPick(menuByMeal("D"),cur.D),C:menuPick(menuByMeal("C"),cur.C),N:menuPick(menuByMeal("N"),cur.N)}; }
+function menuGenDayIds(cur,carb){ cur=cur||{}; carb=carb||"todos";
+  return {D:menuPick(menuMealPool("D",carb).pool,cur.D),C:menuPick(menuMealPool("C",carb).pool,cur.C),N:menuPick(menuMealPool("N",carb).pool,cur.N)}; }
 function menuShuf(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
-function menuGenWeekDays(){ const D=menuShuf(menuByMeal("D")), C=menuShuf(menuByMeal("C")), N=menuShuf(menuByMeal("N"));
+function menuGenWeekDays(carb){ carb=carb||"todos";
+  const D=menuShuf(menuMealPool("D",carb).pool), C=menuShuf(menuMealPool("C",carb).pool), N=menuShuf(menuMealPool("N",carb).pool);
   return [0,1,2,3,4,5,6].map(i=>({D:D[i%D.length].id,C:C[i%C.length].id,N:N[i%N.length].id})); }
 function menuTotals(day){ const t={kcal:0,p:0,c:0,f:0,fib:0}; ["D","C","N"].forEach(k=>{ const r=menuById[day[k]]; if(!r) return;
   t.kcal+=r.kcal; t.p+=r.p; t.c+=r.c; t.f+=r.f; t.fib+=r.fib; }); return t; }
@@ -797,20 +957,22 @@ let MENU=null;
 function menuLoad(){ try{ MENU=JSON.parse(localStorage.getItem(MENU_KEY))||null; }catch(e){ MENU=null; }
   if(!MENU||!Array.isArray(MENU.days)||MENU.days.length!==7) MENU=null;
   if(MENU) MENU.days.forEach(d=>["D","C","N"].forEach(k=>{ if(!menuById[d[k]]) d[k]=menuByMeal(k)[0].id; }));
-  if(!MENU){ MENU={sel:(new Date().getDay()+6)%7,days:menuGenWeekDays(),checked:{}}; menuSave(); }
-  MENU.checked=MENU.checked||{}; }
+  if(!MENU){ MENU={sel:(new Date().getDay()+6)%7,days:menuGenWeekDays(),checked:{},carb:"todos",confirmed:{}}; menuSave(); }
+  MENU.checked=MENU.checked||{}; MENU.confirmed=MENU.confirmed||{};
+  if(!MENU_CARBLIST.some(x=>x[0]===MENU.carb)) MENU.carb="todos"; }
 function menuSave(){ try{ localStorage.setItem(MENU_KEY,JSON.stringify(MENU)); }catch(e){} }
 function menuRenderStrip(){ const t=(new Date().getDay()+6)%7;
   $("menuStrip").innerHTML=MENU.days.map((d,i)=>`<button class="mday${i===MENU.sel?" sel":""}${i===t?" today":""}" data-mday="${i}" type="button" aria-label="Ver menú del ${MENU_WD_LONG[i]}">${MENU_WD[i]}${i===t?" ·":""}</button>`).join("");
   $("menuStrip").querySelectorAll("[data-mday]").forEach(b=>b.onclick=()=>{ MENU.sel=+b.dataset.mday; menuSave(); menuRender(); }); }
 function menuRenderCards(){ const day=MENU.days[MENU.sel];
   $("menuCards").innerHTML=MENU_MEALS.map(([k,label])=>{ const r=menuById[day[k]];
-    return `<article class="meal"><p class="mtag">${label}</p><h3>${esc(r.n)}</h3><p class="mmac"><b>${r.kcal} kcal</b> · P ${r.p}g · C ${r.c}g · G ${r.f}g · Fibra ${r.fib}g</p><div class="mini"><button class="btn plain small" data-mrec="${r.id}" type="button" aria-expanded="false">Ver receta ▾</button><button class="btn plain small" data-mswap="${k}" type="button">Cambiar</button></div><div class="panel" id="mrec-${r.id}"><ul class="ming">${r.ing.map(x=>`<li>${esc(x[0])}</li>`).join("")}</ul><ol class="mstep">${r.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol><p class="mkid"><b>Para tu niño de 2 años:</b> ${esc(r.kid)}</p></div></article>`; }).join("");
+    return `<article class="meal"><p class="mtag">${label}</p><h3>${esc(r.n)}</h3><p class="mmac"><b>${r.kcal} kcal</b> · P ${r.p}g · C ${r.c}g · G ${r.f}g · Fibra ${r.fib}g${menuCarbTag(r.id)}</p><div class="mini"><button class="btn plain small" data-mrec="${r.id}" type="button" aria-expanded="false">Ver receta ▾</button><button class="btn plain small" data-mswap="${k}" type="button">Cambiar</button></div><div class="panel" id="mrec-${r.id}"><ul class="ming">${r.ing.map(x=>`<li>${esc(x[0])}</li>`).join("")}</ul><ol class="mstep">${r.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol><p class="mkid"><b>Para tu bebé de 2 años:</b> ${esc(r.kid)}</p></div></article>`; }).join("");
   $("menuCards").querySelectorAll("[data-mrec]").forEach(b=>b.onclick=()=>{ const p=$("mrec-"+b.dataset.mrec); if(!p) return;
     const o=p.classList.toggle("open"); b.setAttribute("aria-expanded",o); b.textContent=o?"Ocultar receta ▴":"Ver receta ▾"; });
   $("menuCards").querySelectorAll("[data-mswap]").forEach(b=>b.onclick=()=>{ const k=b.dataset.mswap, day2=MENU.days[MENU.sel];
-    day2[k]=menuPick(menuByMeal(k),day2[k]); menuSave(); menuRender(); toast("Cambié tu "+(k==="D"?"desayuno":k==="C"?"comida":"cena")+" por otra opción rica."); }); }
+    day2[k]=menuPick(menuMealPool(k,MENU.carb).pool,day2[k]); menuSave(); menuRender(); toast("Cambié tu "+(k==="D"?"desayuno":k==="C"?"comida":"cena")+" por otra opción rica."); }); }
 function menuRenderShop(){ const groups=menuShop(MENU.days);
+  groups[0].items.push({g:"V",t:"Fruta para meriendas de la bebé",n:1});
   $("menuShop").innerHTML=groups.map(g=>`<div><h4>${MENU_GROUPS[g.g]}</h4>${g.items.map(e=>{ const key=g.g+"|"+e.t, on=!!MENU.checked[key];
     return `<label class="sitem${on?" done":""}"><input type="checkbox" data-shop="${esc(key)}"${on?" checked":""}><span class="txt">${esc(e.t)}${e.n>1?` <span class="sub">×${e.n}</span>`:""}</span></label>`; }).join("")||'<p class="note">Nada aquí esta semana.</p>'}</div>`).join("");
   $("menuShop").querySelectorAll("[data-shop]").forEach(c=>c.onchange=()=>{ const k=c.dataset.shop;
@@ -818,13 +980,392 @@ function menuRenderShop(){ const groups=menuShop(MENU.days);
     const lab=c.closest?c.closest("label"):null; if(lab) lab.classList.toggle("done",c.checked); }); }
 function menuRenderPill(){ const t=menuTotals(MENU.days[MENU.sel]);
   $("menuPill").textContent=["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"][MENU.sel]+" · "+t.kcal+" kcal · P "+t.p+"g · C "+t.c+"g · G "+t.f+"g · Fibra "+t.fib+"g"; }
-function menuRender(){ menuRenderStrip(); menuRenderCards(); menuRenderShop(); menuRenderPill(); }
+function menuRender(){ menuRenderStrip(); menuRenderChips(); menuRenderNutri(); menuRenderCards(); menuRenderShop(); menuRenderPill(); menuRenderConfirm(); }
+const MENU_CARBLIST=[["todos","Todos"],["arroz","Arroz"],["papa","Papa"],["tortilla","Tortilla"],["avena","Avena"],["pan","Pan"]];
+const MENU_CARB_OF={D1:["tortilla"],D2:["avena"],D3:["pan"],D4:["tortilla"],D5:[],D6:["tortilla"],D7:["avena","pan"],D8:["arroz"],D9:["papa","tortilla"],C1:["arroz"],C2:["arroz","papa"],C3:["arroz","papa"],C4:["tortilla"],C5:["tortilla"],C6:["arroz"],C7:["arroz"],C8:["arroz","tortilla"],N1:["tortilla"],N2:["pan"],N3:[],N4:["tortilla"],N5:["pan"],N6:["arroz"],N7:["tortilla"]};
+const MENU_FRUITS=["plátano","manzana","papaya","mango","pera"];
+const menuMealPool=(m,carb)=>{ const all=menuByMeal(m); if(!carb||carb==="todos") return {pool:all,fb:false};
+  const f=all.filter(r=>(MENU_CARB_OF[r.id]||[]).includes(carb)); return f.length?{pool:f,fb:false}:{pool:all,fb:true}; };
+const menuCarbTag=id=>{ const c=MENU_CARB_OF[id]||[]; return c.length?` · ${c.map(x=>x[0].toUpperCase()+x.slice(1)).join(", ")}`:""; };
+const menuSnackFruits=()=>{ const d=(new Date().getDay()+6)%7; return [MENU_FRUITS[d%5],MENU_FRUITS[(d+2)%5]]; };
+function menuCooking(day){ const f=menuSnackFruits(), g=id=>menuById[id]?menuById[id].n:"tu menú";
+  return [{h:"7:30",t:"Cocinar desayuno: "+g(day.D)},{h:"10:30",t:"Fruta para tu bebé: "+f[0]},{h:"12:00",t:"Cocinar comida: "+g(day.C)},{h:"16:30",t:"Fruta para tu bebé: "+f[1]},{h:"18:00",t:"Cena de tu bebé: "+g(day.N)+" (adaptada)"},{h:"19:00",t:"Cocinar cena: "+g(day.N)}]; }
+function menuRenderChips(){ const box=$("menuCarbs"); if(!box) return;
+  box.innerHTML=MENU_CARBLIST.map(([v,l])=>`<button class="cchip" data-carb="${v}" type="button" aria-pressed="${MENU.carb===v}">${l}</button>`).join("");
+  box.querySelectorAll("[data-carb]").forEach(b=>b.onclick=()=>{ MENU.carb=b.dataset.carb;
+    MENU.days[MENU.sel]=menuGenDayIds(MENU.days[MENU.sel],MENU.carb); delete MENU.confirmed[MENU.sel];
+    menuSave(); menuRender(); agendaRender();
+    toast(MENU.carb==="todos"?"Mostrando todas las recetas.":"Día nuevo con base de "+b.textContent.toLowerCase()+"."); });
+  const fb=MENU.carb!=="todos"?["D","C","N"].filter(k=>menuMealPool(k,MENU.carb).fb):[];
+  if($("menuCarbNote")) $("menuCarbNote").textContent=fb.length?("Sin opción de "+MENU.carb+" en "+fb.map(k=>k==="D"?"desayuno":k==="C"?"comida":"cena").join(", ")+": ahí se usó otra base."):""; }
+function menuRenderNutri(){ const box=$("menuNutri"); if(!box) return; const day=MENU.days[MENU.sel], t=menuTotals(day);
+  const row=(k,label)=>{ const r=menuById[day[k]], pct=t.kcal?Math.round(r.kcal/t.kcal*100):0;
+    return `<div class="nrow"><span class="nlab">${label}</span><div class="nbar"><i style="width:${pct}%"></i></div><span class="sub">${r.kcal} kcal · P${r.p}</span></div>`; };
+  box.innerHTML=`<p class="ntot">${t.kcal} kcal · P ${t.p} g · C ${t.c} g · G ${t.f} g · Fibra ${t.fib} g</p>`
+    +row("D","Desayuno")+row("C","Comida")+row("N","Cena")
+    +`<div class="nrow"><span class="nlab">Proteína</span><div class="nbar p"><i style="width:${Math.min(100,Math.round(t.p/100*100))}%"></i></div><span class="sub">${t.p} de 100 g</span></div>`; }
+function menuConfirmSel(v){ MENU.confirmed[MENU.sel]=v===undefined?!MENU.confirmed[MENU.sel]:!!v; menuSave(); menuRender(); agendaRender();
+  toast(MENU.confirmed[MENU.sel]?"Menú confirmado: tu cocina ya está en la agenda.":"Menú quitado de la agenda."); }
+function menuRenderConfirm(){ const b=$("btnMenuConfirm"); if(!b) return;
+  b.textContent=MENU.confirmed[MENU.sel]?"✓ En tu agenda (quitar)":"✓ Confirmar menú del día"; }
 function menuInit(){ menuLoad(); menuRender();
-  if($("btnMenuDay")) $("btnMenuDay").onclick=()=>{ MENU.days[MENU.sel]=menuGenDayIds(MENU.days[MENU.sel]); menuSave(); menuRender(); toast("Nuevo menú para este día."); };
-  if($("btnMenuWeek")) $("btnMenuWeek").onclick=()=>{ MENU.days=menuGenWeekDays(); MENU.checked={}; menuSave(); menuRender(); toast("Semana nueva: tu lista de súper se reconstruyó."); };
-  if($("btnShopClear")) $("btnShopClear").onclick=()=>{ MENU.checked={}; menuSave(); menuRenderShop(); }; }
-window.__luzMenu={recipes:MENU_RECIPES,byMeal:menuByMeal,genDay:menuGenDayIds,genWeek:menuGenWeekDays,totals:menuTotals,shop:menuShop,state:()=>MENU};
-menuInit();
+  if($("btnMenuDay")) $("btnMenuDay").onclick=()=>{ MENU.days[MENU.sel]=menuGenDayIds(MENU.days[MENU.sel],MENU.carb); delete MENU.confirmed[MENU.sel]; menuSave(); menuRender(); agendaRender(); toast("Nuevo menú para este día."); };
+  if($("btnMenuWeek")) $("btnMenuWeek").onclick=()=>{ MENU.days=menuGenWeekDays(MENU.carb); MENU.checked={}; MENU.confirmed={}; menuSave(); menuRender(); agendaRender(); toast("Semana nueva: tu lista de súper se reconstruyó."); };
+  if($("btnShopClear")) $("btnShopClear").onclick=()=>{ MENU.checked={}; menuSave(); menuRenderShop(); };
+  if($("btnMenuConfirm")) $("btnMenuConfirm").onclick=()=>menuConfirmSel(); }
+/* Agenda de hoy: prioridades, no-olvidos y día por horas (solo-local v1) */
+const AGENDA_KEY="luzHoyAgendaV1", AGENDA_HOURS=[6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22];
+let AGENDA=null; const FORGET_HIDE=new Set();
+function agendaLoad(){ try{ AGENDA=JSON.parse(localStorage.getItem(AGENDA_KEY))||null; }catch(e){ AGENDA=null; }
+  if(!AGENDA||!Array.isArray(AGENDA.forget)) AGENDA={forget:[],hours:{}};
+  AGENDA.hours=AGENDA.hours||{}; }
+function agendaSave(){ try{ localStorage.setItem(AGENDA_KEY,JSON.stringify(AGENDA)); }catch(e){} }
+function agendaComplete(kind,item){ if(!item||item.done) return; item.done=true;
+  recordPrioDone(kind,item); clearPriorityIf(item.id); logEv(kind,item.t); playSound(kind); save(); renderAll(); }
+function agendaTodayCooking(){ const t=(new Date().getDay()+6)%7;
+  if(!MENU||!MENU.confirmed||!MENU.confirmed[t]) return [];
+  return menuCooking(MENU.days[t]).map(c=>({...c,row:parseInt(c.h,10)})); }
+function agendaRenderPrio(){ const box=$("agendaPrio"); if(!box) return;
+  const items=(S.priorities||[]).map((id,i)=>{ const g=S.goals.find(x=>x.id===id&&!x.done), t=S.tasks.find(x=>x.id===id&&!x.done);
+    const e=g?{kind:"goal",item:g}:t?{kind:"task",item:t}:null; return e?{...e,rank:i+1}:null; }).filter(Boolean);
+  box.innerHTML=items.map(e=>`<div class="pcard"><div><b class="rk">${e.rank}</b><span class="pt">${esc(e.item.t)}</span></div><p class="sub">${e.kind==="goal"?"objetivo":"tarea"}</p><div class="mini"><button class="btn small" data-afocus="${e.kind}:${e.item.id}" type="button">▶ Enfocar</button><button class="btn plain small" data-adone="${e.kind}:${e.item.id}" type="button">✓ Hecha</button></div></div>`).join("")||'<p class="note">Sin prioridades: elige hasta 3 con ⭐ y aparecen aquí.</p>';
+  box.querySelectorAll("[data-adone]").forEach(b=>b.onclick=()=>{ const [k,id]=b.dataset.adone.split(":");
+    agendaComplete(k,(k==="goal"?S.goals:S.tasks).find(x=>x.id===id)); agendaRender(); });
+  box.querySelectorAll("[data-afocus]").forEach(b=>b.onclick=()=>{ const [k,id]=b.dataset.afocus.split(":");
+    if(k==="task"){ const t=S.tasks.find(x=>x.id===id); if(t) startFocus(t); }
+    else { const st=S.tasks.find(x=>x.goalId===id&&!x.done); if(st) startFocus(st); else toast("Ese objetivo no tiene subtareas pendientes."); } }); }
+function agendaForgetAdd(v){ v=(v||"").trim(); if(!v) return null;
+  const it={id:uid("f"),t:v,done:false}; AGENDA.forget.unshift(it); agendaSave(); agendaRender(); return it; }
+function agendaForgetToggle(id){ const it=AGENDA.forget.find(x=>x.id===id); if(!it) return;
+  it.done=!it.done; agendaSave(); agendaRender(); }
+function agendaForgetDel(id){ AGENDA.forget=AGENDA.forget.filter(x=>x.id!==id); agendaSave(); agendaRender(); }
+function agendaRenderForget(){ const box=$("agendaForget"); if(!box) return;
+  box.innerHTML=AGENDA.forget.map((f,i)=>`<div class="item${f.done?" done":""}"><input type="checkbox" data-fg="${i}"${f.done?" checked":""}><span class="txt">${esc(f.t)}</span><button class="x" data-fx="${i}" aria-label="Borrar">×</button></div>`).join("")||'<p class="note">Anota abajo lo que no debes olvidar y te lo flotaré en pantalla.</p>';
+  box.querySelectorAll("[data-fg]").forEach(c=>c.onchange=()=>agendaForgetToggle(AGENDA.forget[+c.dataset.fg].id));
+  box.querySelectorAll("[data-fx]").forEach(b=>b.onclick=()=>agendaForgetDel(AGENDA.forget[+b.dataset.fx].id)); }
+function agendaRenderFloat(){ const box=$("forgetFloat"); if(!box) return;
+  const all=AGENDA.forget.filter(f=>!f.done&&!FORGET_HIDE.has(f.id)), vis=all.slice(0,3), extra=all.length-vis.length;
+  box.innerHTML=vis.map(f=>`<div class="fmsg" role="alert">⚠️ ${esc(f.t)}<div class="mini"><button class="btn plain" data-fok="${f.id}" type="button">✓ Listo</button><button class="btn plain" data-fhide="${f.id}" type="button">Ocultar</button></div></div>`).join("")+(extra>0?`<div class="fmsg">+${extra} más en tu agenda de hoy.</div>`:"");
+  box.querySelectorAll("[data-fok]").forEach(b=>b.onclick=()=>agendaForgetToggle(b.dataset.fok));
+  box.querySelectorAll("[data-fhide]").forEach(b=>b.onclick=()=>{ FORGET_HIDE.add(b.dataset.fhide); agendaRenderFloat(); }); }
+function agendaHourOpts(sel){ return `<option value="">Sin hora</option>`+AGENDA_HOURS.map(h=>`<option value="${h}"${sel==h?" selected":""}>${h}:00</option>`).join(""); }
+function agendaSetHour(id,h){ if(h) AGENDA.hours[id]=h; else delete AGENDA.hours[id]; agendaSave(); agendaRender(); }
+function agendaTaskRow(t,cook){ if(cook) return `<div class="hitem cook"><span class="tchip">${cook.h}</span><span class="txt">🍳 ${esc(cook.t)}</span></div>`;
+  const g=t.goalId?S.goals.find(x=>x.id===t.goalId):null;
+  return `<div class="hitem obj" style="background:${PASTEL(g?(g.color||t.color):t.color)}"><input type="checkbox" data-at="${t.id}"><span class="txt">${esc(t.t)}</span>${t.est?`<span class="tchip">⏱ ${t.est}′</span>`:""}<button class="btn iconbtn" data-atf="${t.id}" type="button" title="Enfocar con temporizador" aria-label="Enfocar">▶</button></div>`; }
+function agendaGoalCard(g){ const subs=S.tasks.filter(t=>t.goalId===g.id&&!t.done);
+  return `<div class="hitem obj" style="display:block;background:${PASTEL(g.color)}"><div style="display:flex;gap:7px;align-items:center"><input type="checkbox" data-ag="${g.id}"><span class="txt"><b>${esc(g.t)}</b></span><span class="sub">objetivo</span></div>${subs.map(t=>`<div style="display:flex;gap:7px;align-items:center;margin-top:6px;padding-left:26px"><input type="checkbox" data-at="${t.id}"><span class="txt">${esc(t.t)}</span>${t.est?`<span class="tchip">⏱ ${t.est}′</span>`:""}<button class="btn iconbtn" data-atf="${t.id}" type="button" title="Enfocar" aria-label="Enfocar">▶</button></div>`).join("")||'<p class="sub" style="padding-left:26px">Sin subtareas pendientes.</p>'}</div>`; }
+function agendaWireItems(root){ root.querySelectorAll("[data-at]").forEach(c=>c.onchange=()=>{ if(!c.checked) return;
+    agendaComplete("task",S.tasks.find(x=>x.id===c.dataset.at)); agendaRender(); });
+  root.querySelectorAll("[data-ag]").forEach(c=>c.onchange=()=>{ if(!c.checked) return;
+    agendaComplete("goal",S.goals.find(x=>x.id===c.dataset.ag)); agendaRender(); });
+  root.querySelectorAll("[data-atf]").forEach(b=>b.onclick=()=>{ const t=S.tasks.find(x=>x.id===b.dataset.atf); if(t) startFocus(t); });
+  root.querySelectorAll("[data-ahour]").forEach(s=>s.onchange=()=>agendaSetHour(s.dataset.ahour,s.value||null)); }
+function agendaRenderHours(){ const tray=$("agendaTray"), box=$("agendaHours"); if(!tray||!box) return;
+  const cook=agendaTodayCooking();
+  const solo=S.tasks.filter(t=>!t.done&&!t.goalId), goals=S.goals.filter(g=>!g.done);
+  const at=h=>({cook:cook.filter(c=>c.row===h),items:[...solo.filter(t=>AGENDA.hours[t.id]==h),...goals.filter(g=>AGENDA.hours[g.id]==h)]});
+  const untray=[...solo.filter(t=>!AGENDA.hours[t.id]),...goals.filter(g=>!AGENDA.hours[g.id])];
+  tray.innerHTML=untray.length?`<p class="sub">Por acomodar: elige hora para cada una.</p>`+untray.map(e=>`<div class="hitem"><span class="txt">${esc(e.t)} <span class="sub">${S.goals.includes(e)?"objetivo":"tarea"}</span></span><select class="hsel" data-ahour="${e.id}" aria-label="Hora para ${esc(e.t)}">${agendaHourOpts("")}</select></div>`).join(""):`<p class="note">Todo acomodado por horas. ${cook.length?"Tu cocina ya está en su hora.":"Confirma tu menú y tu cocina aparece aquí sola."}</p>`;
+  box.innerHTML=AGENDA_HOURS.map(h=>{ const s=at(h);
+    return `<div class="hrow"><div class="hh">${h}:00</div><div>${s.cook.map(c=>agendaTaskRow(null,c)).join("")+s.items.map(e=>S.goals.includes(e)?agendaGoalCard(e):agendaTaskRow(e)).join("")||'<p class="sub">—</p>'}</div></div>`; }).join("");
+  agendaWireItems(tray); agendaWireItems(box); }
+function agendaAddTask(v,h){ v=(v||"").trim(); if(!v) return null;
+  const t={id:uid("t"),t:v,done:false,color:window.__PALETTE[S.tasks.length%6],col:"inbox",est:proposeTime(v),tipo:tipoDetect(v),atraso:0,urgent:false,viaje:null,dia:""}; S.tasks.push(t);
+  if(h) AGENDA.hours[t.id]=h; save(); renderAll(); agendaRender(); boardAlertSimilar(v); return t; }
+function agendaRender(){ if(!$("agendaHours")) return;
+  if($("agendaDate")) $("agendaDate").textContent=new Date().toLocaleDateString("es",{weekday:"long",day:"numeric",month:"long"});
+  agendaRenderPrio(); agendaRenderForget(); agendaRenderFloat(); agendaRenderHours(); agendaRenderWeek(); }
+function agendaWeekData(){ const days=[], now=new Date();
+  const mon=new Date(now.getFullYear(),now.getMonth(),now.getDate()-((now.getDay()+6)%7));
+  for(let i=0;i<7;i++){ const d=new Date(mon); d.setDate(mon.getDate()+i); const k=dayKeyLocal(d);
+    days.push({k,d,tasks:S.tasks.filter(t=>!t.done&&t.dia===k),dls:S.dls.filter(x=>x.d===k),cook:i===((now.getDay()+6)%7)?agendaTodayCooking():[],isToday:k===dayKeyLocal(now)}); }
+  return days; }
+function agendaRenderWeek(){ const box=$("agendaWeek"); if(!box) return;
+  box.innerHTML=agendaWeekData().map(w=>`<div class="pcard"${w.isToday?' style="border-color:#8fd0c9;box-shadow:0 0 0 2px #d9f2f0"':""}><div><b class="rk">${w.d.getDate()}</b><span class="pt">${w.d.toLocaleDateString("es",{weekday:"long"})}${w.isToday?" · hoy":""}</span></div>${w.tasks.map(t=>`<p class="sub">· ${esc(t.t)}${AGENDA.hours[t.id]?` (${AGENDA.hours[t.id]}:00)`:""}</p>`).join("")}${w.dls.map(x=>`<p class="sub">📅 ${esc(x.t)}</p>`).join("")}${w.cook.length?`<p class="sub">🍳 Cocina (${w.cook.length})</p>`:""}${(!w.tasks.length&&!w.dls.length&&!w.cook.length)?'<p class="sub">—</p>':""}</div>`).join(""); }
+function agendaInit(){ agendaLoad(); agendaRender();
+  if($("forgetForm")) $("forgetForm").onsubmit=e=>{ e.preventDefault(); const v=$("forgetIn").value;
+    if(agendaForgetAdd(v)){ $("forgetIn").value=""; toast("Anotado: te lo flotaré para que no se olvide."); } };
+  if($("agendaHour")) $("agendaHour").innerHTML=agendaHourOpts("");
+  if($("agendaForm")) $("agendaForm").onsubmit=e=>{ e.preventDefault();
+    const t=agendaAddTask($("agendaIn").value,$("agendaHour").value||null);
+    if(t){ $("agendaIn").value=""; toast("Tarea en tu agenda."); } }; }
+window.__luzAgenda={state:()=>AGENDA,render:agendaRender,setHour:agendaSetHour,addTask:agendaAddTask,forgetAdd:agendaForgetAdd,forgetToggle:agendaForgetToggle,forgetDel:agendaForgetDel,cooking:agendaTodayCooking,week:agendaWeekData};
+window.__luzMenu={recipes:MENU_RECIPES,byMeal:menuByMeal,genDay:menuGenDayIds,genWeek:menuGenWeekDays,totals:menuTotals,shop:menuShop,state:()=>MENU,render:menuRender,confirmSel:menuConfirmSel,pools:menuMealPool,cooking:menuCooking};
+/* Luz-Hoy 2.0: tablero Kanban, tiempo real, revisiones, año y exportaciones */
+const COLS=[["inbox","📥 Tareas"],["semana","🗓 Semana"],["dia","☀️ Día"],["hecho","✔️ Hecho"]];
+const ESTEPS=[15,20,25,30,45,60,90,120,180];
+function PASTEL(c){ return /^#[0-9a-f]{6}$/i.test(c||"")?(c+"2e"):"#f6f1fd"; }
+function dayKeyLocal(d){ d=d||new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function weekKey(d){ d=d||new Date(); const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()); x.setDate(x.getDate()-((x.getDay()+6)%7)); return "S"+dayKeyLocal(x); }
+function quarterOf(d){ d=d||new Date(); return d.getFullYear()+"-T"+(Math.floor(d.getMonth()/3)+1); }
+function planYear(){ const n=new Date(); return n.getMonth()===11?n.getFullYear()+1:n.getFullYear(); }
+function proposeTime(text){ const s=(text||"").toLowerCase(), has=(...ws)=>ws.some(w=>s.includes(w));
+  if(has("clase de baile","clase baile")) return 180;
+  if(has("bañar","banar")) return 30;
+  if(has("cocinar","hacer la comida","hacer la cena","hacer el desayuno")) return 45;
+  if(has("trapear","barrer")) return 30;
+  if(has("limpiar","limpieza")) return 40;
+  if(has("lavar ropa","lavadora","doblar")) return 25;
+  if(has("ordenar")) return 25;
+  if(has("súper","super","mercado","comprar")) return 60;
+  if(has("cita","doctor","dentista","médic","medic","consulta")) return 90;
+  if(has("estudiar","curso")) return 45;
+  if(has("leer")) return 20;
+  if(has("ejercicio","caminar","caminata")) return 30;
+  if(has("llamar","whatsapp","mensaje")) return 15;
+  if(has("pagar","trámite","tramite","banco")) return 40;
+  if(has("informe","reporte","escribir")) return 45;
+  return 25; }
+function tipoDetect(text){ const s=(text||"").toLowerCase(), has=(...ws)=>ws.some(w=>s.includes(w));
+  if(has("limpi","cocina","lavar","trapear","ordenar","doblar","barrer","bañar","banar","bebé","bebe","súper","super","mercado")) return "casa";
+  if(has("estudi","leer","concentr","curso","escribir","informe","reporte","trabajo","clase")) return "foco";
+  return ""; }
+function keywords(s){ return (s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(w=>w.length>3&&!["para","con","este","esta","hacer","tener","como","pero","algo"].includes(w)); }
+function similitud(a,b){ const A=keywords(a), B=keywords(b); if(!A.length||!B.length) return 0;
+  const setA=new Set(A); let n=0; B.forEach(w=>{ if(setA.has(w)) n++; }); return n/Math.max(A.length,B.length); }
+function falloSimilar(text){ let best=null,bs=0; (S.fallos||[]).forEach(f=>{ const s=similitud(text,f.text); if(s>bs){ bs=s; best=f; } }); return bs>=0.34?best:null; }
+function boardAlertSimilar(v){ const f=falloSimilar(v); if(!f) return;
+  const w=$("warn"); if(!w) return;
+  w.textContent="⚠️ La última vez “"+f.text+"” salió mal: "+f.motivo+" Tenlo en cuenta al planificar."; w.style.display="block";
+  setTimeout(()=>{ if(w.textContent.indexOf("La última vez")===3) w.style.display="none"; },9000); }
+function ensureEst(t){ if(t&&t.est==null) t.est=proposeTime(t.t); if(t&&!t.tipo) t.tipo=tipoDetect(t.t); }
+function boardComplete(t){ if(!t||t.done) return; t.done=true; t.col="hecho"; t.urgent=false;
+  recordPrioDone("task",t); clearPriorityIf(t.id); logEv("task",t.t); playSound("task"); save(); renderAll();
+  candySay("¡Hecho, Luz! “"+t.t+"” ya está en tu columna de logros. Sigue así.",false); }
+function firstFreeHour(){ const used=new Set(Object.values(AGENDA.hours||{}).map(Number));
+  for(const h of AGENDA_HOURS){ if(!used.has(h)) return h; } return null; }
+function boardMove(t,dir){ if(!t||t.done) return; const order=["inbox","semana","dia"];
+  const i=order.indexOf(t.col||"inbox"), j=Math.min(2,Math.max(0,i+dir)); t.col=order[j]; ensureEst(t);
+  if(t.col==="dia"){ t.dia=dayKeyLocal(); if(!AGENDA.hours[t.id]){ const h=firstFreeHour(); if(h!=null){ AGENDA.hours[t.id]=h; agendaSave(); } } } else t.dia="";
+  save(); renderAll(); agendaRender();
+  if(t.col==="dia") toast("Al Día: le puse hora sola, muévela si quieres. Tiempo propuesto: "+t.est+" min (tócalo para corregir)."); }
+function boardCycleEst(t){ if(!t) return; ensureEst(t);
+  const i=ESTEPS.indexOf(t.est); t.est=ESTEPS[i<0?2:(i+1)%ESTEPS.length]; save(); renderAll(); agendaRender(); }
+function kGoalCard(g){ const subs=S.tasks.filter(t=>t.goalId===g.id), done=subs.filter(t=>t.done).length;
+  return `<div class="kcard" style="border-color:${g.color||"#b9a5e3"}"><div class="t">🎯 ${esc(g.t)}</div><div class="meta"><span class="tip">objetivo semanal</span><span class="sub">${done}/${subs.length} pasitos</span></div><div class="mv"><button class="btn" data-bgday="${g.id}" type="button">Subtareas → Día</button><button class="btn plain" data-bgprio="${g.id}" type="button">${isPrio(g.id)?"⭐"+prioRank(g.id):"⭐"}</button><button class="btn plain" data-bgdone="${g.id}" type="button">✓</button></div></div>`; }
+function kTaskCard(t,showFail){ const g=t.goalId?S.goals.find(x=>x.id===t.goalId):null; ensureEst(t);
+  const atr=t.atraso>=3?" atr3":t.atraso===2?" atr2":t.atraso===1?" atr1":"";
+  return `<div class="kcard${t.done?" hecho":""}${t.urgent&&!t.done?" urgente":""}${atr}"${g?` style="border-color:${g.color}"`:""}><div class="t">${t.done?"✓ ":""}${esc(t.t)}</div><div class="meta"><button class="est" data-best="${t.id}" type="button" title="Toca para corregir el tiempo">⏱ ${t.est}′</button>${t.tipo?`<span class="tip">${t.tipo==="casa"?"🏠 casa":"🎧 foco"}</span>`:""}${t.viaje?`<span class="tip">🚌 ${esc(t.viaje.linea||"viaje")}</span>`:""}${t.urgent&&!t.done?`<span class="tip">❗urgente</span>`:""}${t.atraso>0&&!t.done?`<span class="tip">+${t.atraso}d</span>`:""}</div>${t.done?"":`<div class="mv">${t.col!=="inbox"?`<button class="btn plain" data-bmv="${t.id}|-1" type="button">◀</button>`:""}${t.col!=="dia"?`<button class="btn plain" data-bmv="${t.id}|1" type="button">▶</button>`:""}<button class="btn" data-bdone="${t.id}" type="button">✓ Hecha</button><button class="btn plain" data-bfocus="${t.id}" type="button">▶ Foco</button><button class="btn plain" data-bprio="${t.id}" type="button">${isPrio(t.id)?"⭐"+prioRank(t.id):"⭐"}</button><button class="btn plain" data-btravel="${t.id}" type="button">🚌</button>${showFail?`<button class="btn plain" data-bfail="${t.id}" type="button">😔</button>`:""}<button class="x" data-bdel="${t.id}" type="button" aria-label="Borrar">×</button></div>`}</div>`; }
+function renderKanban(){ const box=$("kanban"); renderDayLoad(); renderCorner(); renderBadge();
+  if(!box) return;
+  const open=S.tasks.filter(t=>!t.done);
+  const colTasks={inbox:open.filter(t=>(t.col||"inbox")==="inbox"),semana:open.filter(t=>t.col==="semana"),dia:open.filter(t=>t.col==="dia")};
+  const done=S.tasks.filter(t=>t.done).slice(-12);
+  const goals=S.goals.filter(g=>!g.done);
+  box.innerHTML=COLS.map(([key,label])=>{
+    let cards="";
+    if(key==="semana") cards+=goals.map(kGoalCard).join("");
+    if(key==="hecho") cards+=done.map(t=>kTaskCard(t,false)).join("")||'<p class="note">Aquí verás tus logros en gris.</p>';
+    else cards+=(colTasks[key].map(t=>kTaskCard(t,key==="dia")).join("")||'<p class="note">Vacío.</p>');
+    const n=key==="hecho"?S.tasks.filter(t=>t.done).length:(key==="semana"?goals.length+colTasks.semana.length:colTasks[key].length);
+    return `<div class="kcol"><h3>${label} <span class="n">${n}</span></h3>${cards}</div>`; }).join("");
+  box.querySelectorAll("[data-bmv]").forEach(b=>b.onclick=()=>{ const p=b.dataset.bmv.split("|"), t=S.tasks.find(x=>x.id===p[0]); if(t) boardMove(t,+p[1]); });
+  box.querySelectorAll("[data-bdone]").forEach(b=>b.onclick=()=>boardComplete(S.tasks.find(x=>x.id===b.dataset.bdone)));
+  box.querySelectorAll("[data-best]").forEach(b=>b.onclick=()=>boardCycleEst(S.tasks.find(x=>x.id===b.dataset.best)));
+  box.querySelectorAll("[data-bfocus]").forEach(b=>b.onclick=()=>{ const t=S.tasks.find(x=>x.id===b.dataset.bfocus); if(t) startFocus(t); });
+  box.querySelectorAll("[data-bprio]").forEach(b=>b.onclick=()=>setPriority("task",S.tasks.find(x=>x.id===b.dataset.bprio)));
+  box.querySelectorAll("[data-btravel]").forEach(b=>b.onclick=()=>openTravel(b.dataset.btravel));
+  box.querySelectorAll("[data-bfail]").forEach(b=>b.onclick=()=>openFail(b.dataset.bfail));
+  box.querySelectorAll("[data-bdel]").forEach(b=>b.onclick=()=>{ const t=S.tasks.find(x=>x.id===b.dataset.bdel); if(t) S.deleted.push(t.id); S.tasks=S.tasks.filter(x=>x.id!==b.dataset.bdel); save(); renderAll(); });
+  box.querySelectorAll("[data-bgday]").forEach(b=>b.onclick=()=>{ S.tasks.filter(t=>t.goalId===b.dataset.bgday&&!t.done).forEach(t=>{ t.col="dia"; t.dia=dayKeyLocal(); ensureEst(t); if(!AGENDA.hours[t.id]){ const h=firstFreeHour(); if(h!=null) AGENDA.hours[t.id]=h; } }); agendaSave(); save(); renderAll(); agendaRender(); toast("Subtareas del objetivo movidas al Día, con hora propuesta."); });
+  box.querySelectorAll("[data-bgprio]").forEach(b=>b.onclick=()=>setPriority("goal",S.goals.find(x=>x.id===b.dataset.bgprio)));
+  box.querySelectorAll("[data-bgdone]").forEach(b=>b.onclick=()=>{ const g=S.goals.find(x=>x.id===b.dataset.bgdone); if(!g) return; g.done=true; recordPrioDone("goal",g); clearPriorityIf(g.id); logEv("goal",g.t); playSound("goal"); save(); renderAll(); });
+  paintTimer(); }
+function renderDayLoad(){ const box=$("dayLoad"); if(!box) return;
+  const dia=S.tasks.filter(t=>!t.done&&t.col==="dia"); dia.forEach(ensureEst);
+  const tot=dia.reduce((s,t)=>s+(t.est||0),0);
+  if(!dia.length){ box.innerHTML=""; return; }
+  const h=Math.floor(tot/60), m=tot%60;
+  box.innerHTML=tot>360?`<div class="verd bad">⚠️ Tu Día suma <b>${h} h ${m} min</b> en ${dia.length} tarea(s): es más de lo que cabe. Replantéalo tú: mueve algo a Semana o al inbox.</div>`:`<p class="sub">Tu Día suma ${h} h ${m} min en ${dia.length} tarea(s). La app lo propone, tú lo corriges.</p>`; }
+function renderCorner(){ const box=$("agendaCorner"); if(!box) return;
+  const goals=S.goals.filter(g=>!g.done).slice(0,2);
+  const prios=(S.priorities||[]).map(id=>S.goals.find(x=>x.id===id)||S.tasks.find(x=>x.id===id)).filter(x=>x&&!x.done);
+  box.innerHTML=`<b>🎯 Objetivos</b><br>${goals.map(g=>"· "+esc(g.t)).join("<br>")||"· Sin objetivos"}<br><b>⭐ Hoy</b><br>${prios.map((p,i)=>(i+1)+". "+esc(p.t)).join("<br>")||"· Elige 3 con ⭐"}`; }
+function renderBadge(){ const box=$("weekBadge"); if(!box) return;
+  const n=(S.semanas||[]).length;
+  if(!n){ box.style.display="none"; return; }
+  const logros=S.history.filter(h=>h.type==="goal"||h.type==="task").length;
+  box.style.display="inline-block"; box.textContent=`Semana ${n} ✓ · ${logros} logros · sigue así`; }
+if($("boardForm")) $("boardForm").onsubmit=e=>{ e.preventDefault(); const v=$("boardIn").value.trim(); if(!v) return;
+  S.tasks.push({id:uid("t"),t:v,done:false,color:window.__PALETTE[S.tasks.length%6],col:"inbox",est:proposeTime(v),tipo:tipoDetect(v),atraso:0,urgent:false,viaje:null,dia:""});
+  $("boardIn").value=""; save(); renderAll(); boardAlertSimilar(v); toast("Al inbox, con "+proposeTime(v)+" min propuestos. Tócalos para corregir."); };
+function rollover(){ const tk=dayKeyLocal(); if(S.lastDay===tk) return; S.lastDay=tk;
+  let moved=0; const prioHit=[];
+  S.tasks.forEach(t=>{ if(!t.done&&t.col==="dia"){ t.col="inbox"; t.dia=""; t.urgent=true; t.atraso=(t.atraso||0)+1; moved++; if(isPrio(t.id)) prioHit.push(t.t); } });
+  if(moved){ const msg=prioHit.length?("⚠️ No se cumplió: "+prioHit.join("; ")+". Esto retrasa tu objetivo semanal: reubícalo hoy primero."):("Buenos días: "+moved+" tarea(s) sin terminar volvieron al inbox como urgentes. Decide dónde van antes de organizar hoy.");
+    setTimeout(()=>toast(msg),900); }
+  save(); }
+function sundayKey(d){ d=d||new Date(); const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()); x.setDate(x.getDate()-x.getDay()); return "D"+dayKeyLocal(x); }
+function reviewDue(now){ const n=now||new Date(), dow=n.getDay();
+  const has=k=>(S.reviews||[]).some(r=>r.key===k);
+  if(dow===0){ const k="sem:"+sundayKey(n); if(!has(k)) return {kind:"semanal",key:k,title:"Revisión dominical ⛔ complétala para seguir"}; }
+  if(dow===1){ const y=new Date(n.getFullYear(),n.getMonth(),n.getDate()-1); const k="sem:"+sundayKey(y); if(!has(k)) return {kind:"semanal",key:k,title:"Revisión del domingo (te estaba esperando)"}; }
+  const m=n.getMonth(), dd=n.getDate(), lastDay=new Date(n.getFullYear(),m+1,0).getDate();
+  let qref=null;
+  if([2,5,8,11].indexOf(m)>=0&&dd>=lastDay-2) qref=quarterOf(n);
+  if([0,3,6,9].indexOf(m)>=0&&dd<=3){ const p=new Date(n.getFullYear(),m,0); qref=quarterOf(p); }
+  if(qref){ const k="trim:"+qref; if(!has(k)) return {kind:"trimestral",key:k,title:"Revisión trimestral "+qref+" ⛔ complétala para seguir"}; }
+  return null; }
+let gateDue=null;
+function reviewGateCheck(){ gateDue=reviewDue(); const gate=$("reviewGate"), box=$("reviewBox");
+  if(!gateDue||!gate||!box){ if(gate) gate.classList.remove("open"); return; }
+  const logros=S.history.filter(h=>h.type==="goal"||h.type==="task").length;
+  const weekLogros=(S.prioDone||[]).length;
+  box.innerHTML=`<h3>${esc(gateDue.title)}</h3><p>Llevas ${logros} logros en total y ${weekLogros} prioridades cumplidas. Responde para ajustar con cabeza fría:</p><label>¿Qué sí lograste esta ${gateDue.kind==="semanal"?"semana":"temporada"}?</label><textarea id="revA1" placeholder="Mis logros…"></textarea><label>¿Qué no salió y por qué?</label><textarea id="revA2" placeholder="Lo que falló y su motivo…"></textarea><label>¿Qué ajuste harás ${gateDue.kind==="semanal"?"esta semana que viene":"el próximo trimestre"}?</label><textarea id="revA3" placeholder="Mi ajuste…"></textarea><div class="mini" style="margin-top:10px"><button class="btn" id="revOk" type="button">Guardar revisión</button></div>`;
+  gate.classList.add("open");
+  if($("revOk")) $("revOk").onclick=()=>{ const a1=(($("revA1")||{}).value||""), a2=(($("revA2")||{}).value||""), a3=(($("revA3")||{}).value||"");
+    if(!a1.trim()||!a2.trim()||!a3.trim()){ toast("Responde las 3 preguntas para seguir, con calma."); return; }
+    S.reviews.push({key:gateDue.key,kind:gateDue.kind,ts:new Date().toISOString(),a1:a1.trim(),a2:a2.trim(),a3:a3.trim()});
+    if(gateDue.kind==="semanal"&&!S.semanas.some(s=>s.key===gateDue.key)) S.semanas.push({key:gateDue.key,ts:new Date().toISOString()});
+    save(); gate.classList.remove("open"); renderAll();
+    candySay("Revisión guardada, Luz. Ajustamos con lo aprendido: menos culpa, más plan.",false);
+    reviewGateCheck(); }; }
+let failTarget=null;
+function openFail(id){ failTarget=id; if($("failReason")) $("failReason").value=""; if($("failModal")) $("failModal").classList.add("open"); }
+if($("failNo")) $("failNo").onclick=()=>{ failTarget=null; if($("failModal")) $("failModal").classList.remove("open"); };
+if($("failOk")) $("failOk").onclick=()=>{ const t=S.tasks.find(x=>x.id===failTarget), reason=((($("failReason")||{}).value||"")).trim();
+  if(!t){ if($("failModal")) $("failModal").classList.remove("open"); return; }
+  if(!reason){ toast("El motivo es obligatorio: es lo que te protege la próxima vez."); return; }
+  S.fallos.unshift({text:t.t,motivo:reason,ts:new Date().toISOString()}); S.fallos=S.fallos.slice(0,100);
+  t.col="inbox"; t.dia=""; t.urgent=true; t.atraso=(t.atraso||0)+1;
+  if($("failModal")) $("failModal").classList.remove("open"); failTarget=null; save(); renderAll();
+  if(isPrio(t.id)) toast("⚠️ Era prioridad: esto retrasa tu objetivo semanal. Reubícala hoy primero.");
+  else toast("Guardado en tu memoria: la próxima vez te avisaré.");
+  candySay("Anotado, Luz: sin culpa. Ya aprendimos para la próxima.",false); };
+let travelTarget=null, travelOrigin=null;
+function openTravel(id){ const t=S.tasks.find(x=>x.id===id), box=$("travelBox"), m=$("travelModal");
+  if(!t||!box||!m) return; travelTarget=id;
+  const v=t.viaje||{};
+  const prev=S.tasks.map(x=>x.viaje).filter(x=>x&&x.dest);
+  const opts=prev.length?`<p class="sub">Destinos que ya usaste: ${[...new Set(prev.map(x=>x.dest))].map(d=>`<button class="btn plain small" data-trdest="${esc(d)}" type="button">${esc(d)}</button>`).join(" ")}</p>`:"";
+  box.innerHTML=`<h3>🚌 Viaje para: ${esc(t.t)}</h3>${opts}<label>Destino</label><input id="trDest" type="text" style="width:100%;border:1px solid #eed6da;border-radius:12px;padding:10px 12px;font:inherit;font-size:14px" value="${esc(v.dest||"")}" placeholder="Ej. Academia de baile, centro" autocomplete="off"><div class="mini" style="margin-top:8px"><button class="btn plain small" id="trMaps" type="button">📍 Maps con mi ubicación</button><button class="btn plain small" id="trMoovit" type="button">🚏 Copiar para Moovit</button></div><label>Bus: línea, minutos y costo</label><div class="addrow"><input id="trLinea" placeholder="Línea / ruta" value="${esc(v.linea||"")}" autocomplete="off"><input id="trMin" type="number" min="0" style="max-width:76px" value="${v.minBus||""}" placeholder="min" aria-label="Minutos en bus"><input id="trCosto" type="number" min="0" step="0.01" style="max-width:90px" value="${v.costoBus||""}" placeholder="$" aria-label="Costo bus"></div><label>Taxi: minutos y costo (para comparar)</label><div class="addrow"><input id="trMinT" type="number" min="0" style="max-width:76px" value="${v.minTaxi||""}" placeholder="min" aria-label="Minutos en taxi"><input id="trCostoT" type="number" min="0" step="0.01" style="max-width:90px" value="${v.costoTaxi||""}" placeholder="$" aria-label="Costo taxi"></div><div class="verd mid" id="trComp"></div><label>Elijo ir en… (siempre decides tú)</label><div class="mini"><button class="btn plain" id="trBus" type="button">🚌 Bus</button><button class="btn plain" id="trTaxi" type="button">🚕 Taxi</button></div><div class="mini" style="margin-top:10px"><button class="btn" id="trOk" type="button">Guardar viaje</button><button class="btn plain" id="trNo" type="button">Cancelar</button></div>`;
+  m.classList.add("open");
+  let choice=v.choice||"";
+  const paint=()=>{ const mb=+((($("trMin")||{}).value)||0), cb=+((($("trCosto")||{}).value)||0), mt=+((($("trMinT")||{}).value)||0), ct=+((($("trCostoT")||{}).value)||0);
+    const c=$("trComp"); if(c) c.textContent=(mb||mt)?("Bus: "+(mb||"?")+" min · $"+(cb||"?")+"  vs  Taxi: "+(mt||"?")+" min · $"+(ct||"?")+(cb&&ct?(ct>cb?" — el bus ahorra $"+(ct-cb).toFixed(2):" — cuestan parecido"):"")):"Llena los datos del bus y del taxi para comparar.";
+    if($("trBus")) $("trBus").textContent=choice==="bus"?"🚌 Bus ✓":"🚌 Bus";
+    if($("trTaxi")) $("trTaxi").textContent=choice==="taxi"?"🚕 Taxi ✓":"🚕 Taxi"; };
+  ["trMin","trCosto","trMinT","trCostoT"].forEach(x=>{ if($(x)) $(x).oninput=paint; });
+  box.querySelectorAll("[data-trdest]").forEach(b=>b.onclick=()=>{ const p=prev.find(x=>x.dest===b.dataset.trdest); if(!p) return;
+    if($("trDest")) $("trDest").value=p.dest; if($("trLinea")) $("trLinea").value=p.linea||"";
+    if($("trMin")) $("trMin").value=p.minBus||""; if($("trCosto")) $("trCosto").value=p.costoBus||"";
+    if($("trMinT")) $("trMinT").value=p.minTaxi||""; if($("trCostoT")) $("trCostoT").value=p.costoTaxi||""; choice=p.choice||choice; paint();
+    toast("Viaje anterior reutilizado: revisa y confirma."); });
+  if($("trBus")) $("trBus").onclick=()=>{ choice="bus"; paint(); };
+  if($("trTaxi")) $("trTaxi").onclick=()=>{ choice="taxi"; paint(); };
+  if($("trMaps")) $("trMaps").onclick=()=>{ const dest=(($("trDest")||{}).value||"").trim(); if(!dest){ toast("Escribe el destino primero."); return; }
+    const open=u=>{ try{ window.open(u,"_blank"); }catch(e){ location.href=u; } };
+    const go=o=>open("https://www.google.com/maps/dir/?api=1"+(o?("&origin="+o):"")+"&destination="+encodeURIComponent(dest)+"&travelmode=transit");
+    try{ if(navigator.geolocation) navigator.geolocation.getCurrentPosition(p=>{ travelOrigin=p.coords.latitude+","+p.coords.longitude; go(travelOrigin); },()=>go(travelOrigin),{timeout:8000});
+      else go(null); }catch(e){ go(null); } };
+  if($("trMoovit")) $("trMoovit").onclick=()=>{ const dest=(($("trDest")||{}).value||"").trim(); if(!dest){ toast("Escribe el destino primero."); return; }
+    try{ if(navigator.clipboard) navigator.clipboard.writeText(dest); }catch(e){}
+    try{ window.open("https://moovitapp.com","_blank"); }catch(e){}
+    toast("Destino copiado: pégalo en Moovit y confirma línea y hora."); };
+  if($("trNo")) $("trNo").onclick=()=>{ m.classList.remove("open"); travelTarget=null; };
+  if($("trOk")) $("trOk").onclick=()=>{ const dest=(($("trDest")||{}).value||"").trim();
+    if(!dest){ toast("Escribe el destino."); return; }
+    const mb=+((($("trMin")||{}).value)||0);
+    if(!mb){ toast("Pon los minutos del bus (míralos en Maps o Moovit)."); return; }
+    if(!choice){ toast("Elige bus o taxi: siempre decides tú antes de definir."); return; }
+    const cb=+((($("trCosto")||{}).value)||0), mt=+((($("trMinT")||{}).value)||0), ct=+((($("trCostoT")||{}).value)||0);
+    t.viaje={dest,linea:(($("trLinea")||{}).value||"").trim(),minBus:mb,costoBus:cb,minTaxi:mt,costoTaxi:ct,choice};
+    ensureEst(t); t.est=(t.est||0)+mb*2;
+    if(cb>0&&choice==="bus") S.gastos.unshift({id:uid("e"),fecha:dayKeyLocal(),concepto:"Transporte: "+dest,categoria:"Transporte",monto:cb});
+    if(ct>0&&choice==="taxi") S.gastos.unshift({id:uid("e"),fecha:dayKeyLocal(),concepto:"Taxi: "+dest,categoria:"Transporte",monto:ct});
+    m.classList.remove("open"); travelTarget=null; save(); renderAll();
+    toast("Viaje guardado: ida y vuelta sumadas a su tiempo. La próxima vez se propone solo."); };
+  paint(); }
+const TRIM_NAMES=["T1 · ene–mar","T2 · abr–jun","T3 · jul–sep","T4 · oct–dic"];
+function factibleTrim(trimKey){ const cap=13*(+S.capSem||8);
+  const tot=S.trimestres.filter(q=>q.trim===trimKey).reduce((s,q)=>s+(+q.horas||0),0);
+  return {total:tot,cap,pct:cap?Math.round(tot/cap*100):0,verdict:tot<=cap?"ok":tot<=cap*1.25?"mid":"bad"}; }
+function renderQuarters(){ const box=$("yearQuarters"); if($("yearTitle")) $("yearTitle").textContent="Mi "+planYear()+" por trimestres";
+  if($("capSemIn")&&document.activeElement!==$("capSemIn")) $("capSemIn").value=S.capSem;
+  if(!box) return;
+  const y=planYear();
+  box.innerHTML=[1,2,3,4].map(q=>{ const key=y+"-T"+q, objs=S.trimestres.filter(o=>o.trim===key), f=factibleTrim(key);
+    const msg=!objs.length?"Define tu primer objetivo de este trimestre: la app te dirá si cabe.":
+      f.verdict==="ok"?("✅ Sí cabe: "+f.total+" h pedidas de "+f.cap+" h disponibles ("+f.pct+"%)."):
+      f.verdict==="mid"?("⚠️ Apretado: "+f.total+" h de "+f.cap+" h ("+f.pct+"%). Recorta o pasa algo al siguiente trimestre."):
+      ("⛔ No cabe: "+f.total+" h de "+f.cap+" h ("+f.pct+"%). Elige menos o sube tus horas semanales.");
+    return `<div class="qcard"><h3>${TRIM_NAMES[q-1]} ${y}</h3>${objs.map(o=>`<div class="exp" style="margin-top:6px"><span class="txt" style="flex:1">${esc(o.obj)} <span class="sub">· ${o.horas} h</span></span><button class="x" data-qdel="${o.id}" type="button" aria-label="Borrar">×</button></div>`).join("")}<div class="verd ${objs.length?f.verdict:"mid"}">${msg}</div><form class="addrow" data-qform="${key}"><input placeholder="Objetivo del trimestre…" maxlength="80" autocomplete="off"><input type="number" min="1" style="max-width:70px" placeholder="h" aria-label="Horas estimadas"><button class="btn plain small" type="submit">Añadir</button></form></div>`; }).join("");
+  box.querySelectorAll("[data-qdel]").forEach(b=>b.onclick=()=>{ S.trimestres=S.trimestres.filter(o=>o.id!==b.dataset.qdel); save(); renderAll(); });
+  box.querySelectorAll("[data-qform]").forEach(f=>f.onsubmit=e=>{ e.preventDefault();
+    const ins=f.querySelectorAll("input"), v=(((ins[0]||{}).value)||"").trim(), h=+(((ins[1]||{}).value)||0);
+    if(!v){ toast("Escribe el objetivo primero."); return; }
+    if(!h){ toast("Pon las horas que crees que tomará, aunque sea aproximado."); return; }
+    S.trimestres.push({id:uid("q"),trim:f.dataset.qform,obj:v,horas:h}); save(); renderAll();
+    toast("Objetivo trimestral guardado. Revisa si cabe ahí arriba."); }); }
+function renderGastos(){ const box=$("expList"); if(!box) return;
+  const tot=S.gastos.reduce((s,g)=>s+(+g.monto||0),0);
+  box.innerHTML=(S.gastos.map(g=>`<div class="exp"><span class="txt" style="flex:1">${esc(g.concepto)} <span class="sub">· ${esc(g.categoria)} · ${esc(g.fecha||"")}</span></span><b>$${(+g.monto||0).toFixed(2)}</b><button class="x" data-edel="${g.id}" type="button" aria-label="Borrar">×</button></div>`).join("")||'<p class="note">Sin gastos planeados. Se suman solos desde tus viajes, o añádelos aquí.</p>')+(S.gastos.length?`<p class="sub">Total planeado: $${tot.toFixed(2)}</p>`:"");
+  box.querySelectorAll("[data-edel]").forEach(b=>b.onclick=()=>{ S.gastos=S.gastos.filter(g=>g.id!==b.dataset.edel); save(); renderAll(); }); }
+if($("expForm")) $("expForm").onsubmit=e=>{ e.preventDefault();
+  const c=$("expConcept").value.trim(), m=+$("expMonto").value||0;
+  if(!c||!m){ toast("Pon concepto y monto."); return; }
+  S.gastos.unshift({id:uid("e"),fecha:dayKeyLocal(),concepto:c,categoria:$("expCat").value,monto:m});
+  $("expConcept").value=""; $("expMonto").value=""; save(); renderAll(); toast("Gasto planeado guardado."); };
+if($("capSemIn")) $("capSemIn").onchange=()=>{ S.capSem=Math.min(60,Math.max(1,+$("capSemIn").value||8)); save(); renderAll(); };
+function autoHours(){ const dia=S.tasks.filter(t=>!t.done&&t.col==="dia"&&!AGENDA.hours[t.id]);
+  dia.forEach(t=>{ const h=firstFreeHour(); if(h==null) return; AGENDA.hours[t.id]=h; });
+  agendaSave(); agendaRender(); renderKanban();
+  toast(dia.length?"Horas propuestas para tu Día: muévelas si quieres.":"Tu Día ya tiene todas las horas."); }
+if($("btnAutoHours")) $("btnAutoHours").onclick=autoHours;
+function icsDate(d){ const p=n=>String(n).padStart(2,"0"); return `${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}T${p(d.getHours())}${p(d.getMinutes())}00`; }
+if($("btnExpDay")) $("btnExpDay").onclick=()=>{ const dia=S.tasks.filter(t=>!t.done&&t.col==="dia");
+  if(!dia.length){ toast("Tu Día está vacío: mueve algo al Día primero."); return; }
+  const evs=dia.map(t=>{ const h=+(AGENDA.hours[t.id]||9), st=new Date(); st.setHours(h,0,0,0); const en=new Date(st.getTime()+(t.est||25)*60000);
+    return ["BEGIN:VEVENT","UID:luz-dia-"+t.id+"@luz","DTSTART:"+icsDate(st),"DTEND:"+icsDate(en),"SUMMARY:"+t.t.replaceAll(",","\\,"),"END:VEVENT"].join("\r\n"); }).join("\r\n");
+  dlFile(new Blob([["BEGIN:VCALENDAR","VERSION:2.0",evs,"END:VCALENDAR"].join("\r\n")],{type:"text/calendar"}),"mi-dia.ics");
+  toast("Día exportado: ábrelo para llevarlo a tu calendario."); };
+if($("btnExpSun")) $("btnExpSun").onclick=()=>{ const n=new Date(), d=new Date(n); d.setDate(d.getDate()+((7-d.getDay())%7||7)); d.setHours(20,0,0,0);
+  const body=["BEGIN:VCALENDAR","VERSION:2.0","BEGIN:VEVENT","UID:luz-domingo@luz","DTSTART:"+icsDate(d),"DTEND:"+icsDate(new Date(d.getTime()+30*60000)),"SUMMARY:Revisión dominical Luz-Hoy","RRULE:FREQ=WEEKLY;BYDAY=SU","BEGIN:VALARM","TRIGGER:-PT30M","ACTION:DISPLAY","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+  dlFile(new Blob([body],{type:"text/calendar"}),"recordatorio-dominical.ics");
+  toast("Recordatorio creado: todos los domingos 8pm, con alarma."); };
+if($("btnExpCSV")) $("btnExpCSV").onclick=()=>{ if(!S.gastos.length){ toast("Sin gastos planeados todavía."); return; }
+  const q=s=>'"'+String(s).replaceAll('"','""')+'"';
+  const csv="﻿fecha,concepto,categoria,monto_planeado\n"+S.gastos.map(g=>[g.fecha,q(g.concepto),q(g.categoria),g.monto].join(",")).join("\n");
+  dlFile(new Blob([csv],{type:"text/csv"}),"gastos-planeados.csv");
+  toast("CSV listo para tu app de finanzas."); };
+const MUSICA_DEFAULT={casa:"https://www.youtube.com/results?search_query=musica+alegre+para+hacer+limpieza+en+casa",foco:"https://www.youtube.com/results?search_query=lofi+hip+hop+radio+para+concentrarse+estudiar"};
+function musicFor(tipo){ const mine=(S.musica&&S.musica[tipo])||[]; return mine[0]||MUSICA_DEFAULT[tipo]; }
+function renderTaskMusic(){ const box=$("taskMusic"); if(!box) return;
+  let t=null; try{ t=S.tasks.length?focusTask():null; }catch(e){ t=null; }
+  const tipo=(t&&t.tipo)||(t?tipoDetect(t.t):"")||"foco";
+  const url=musicFor(tipo), mine=((S.musica&&S.musica[tipo])||[]).length;
+  box.innerHTML=`<span class="sub">🎧 Para ${t?("“"+esc(t.t)+"”"):"tu foco"} (${tipo==="casa"?"música alegre":"lofi"}):</span><a class="btn plain small spotlink" href="${esc(url)}" target="_blank" rel="noopener">Abrir música</a>${mine>1?`<button class="btn plain small" id="musNext" type="button">↻ otra</button>`:""}`;
+  if($("musNext")) $("musNext").onclick=()=>{ S.musica[tipo].push(S.musica[tipo].shift()); save(); renderTaskMusic(); }; }
+function spotSaveTipo(tipo){ let v=(($("spotIn")||{}).value||"").trim(); if(!v){ toast("Pega primero el enlace de tu playlist."); return; }
+  if(!/^https?:\/\//i.test(v)) v="https://"+v;
+  S.musica=S.musica||{casa:[],foco:[]}; S.musica[tipo]=S.musica[tipo]||[];
+  if(!S.musica[tipo].includes(v)) S.musica[tipo].push(v); S.musica[tipo]=S.musica[tipo].slice(0,10);
+  $("spotIn").value=""; save(); renderTaskMusic();
+  toast(tipo==="casa"?"Guardada para tareas de casa. Se sugiere sola al enfocarlas.":"Guardada para concentración. Se sugiere sola al enfocarlas."); }
+if($("spotCasa")) $("spotCasa").onclick=()=>spotSaveTipo("casa");
+if($("spotFoco")) $("spotFoco").onclick=()=>spotSaveTipo("foco");
+function paintTimerSize(){ const box=$("timerBox"), b=$("timerToggle"); if(!box) return;
+  let c="1"; try{ c=localStorage.getItem("luzHoyTimerC")||"1"; }catch(e){}
+  box.classList.toggle("compact",c==="1");
+  if(b) b.textContent=c==="1"?"Expandir ▾":"Compactar ▴"; }
+if($("timerToggle")) $("timerToggle").onclick=()=>{ const box=$("timerBox"), c=box?(!box.classList.contains("compact")):true;
+  try{ localStorage.setItem("luzHoyTimerC",c?"1":"0"); }catch(e){} paintTimerSize(); };
+paintTimerSize();
+try{ if(document.body) document.body.classList.add("hasSideTimer"); }catch(e){}
+function renderConds(){ const allT=S.tasks.map(t=>t.t).concat(S.goals.map(g=>g.t)).join(" ").toLowerCase();
+  const menu=$("menuCard"); if(menu) menu.style.display=/cocin|menú|menu|comida|cena|desayuno|receta|súper|super/.test(allT)?"":"none";
+  const dayT=S.tasks.filter(t=>t.col==="dia"&&!t.done).map(t=>t.t).join(" ").toLowerCase();
+  const wa=$("waCard"); if(wa) wa.style.display=/whatsapp|enviar mensaje|escribirle|avisarle/.test(dayT)?"":"none"; }
+if($("resetBtn")) $("resetBtn").onclick=()=>{ if(!confirm("¿Empezar de cero? Se borra todo en este aparato (la nube se actualizará al sincronizar).")) return;
+  try{ localStorage.removeItem(KEY); localStorage.removeItem("luzHoyAgendaV1"); localStorage.removeItem("luzHoyMenuV1"); }catch(e){}
+  location.reload(); };
+const renderAllPrev=renderAll;
+renderAll=function(){ renderAllPrev(); renderKanban(); renderQuarters(); renderGastos(); renderConds(); renderTaskMusic(); };
+rollover();
+reviewGateCheck();
+window.__luzBoard={weekKey,quarterOf,planYear,proposeTime,tipoDetect,similitud,falloSimilar,reviewDue,factibleTrim,boardMove,boardComplete,autoHours,musicFor,PASTEL,rollover,state:()=>S};
+menuInit(); agendaInit();
   renderAll(); paintCloud(); candyPriorities(false); if($("musicBtn")) $("musicBtn").textContent="Música: "+(S.music?"sí":"no"); $("soundBtn").textContent="Sonido: "+(S.sound?"sí":"no"); setMediaSession(); loadShared();
 </script>
 
