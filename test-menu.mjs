@@ -87,4 +87,12 @@ assert.deepEqual(M.state().checked, {}, "la semana nueva reconstruye el súper s
 M.state().checked["A|test"] = true;
 els.btnShopClear.onclick();
 assert.deepEqual(M.state().checked, {}, "desmarcar todo debe limpiar la lista");
-console.log("TEST MENU OK: 22 recetas completas con macros y nota infantil; semana de 7 días; súper en 3 grupos; regenerar día y semana funcionan");
+// Buscar recetas por proteína
+const pollo = M.search("pollo").map(r => r.id);
+assert.ok(pollo.includes("C5") && pollo.includes("N1"), "pollo trae sus recetas");
+assert.equal(M.search("x").length, 0, "menos de 2 letras no busca");
+assert.ok(M.search("atún").some(r => r.id === "C8"), "atún a la mexicana aparece");
+els.protIn.value = "huevo"; els.protBtn.onclick();
+assert.match(els.protRes._h, /Huevos a la veracruzana|Omelette|Papas con huevo|Arroz con huevo/, "los resultados listan recetas con huevo");
+assert.match(els.protRes._h, /data-protuse/, "cada resultado ofrece usarla");
+console.log("TEST MENU OK: 24 recetas completas con macros y nota infantil; semana de 7 días; súper en 3 grupos; regenerar día y semana funcionan; buscar por proteína");
